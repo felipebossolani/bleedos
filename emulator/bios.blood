@@ -21,6 +21,9 @@ const NORMAL: u32 = 0x07
 // BIOS data area.
 const BDA_EQUIPMENT: u32 = 0x410
 const BDA_MEMORY: u32 = 0x413
+/// Ctrl+C as the page sends it: scan code of C, character 3.
+const KEY_CONTROL_C: u32 = 0x2E03
+
 const BDA_SHIFT: u32 = 0x417
 const BDA_KEY_HEAD: u32 = 0x41A
 const BDA_KEY_TAIL: u32 = 0x41C
@@ -131,12 +134,15 @@ priv fn clock_service(mut m: Machine) {
 // Keyboard
 
 /// Moves one key from the host queue to the BIOS buffer.
+/// Keyboards of today have no Break key, so Ctrl+C is also Ctrl+Break: INT 1Bh.
 @overflow(wrap)
 priv fn keyboard_interrupt(mut m: Machine) {
+    let stop = false
     if m.key_head != m.key_tail {
         let key = m.keys[(m.key_tail & 31).to_u64()]
         m.key_tail = (m.key_tail + 1) & 31
         m.last_scan = (key >> 8) & 0xFF
+        stop = (key & 0xFFFF) == KEY_CONTROL_C
         poke8(mut m, BDA_SHIFT, key >> 16)
         let tail = peek16(m, BDA_KEY_TAIL)
         let next = if tail + 2 >= BDA_KEY_END { BDA_KEY_START } else { tail + 2 }
@@ -149,6 +155,8 @@ priv fn keyboard_interrupt(mut m: Machine) {
         if m.key_head != m.key_tail { m.irq_request |= 2 }
     }
     end_of_interrupt(mut m)
+    // The handler returns to the IRET that follows this call.
+    if stop { interrupt(mut m, 0x1B) }
 }
 
 priv fn key_ready(m: Machine) -> bool {
