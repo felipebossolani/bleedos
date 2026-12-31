@@ -1,5 +1,6 @@
 // Builds the floppies out of plain files.
 import { cardFile } from "./card.js";
+import { code850 } from "./codepage.js";
 import { ATTRIBUTE_ARCHIVE, ATTRIBUTE_HIDDEN, ATTRIBUTE_SYSTEM } from "./core.js";
 
 /** Files from Microsoft, unmodified. */
@@ -27,6 +28,21 @@ const CREDITS = [
   "affiliated with or endorsed by Microsoft.",
 ];
 
+const LOGO = [
+  "###. #... #### #### ###. .##. .###",
+  "#..# #... #... #... #..# #..# #...",
+  "###. #... ###. ###. #..# #..# .##.",
+  "#..# #... #... #... #..# #..# ...#",
+  "###. #### #### #### ###. .##. ###.",
+].map((row) => row.replace(/./g, (c) => (c === "#" ? "██" : "  ")).trimEnd());
+
+/** BLEEDOS.BAT: the project, told by DOS itself. An empty line in DOS 2.0 is ECHO and two spaces. */
+export function batchFile(lines) {
+  const said = ["", "", "", "", ...LOGO, "", ...lines].map((line) => `ECHO ${line ? `     ${line}` : " "}`);
+  const source = ["ECHO OFF", "CLS", ...said].join("\r\n") + "\r\n";
+  return Uint8Array.from([...source], (c) => (c < " " ? c.charCodeAt(0) : code850(c)));
+}
+
 /** Writes a disk in a drive and returns a copy of its bytes. */
 function writeDisk(core, drive, files) {
   core.formatDisk(drive);
@@ -38,10 +54,11 @@ function systemFiles(dos, names) {
   return names.map((name) => ({ name, data: dos[name], options: name === "MSDOS.SYS" ? HIDDEN : undefined }));
 }
 
-export function buildSystemDisk(core, dos, date) {
+export function buildSystemDisk(core, dos, date, about) {
   return writeDisk(core, 0, [
     ...systemFiles(dos, DOS_FILES),
     { name: "CREDITS.TXT", data: text(CREDITS), options: { date } },
+    { name: "BLEEDOS.BAT", data: batchFile(about), options: { date } },
   ]);
 }
 

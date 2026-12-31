@@ -1,9 +1,9 @@
 // "Write a disk": message, label and colors become a link.
 import { LABELS, drawPicture, paintDisk } from "./disk-art.js";
 import {
-  CardError, LABEL_NAMES, MAX_LABEL, MAX_LINES, MAX_MESSAGE, PHOSPHOR_NAMES, checkCard, clean, encodeCard,
+  CardError, LABEL_NAMES, MAX_LABEL, MAX_LINES, MAX_MESSAGE, PHOSPHOR_NAMES, checkCard, clean, diskPath, encodeCard,
 } from "./card.js";
-import { t } from "./i18n.js";
+import { language, t } from "./i18n.js";
 import { PHOSPHORS } from "./screen.js";
 
 const $ = (id) => document.getElementById(id);
@@ -82,7 +82,7 @@ export class Editor {
     this.link = null;
     try {
       checkCard({ message, label });
-      this.link = new URL(`#${encodeCard(this.card)}`, location.href.replace(/[?#].*$/, "")).href;
+      this.link = new URL(`../${diskPath(language(), this.card.color)}#${encodeCard(this.card)}`, import.meta.url).href;
     } catch (error) {
       if (!(error instanceof CardError)) throw error;
       problem = error.reason === "long" ? t("editor.lines", { max: MAX_LINES }) : "";

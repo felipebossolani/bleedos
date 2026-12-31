@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="meta.disk_title">There is a floppy disk for you</title>
+<meta name="description" data-t-content="meta.disk_description" content="Insert it, turn on the 1985 PC and read the message on the real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#17130f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:title" data-t-content="meta.disk_title" content="There is a floppy disk for you">
+<meta property="og:description" data-t-content="meta.disk_description" content="Insert it, turn on the 1985 PC and read the message on the real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/disk/en-green.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" data-t-content="meta.disk_title" content="There is a floppy disk for you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<meta name="twitter:creator" content="@felipebossolani">
+<meta name="twitter:title" data-t-content="meta.disk_title" content="There is a floppy disk for you">
+<meta name="twitter:description" data-t-content="meta.disk_description" content="Insert it, turn on the 1985 PC and read the message on the real MS-DOS 2.0.">
+<meta name="twitter:image" content="https://felipebossolani.github.io/bleedos/img/disk/en-green.jpg">
+<meta name="twitter:image:alt" data-t-content="meta.disk_title" content="There is a floppy disk for you">
+<link rel="icon" href="../../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../scene.css">
+<link rel="stylesheet" href="../../../style.css">
+<script src="../../../js/theme.js"></script>
+<script type="module" src="../../../js/main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="languages" role="group" data-t-aria-label="language.label">
+    <button type="button" lang="en" data-language="en" aria-label="English">EN</button>
+    <button type="button" lang="pt-BR" data-language="pt-BR" aria-label="Português">PT</button>
+    <button type="button" lang="es" data-language="es" aria-label="Español">ES</button>
+  </div>
+  <div class="sound">
+    <button type="button" id="mute" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <input type="range" id="volume" min="0" max="100" step="5" data-t-aria-label="sound.volume">
+  </div>
+  <button type="button" id="about-open" class="text" data-t="about.open"></button>
+</header>
+
+<main class="stage">
+  <div class="scene" id="scene">
+    <div class="photo" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="glass at-glass" id="glass">
+      <canvas id="screen" aria-hidden="true"></canvas>
+      <textarea id="keyboard" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" data-t-aria-label="machine.keyboard"></textarea>
+      <div class="ways-out" id="ways-out">
+        <button type="button" id="send-escape">Esc</button>
+        <button type="button" id="leave-full" data-t="machine.exit_full_screen"></button>
+      </div>
+      <div class="extra-keys" id="extra-keys" role="group" data-t-aria-label="keys.label">
+        <button type="button" data-key="Escape">Esc</button>
+        <button type="button" data-key="Tab">Tab</button>
+        <button type="button" data-key="Control" aria-pressed="false">Ctrl</button>
+        <button type="button" data-key="ArrowLeft" data-t-aria-label="keys.left">←</button>
+        <button type="button" data-key="ArrowUp" data-t-aria-label="keys.up">↑</button>
+        <button type="button" data-key="ArrowDown" data-t-aria-label="keys.down">↓</button>
+        <button type="button" data-key="ArrowRight" data-t-aria-label="keys.right">→</button>
+        <button type="button" data-key="F12">F12</button>
+      </div>
+    </div>
+
+    <button type="button" class="part at-power" id="power"></button>
+    <button type="button" class="part at-turbo" id="turbo" aria-pressed="false" data-t-aria-label="machine.turbo"></button>
+    <button type="button" class="part at-phosphor" id="phosphor"></button>
+    <button type="button" class="part at-zoom" id="full" data-t-aria-label="machine.full_screen" data-t-title="machine.full_screen"></button>
+    <button type="button" class="part drive at-drive-a" data-drive="0"></button>
+    <button type="button" class="part drive at-drive-b" data-drive="1"></button>
+    <i class="lamp at-power-light" id="power-light"></i>
+    <i class="lamp at-turbo-light" id="turbo-light"></i>
+    <i class="lamp wide at-light-a" id="light-a"></i>
+    <i class="lamp wide at-light-b" id="light-b"></i>
+    <i class="edge at-slot-a" id="edge-a"></i>
+    <i class="edge at-slot-b" id="edge-b"></i>
+
+    <div class="disks" id="disks" role="group" data-t-aria-label="disks.label"></div>
+  </div>
+
+  <aside class="note" id="note">
+    <p class="note-title" id="note-title"></p>
+    <p class="note-text" id="note-text"></p>
+    <button type="button" id="note-button"></button>
+  </aside>
+  <p class="hint" id="hint" role="status"></p>
+</main>
+
+<footer class="credits">
+  <span data-t="credits.author"></span>
+  <a href="https://x.com/felipebossolani" target="_blank" rel="noopener" data-t-aria-label="credits.x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.22-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a>
+  <a href="https://github.com/felipebossolani" target="_blank" rel="noopener" data-t-aria-label="credits.github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.95c-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.05.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.1-.26-.47-1.33.1-2.78 0 0 .89-.28 2.9 1.08a10 10 0 0 1 5.27 0c2-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.52.1 2.78.68.74 1.08 1.67 1.08 2.82 0 4.03-2.45 4.92-4.79 5.18.38.32.71.96.71 1.94v2.88c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.5z"/></svg></a>
+</footer>
+
+<section class="for-readers" data-t-aria-label="machine.screen_text">
+  <pre id="screen-text" tabindex="-1"></pre>
+  <div id="announcer" role="log" aria-live="polite"></div>
+</section>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form method="dialog" class="sheet">
+    <h1 id="editor-title" data-t="editor.title"></h1>
+    <button class="close" data-t-aria-label="about.close" value="close">×</button>
+    <div class="fields">
+      <label for="message" data-t="editor.message"></label>
+      <textarea id="message" rows="6" aria-describedby="message-hint message-count"></textarea>
+      <div class="under"><span id="message-hint" data-t="editor.message_hint"></span><output id="message-count" for="message"></output></div>
+      <p class="warning" id="warning" role="status"></p>
+      <label for="label" data-t="editor.label"></label>
+      <input id="label" type="text" autocomplete="off">
+      <fieldset><legend data-t="editor.label_color"></legend><div class="swatches" id="label-colors"></div></fieldset>
+      <fieldset><legend data-t="editor.phosphor"></legend><div class="swatches" id="phosphors"></div></fieldset>
+    </div>
+    <div class="result">
+      <canvas id="preview" role="img"></canvas>
+      <div class="actions">
+        <button type="button" id="copy" class="main" data-t="editor.copy"></button>
+        <button type="button" id="share" data-t="editor.share"></button>
+        <a id="post" target="_blank" rel="noopener" data-t="editor.post"></a>
+        <button type="button" id="picture" data-t="editor.picture"></button>
+        <a id="try" target="_blank" rel="noopener" data-t="editor.try"></a>
+      </div>
+      <p class="status" id="editor-status" role="status"></p>
+      <input id="link" type="text" readonly hidden data-t-aria-label="editor.copy_failed">
+      <p class="small" data-t="editor.privacy"></p>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="sheet single">
+    <h1 id="about-title" data-t="about.title"></h1>
+    <button class="close" data-t-aria-label="about.close" value="close">×</button>
+    <p data-t="about.what"></p>
+    <p data-t="about.keys"></p>
+    <p class="links">
+      <a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener" data-t="about.blood"></a>
+      <a href="https://github.com/felipebossolani/bleedos" target="_blank" rel="noopener" data-t="about.source"></a>
+      <a href="../../../msdos/LICENSE" target="_blank" rel="noopener" data-t="about.license"></a>
+    </p>
+    <p class="small" data-t="about.legal"></p>
+    <div class="credits-slot" id="about-credits"></div>
+  </form>
+</dialog>
+</body>
+</html>

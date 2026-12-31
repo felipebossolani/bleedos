@@ -56,7 +56,6 @@ export function setLanguage(name, { save = false } = {}) {
   current = name;
   if (save) store.set(STORED, name);
   document.documentElement.lang = name;
-  document.title = t("meta.title");
   translate();
   dispatchEvent(new Event("languagechanged"));
 }

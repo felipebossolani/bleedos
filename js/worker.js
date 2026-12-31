@@ -87,12 +87,12 @@ const handlers = {
     dos = files;
     post("ready");
   },
-  build({ id, kind, card, date }) {
+  build({ id, kind, card, about, date }) {
     // Disks are built on a drive that is not in use: the PC is off.
     if (on) throw new Error("turn the PC off first");
     const image = kind === "card" ? buildCardDisk(core, dos, card, date)
       : kind === "blank" ? buildBlankDisk(core)
-      : buildSystemDisk(core, dos, date);
+      : buildSystemDisk(core, dos, date, about);
     core.ejectDisk(0);
     post("built", { id, image }, [image.buffer]);
   },
