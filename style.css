@@ -156,6 +156,9 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
 .icon svg { width: 22px; height: 22px; display: block; margin: auto; fill: currentColor; }
 .icon .waves, .icon .cross { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .icon[aria-pressed="false"] .cross, .icon[aria-pressed="true"] .waves { display: none; }
+.source { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 8px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
+.source:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.source svg { width: 18px; height: 18px; fill: currentColor; }
 .credits { position: fixed; z-index: 5; left: max(16px, env(safe-area-inset-left)); bottom: max(2px, env(safe-area-inset-bottom)); display: flex; align-items: center; font-size: 13px; color: #fbeeda; }
 .credits a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
 .credits svg { width: 18px; height: 18px; fill: currentColor; }
@@ -205,7 +208,8 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .note-text { font-size: 14px; }
   .note::before { display: none; }
   .note-title { font-size: 17px; }
-  .bar { left: 4px; right: 4px; top: 0; justify-content: space-between; }
+  .bar { left: 4px; right: 4px; top: 0; gap: 0; justify-content: space-between; }
+  .source span { display: none; }
   .bar::before { content: ""; position: absolute; z-index: -1; inset: 0 -4px -10px; background: linear-gradient(var(--wall) 65%, transparent); }
   .sound input { width: 64px; }
   .credits { position: static; justify-content: center; }
@@ -232,7 +236,7 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .note-title { font-size: 15px; }
   .note-text { font-size: 13px; }
   .bar { flex-direction: column; align-items: center; gap: 0; right: 0; top: 0; background: color-mix(in srgb, var(--wall) 86%, transparent); }
-  .sound input { display: none; }
+  .sound input, .source span { display: none; }
   .languages { flex-direction: column; }
 }
 
