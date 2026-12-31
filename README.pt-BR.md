@@ -24,7 +24,7 @@ original, sem modificações, e permite mandar para alguém um disquete com um r
 
 ## Como rodar
 
-Você precisa de Node.js 22 ou mais novo, nasm, clang 16 ou mais novo, wasm-ld e **Blood 0.0.28** (versão fixa). O
+Você precisa de Node.js 22 ou mais novo, nasm, clang 16 ou mais novo, wasm-ld e **Blood 0.0.29** (versão fixa). O
 build procura o Blood em `.toolchain/blood/`, depois na variável `BLOOD` e depois no path.
 
 | Comando | O que faz |

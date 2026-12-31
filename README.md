@@ -25,7 +25,7 @@ unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
 
 ## Run it
 
-You need Node.js 22 or newer, nasm, clang 16 or newer, wasm-ld and **Blood 0.0.28** (pinned). The build looks for
+You need Node.js 22 or newer, nasm, clang 16 or newer, wasm-ld and **Blood 0.0.29** (pinned). The build looks for
 Blood in `.toolchain/blood/`, then in the `BLOOD` variable, then in the path.
 
 | Command | What it does |

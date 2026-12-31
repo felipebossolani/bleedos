@@ -26,7 +26,7 @@ original, sin modificaciones, y permite enviar a alguien un disquete con un mens
 
 ## Cómo ejecutarlo
 
-Necesitas Node.js 22 o posterior, nasm, clang 16 o posterior, wasm-ld y **Blood 0.0.28** (versión fija). La
+Necesitas Node.js 22 o posterior, nasm, clang 16 o posterior, wasm-ld y **Blood 0.0.29** (versión fija). La
 compilación busca Blood en `.toolchain/blood/`, luego en la variable `BLOOD` y luego en el path.
 
 | Comando | Qué hace |

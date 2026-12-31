@@ -10,7 +10,7 @@ import { sceneCss } from "./scene/layout.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
-const BLOOD_VERSION = "0.0.28";
+const BLOOD_VERSION = "0.0.29";
 
 const run = (command, args, options = {}) =>
   execFileSync(command, args, { cwd: ROOT, stdio: ["ignore", "pipe", "inherit"], ...options }).toString();
