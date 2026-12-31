@@ -58,8 +58,8 @@ export class Pc extends EventTarget {
     this.addEventListener(type, (e) => handler(e.data));
   }
 
-  async build(kind, card) {
-    return (await this.ask("build", { kind, card, date: new Date() })).image;
+  async build(kind, { card, about } = {}) {
+    return (await this.ask("build", { kind, card, about, date: new Date() })).image;
   }
 
   power(value, { fast = false } = {}) {

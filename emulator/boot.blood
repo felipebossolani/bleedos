@@ -50,6 +50,7 @@ priv fn power_on(mut m: Machine) {
     m.idle_polls = 0
     m.key_waits = 0
     m.driver_done = 0
+    m.clear_match = 0
     m.disk_busy = 0
     m.disk_status = 0
     m.disk_changed = [0, 0]

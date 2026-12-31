@@ -62,13 +62,36 @@ test("Should_AskForASystemDisk_When_TheDriveIsEmptyOrTheDiskIsBlank", async () =
 
 test("Should_ListEveryFileButTheHiddenOne_When_RunningDir", async () => {
   const out = (await bootedPc()).command("DIR");
-  for (const name of ["COMMAND  COM    15480", "CHKDSK   COM", "DEBUG    COM", "SORT     EXE", "CREDITS  TXT"]) has(out, name);
-  has(out, "8 File(s)");
+  for (const name of ["COMMAND  COM    15480", "CHKDSK   COM", "DEBUG    COM", "SORT     EXE", "CREDITS  TXT", "BLEEDOS  BAT"]) has(out, name);
+  has(out, "9 File(s)");
   hasNot(out, "MSDOS");
 });
 
 test("Should_ShowTheVersion_When_RunningVer", async () => {
   has((await bootedPc()).command("VER"), "MS-DOS Version  2.00");
+});
+
+test("Should_ClearTheScreen_When_RunningCls", async () => {
+  const rows = (await bootedPc()).command("CLS");
+  assert.deepEqual(rows.filter(Boolean), ["A>"]);
+});
+
+test("Should_TellAboutTheProject_When_RunningTheBatchFile", async () => {
+  const rows = (await bootedPc()).command("BLEEDOS");
+  assert.deepEqual(rows.slice(3, 15), [
+    "",
+    "     ██████    ██        ████████  ████████  ██████      ████      ██████",
+    "     ██    ██  ██        ██        ██        ██    ██  ██    ██  ██",
+    "     ██████    ██        ██████    ██████    ██    ██  ██    ██    ████",
+    "     ██    ██  ██        ██        ██        ██    ██  ██    ██        ██",
+    "     ██████    ████████  ████████  ████████  ██████      ████    ██████",
+    "",
+    "     Até já, coração!",
+    "",
+    "     https://example.com/x",
+    "",
+    "A>",
+  ]);
 });
 
 test("Should_ShowTheAuthor_When_TypingTheCreditsFile", async () => {

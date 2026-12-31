@@ -190,6 +190,25 @@ priv fn console_take(mut m: Machine) -> u32 {
     c
 }
 
+/// CLS of this COMMAND.COM prints ESC [ 2 J and expects the console to obey.
+/// It is the only sequence known here.
+@overflow(wrap)
+priv fn console_print(mut m: Machine, c: u32) {
+    let expected = match m.clear_match {
+        0 => 27
+        1 => 0x5B
+        2 => 0x32
+        _ => 0x4A
+    }
+    m.clear_match = if c == expected { m.clear_match + 1 } else if c == 27 { 1 } else { 0 }
+    if m.clear_match == 4 {
+        m.clear_match = 0
+        clear_screen(mut m)
+    } else {
+        teletype(mut m, c)
+    }
+}
+
 @overflow(wrap)
 priv fn console_driver(mut m: Machine, command: u32) -> u32 {
     let packet = m.packet
@@ -229,7 +248,7 @@ priv fn console_driver(mut m: Machine, command: u32) -> u32 {
             let address = far_pointer(m, packet + PACKET_ADDRESS)
             for i in 0..count {
                 let c = peek8(m, address + i)
-                teletype(mut m, c)
+                console_print(mut m, c)
             }
             STATUS_DONE
         }

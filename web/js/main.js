@@ -489,8 +489,13 @@ try {
     { id: "blank", key: "disks.blank", color: "blue", kind: "blank" },
   ];
   if (card) plan.unshift({ id: "card", label: card.label.trim(), color: card.color, kind: "card" });
+  const about = [
+    t("batch.where"), t("batch.dos"), t("batch.blood"), "",
+    t("batch.send"), "https://felipebossolani.github.io/bleedos", "",
+    `${t("credits.author")}   @felipebossolani`,
+  ];
   for (const disk of plan) {
-    disk.image = await pc.build(disk.kind, card);
+    disk.image = await pc.build(disk.kind, { card, about });
     addDisk(disk);
   }
   pc.listen("frame", ({ cells, cursor, waiting }) => {

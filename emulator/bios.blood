@@ -88,7 +88,7 @@ priv fn host_call(mut m: Machine, call: u32) {
         0x1A => clock_service(mut m)
         CALL_FAST_OUTPUT => {
             let c = m.regs[AX] & 0xFF
-            teletype(mut m, c)
+            console_print(mut m, c)
         }
         CALL_END_OF_INTERRUPT => end_of_interrupt(mut m)
         CALL_BOOT => boot(mut m)

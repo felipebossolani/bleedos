@@ -66,6 +66,8 @@ pub struct Machine {
     insert_mode: u32
     /// Bytes already moved by a driver call that had to wait.
     driver_done: u32
+    /// How much of the clear screen sequence the console just printed.
+    clear_match: u32
 
     // Floppy drives.
     disk_present: [u32; 2]
