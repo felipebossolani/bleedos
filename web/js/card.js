@@ -16,6 +16,10 @@ export const COLUMNS = 76;
 export const PHOSPHOR_NAMES = ["green", "amber", "blood"];
 export const LABEL_NAMES = ["cream", "yellow", "blue", "green", "orange", "red"];
 
+/** Where the link of a disk points. Preview robots never see the part after "#",
+ *  so each language and label color has its own page, with its own picture. */
+export const diskPath = (language, color) => `disk/${language.toLowerCase()}/${color}/`;
+
 const VERSION = "1";
 const MAX_BYTES = 2 + MAX_LABEL + MAX_MESSAGE + 2;
 const MAX_LINK = 2 + Math.ceil((MAX_BYTES * 4) / 3);

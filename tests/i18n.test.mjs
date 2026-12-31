@@ -23,7 +23,7 @@ test("Should_HaveTheSameKeysAndValues_When_ComparingLanguages", () => {
 });
 
 test("Should_UseOnlyKnownKeys_And_UseThemAll", () => {
-  const code = readdirSync(join(ROOT, "web/js")).map((f) => read(`web/js/${f}`)).join("\n") + read("web/index.html");
+  const code = readdirSync(join(ROOT, "web/js")).map((f) => read(`web/js/${f}`)).join("\n") + read("web/index.html") + read("tools/disk-pages.mjs") + read("tools/social.mjs");
   const known = Object.keys(copy.en);
   const groups = new Set(known.map((k) => k.split(".")[0]));
   const used = new Set([...code.matchAll(/["`]([a-z]+\.[a-z_]+)["`]/g)].map((m) => m[1]).filter((k) => groups.has(k.split(".")[0])));
@@ -35,7 +35,7 @@ test("Should_UseOnlyKnownKeys_And_UseThemAll", () => {
 test("Should_PrintOnTheDosScreen_When_TheTextGoesToTheCrt", () => {
   for (const language of LANGUAGES) {
     for (const [key, text] of Object.entries(copy[language])) {
-      if (!/^(map|error)\./.test(key)) continue;
+      if (!/^(map|error|batch)\./.test(key)) continue;
       assert.ok([...text].every((c) => code850(c) !== undefined), `${language} ${key}`);
       assert.ok(text.length <= 80, `${language} ${key} is ${text.length} wide`);
       if (/^map\.(free|vectors|drivers|kernel|command|program|changed)$/.test(key)) assert.ok(text.length <= 20, key);

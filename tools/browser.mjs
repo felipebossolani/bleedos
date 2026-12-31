@@ -157,7 +157,7 @@ class Page {
 
   async shot(path, clip) {
     const { data } = await this.send("Page.captureScreenshot", {
-      format: "png", ...(clip && { clip: { ...clip, scale: 1 } }),
+      format: path.endsWith(".jpg") ? "jpeg" : "png", ...(path.endsWith(".jpg") && { quality: 86 }), ...(clip && { clip: { ...clip, scale: 1 } }),
     });
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, Buffer.from(data, "base64"));

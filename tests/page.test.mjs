@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { Browser, hasBrowser, sleep } from "../tools/browser.mjs";
 import { serve } from "../tools/serve.mjs";
-import { encodeCard } from "../web/js/card.js";
+import { LABEL_NAMES, diskPath, encodeCard } from "../web/js/card.js";
 
 const LANGUAGES = ["en-US", "pt-BR", "es-MX"];
 const TEXT = "document.getElementById('screen-text').textContent";
@@ -80,6 +80,28 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     await finish(page);
   });
 
+  test("Should_HaveItsOwnPreview_When_TheLinkCarriesADisk", async () => {
+    for (const language of ["en", "pt-BR", "es"]) {
+      const copy = await (await fetch(`${home}i18n/${language}.json`)).json();
+      for (const color of LABEL_NAMES) {
+        const html = await (await fetch(home + diskPath(language, color))).text();
+        const tag = (name) => html.match(new RegExp(`<meta (?:property|name)="${name}"[^>]* content="([^"]*)"`))?.[1];
+        for (const site of ["og", "twitter"]) {
+          assert.equal(tag(`${site}:title`), copy["meta.disk_title"]);
+          assert.equal(tag(`${site}:description`), copy["meta.disk_description"]);
+          const picture = await fetch(home + tag(`${site}:image`).replace(/.*\/bleedos\//, ""));
+          assert.equal(picture.headers.get("content-type"), "image/jpeg");
+        }
+        assert.equal(tag("twitter:card"), "summary_large_image");
+        assert.equal(tag("og:url"), undefined, "a fixed address would lose the disk");
+      }
+    }
+    const page = await open(`${diskPath("pt-BR", "red")}#${encodeCard({ message: "x", color: "red" })}`, { language: "es" });
+    assert.equal(await page.run("document.title"), "Hay un disquete para ti");
+    assert.equal(await page.run("document.querySelectorAll('.disk').length"), 3);
+    await finish(page);
+  });
+
   test("Should_KeepThePcRunning_When_ChangingLanguageSizeAndFullScreen", async () => {
     const page = await open();
     await page.click("#power");
@@ -121,7 +143,7 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     assert.equal(await page.run("document.getElementById('message').value"), 'Hi ? "you"');
     assert.match(await page.run("document.getElementById('warning').textContent"), /DOS does not have/);
     const link = await page.run("document.getElementById('try').href");
-    assert.ok(link.startsWith(`${home}#1.`), link);
+    assert.ok(link.startsWith(`${home}disk/en/cream/#1.`), link);
     const post = decodeURIComponent(await page.run("document.getElementById('post').href"));
     assert.ok(!post.includes("Hi ?"), post);
     await finish(page);

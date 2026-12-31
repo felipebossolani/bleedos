@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { buildFont } from "./font/build.mjs";
+import { writeDiskPages } from "./disk-pages.mjs";
 import { sceneCss } from "./scene/layout.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -67,6 +68,7 @@ export function build() {
 
   cpSync(join(ROOT, "web"), DIST, { recursive: true });
   cpSync(join(ROOT, "i18n"), join(DIST, "i18n"), { recursive: true });
+  writeDiskPages(ROOT, DIST);
   writeFileSync(join(DIST, "scene.css"), sceneCss());
   cpSync(join(ROOT, "third_party/msdos"), join(DIST, "msdos"), { recursive: true });
   writeFileSync(join(DIST, "font.bin"), buildFont());
