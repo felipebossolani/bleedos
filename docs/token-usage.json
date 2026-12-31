@@ -32,6 +32,17 @@
         "totalTokens": 15162392,
         "totalCost": 12.842141599999996
       }
+    },
+    {
+      "stage": "After stage 5: link previews, video, license",
+      "cumulative": {
+        "inputTokens": 242,
+        "outputTokens": 325511,
+        "cacheCreationTokens": 840927,
+        "cacheReadTokens": 22984929,
+        "totalTokens": 24151609,
+        "totalCost": 17.835589799999997
+      }
     }
   ],
   "models": [
