@@ -8,6 +8,7 @@ import { Core } from "../web/js/core.js";
 import { buildLibraryDisk } from "../web/js/disks.js";
 import { keyFor } from "../web/js/keys.js";
 import { LIBRARY } from "../web/js/library.js";
+import { shades } from "../web/js/screen.js";
 import { ROOT } from "./build.mjs";
 
 /** What to do on each disk: a line to type, or keys to press one by one. */
@@ -18,6 +19,15 @@ const SCRIPTS = {
   kroz: [["KINGDOM", 5], [["c", "f", "n", "n", " ", " ", " ", " "], 4]],
   zzt: [["ZZT", 10], [["k", "c", "Escape"], 4], [["p", " "], 4]],
   rogue: [["ELIZA", 4], ["Hello", 3], ["I am stuck in 1985", 3], ["My computer has no mouse", 3]],
+  small: [["2048", 6], [["Enter", ..."awsdawdawsaswaadswasawdswasdwasawsdwasda"], 1]],
+  "7iles": [["SOKOBAN", 3], ["1", 3], [["ArrowUp", "ArrowUp"], 1]],
+  space: [["MENU", 5], ["1", 25], ["", 3], ["SRS", 5], ["LRS", 4]],
+  casino: [["MENU", 5], ["2", 6], ["10", 4]],
+  sports: [["MENU", 5], ["1", 6], ["6", 3], ["YALE", 4], ["1", 4], ["2", 4]],
+  board: [["MENU", 5], ["1", 6]],
+  empires: [["MENU", 5], ["1", 8], ["0", 3], ["10", 3]],
+  oddities: [["MENU", 5], ["1", 6], ["18,9", 12]],
+  masm: [["BUILD HELLO", 30], ["HELLO", 2]],
   gwbasic: [["GWBASIC", 4], ["10 FOR I=1 TO 12", 1], ["20 PRINT TAB(20+15*SIN(I/2));\"BLEEDOS\"", 1], ["30 NEXT", 1], ["LIST", 1], ["RUN", 2]],
   tools: [["TINYASM -f bin HELLO.ASM -o HELLO.COM", 8], ["UHEX HELLO.ASM", 3]],
 };
@@ -25,17 +35,18 @@ const SCRIPTS = {
 const font = readFileSync(join(ROOT, "dist/font.bin"));
 const wasm = readFileSync(join(ROOT, "dist/bleedos.wasm"));
 const [WIDTH, HEIGHT] = [640, 400];
+const [GLASS, TEXT, BRIGHT] = [[11, 18, 13], [71, 215, 102], [168, 255, 184]];
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const PALETTE = Buffer.from(Array.from({ length: 256 }, (_, i) => (i < 208 ? mix(GLASS, TEXT, i / 208) : mix(TEXT, BRIGHT, (i - 208) / 47))).flat());
 
-/** A PNG with four colors: background, text, bright text. */
+/** A PNG with 256 shades of green, from the glass to a full bright dot. */
 function png(cells) {
-  const rows = Buffer.alloc(HEIGHT * (1 + WIDTH / 4));
+  const rows = Buffer.alloc(HEIGHT * (1 + WIDTH));
   for (let y = 0; y < HEIGHT; y++) {
     for (let x = 0; x < WIDTH; x++) {
       const cell = (((y / 16) | 0) * 80 + ((x / 8) | 0)) * 2;
-      const attribute = cells[cell + 1];
-      const inverse = (attribute & 0x70) !== 0 && (attribute & 0x07) === 0;
-      const dot = Boolean(attribute && font[cells[cell] * 16 + (y % 16)] & (0x80 >> (x % 8))) !== inverse;
-      if (dot) rows[y * (1 + WIDTH / 4) + 1 + (x >> 2)] |= (attribute & 8 ? 2 : 1) << (6 - (x % 4) * 2);
+      const [ink, paper] = shades(cells[cell + 1]);
+      rows[y * (1 + WIDTH) + 1 + x] = font[cells[cell] * 16 + (y % 16)] & (0x80 >> (x % 8)) ? ink : paper;
     }
   }
   const chunk = (name, data) => {
@@ -48,10 +59,10 @@ function png(cells) {
   const head = Buffer.alloc(13);
   head.writeUInt32BE(WIDTH, 0);
   head.writeUInt32BE(HEIGHT, 4);
-  head.set([2, 3], 8);
+  head.set([8, 3], 8);
   return Buffer.concat([
     Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), chunk("IHDR", head),
-    chunk("PLTE", Buffer.from("0b120d47d766a8ffb8000000", "hex")), chunk("IDAT", deflateSync(rows, { level: 9 })), chunk("IEND", Buffer.alloc(0)),
+    chunk("PLTE", PALETTE), chunk("IDAT", deflateSync(rows, { level: 9 })), chunk("IEND", Buffer.alloc(0)),
   ]);
 }
 

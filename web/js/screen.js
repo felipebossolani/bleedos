@@ -10,6 +10,18 @@ export const PHOSPHORS = {
   blood: [1.0, 0.16, 0.13],
 };
 
+/** How bright each of the 16 colors of the card looks on a screen of one color. */
+const INK = [0, 120, 170, 185, 140, 155, 175, 208, 110, 190, 225, 235, 205, 215, 245, 255];
+const PAPER = [0, 34, 72, 86, 46, 58, 80, 208];
+
+/** The light of the text and of what is behind it, for one attribute of the card. */
+export function shades(attribute) {
+  const [ink, paper] = [INK[attribute & 15], PAPER[(attribute >> 4) & 7]];
+  // Two colors can look the same here: the text must still be read, unless it hides on purpose.
+  if (Math.abs(ink - paper) >= 60 || (attribute & 7) === ((attribute >> 4) & 7)) return [ink, paper];
+  return [paper > 100 ? 40 : paper + 110, paper];
+}
+
 const VERTEX = `#version 300 es
 in vec2 p; out vec2 uv;
 void main() { uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -210,18 +222,19 @@ export class Screen {
     for (let cell = 0; cell < 2000; cell++) {
       const code = cells[cell * 2] * 16;
       const attribute = cells[cell * 2 + 1];
-      const inverse = (attribute & 0x70) !== 0 && (attribute & 0x07) === 0;
-      const ink = attribute & 0x08 ? 255 : 208;
-      const hidden = attribute === 0;
+      const [ink, paper] = shades(attribute);
       const at = ((cell / 80) | 0) * 16 * WIDTH + (cell % 80) * 8;
       const underCursor = blink && cell === this.cursor.offset && this.cursor.start < 32;
       for (let y = 0; y < 16; y++) {
-        let row = hidden ? 0 : font[code + y];
-        if (inverse) row ^= 0xff;
+        let row = font[code + y];
+        let light = ink;
         // The cursor shape counts 8 lines per character.
-        if (underCursor && y >= this.cursor.start * 2 && y <= this.cursor.end * 2 + 1) row = 0xff;
+        if (underCursor && y >= this.cursor.start * 2 && y <= this.cursor.end * 2 + 1) {
+          row = 0xff;
+          light = Math.max(ink, 208);
+        }
         const from = at + y * WIDTH;
-        for (let x = 0; x < 8; x++) pixels[from + x] = row & (0x80 >> x) ? ink : 0;
+        for (let x = 0; x < 8; x++) pixels[from + x] = row & (0x80 >> x) ? light : paper;
       }
     }
   }
