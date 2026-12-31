@@ -1,0 +1,140 @@
+// The page in a real browser (headless Chrome).
+import assert from "node:assert/strict";
+import { after, before, describe, test } from "node:test";
+import { Browser, hasBrowser, sleep } from "../tools/browser.mjs";
+import { serve } from "../tools/serve.mjs";
+import { encodeCard } from "../web/js/card.js";
+
+const LANGUAGES = ["en-US", "pt-BR", "es-MX"];
+const TEXT = "document.getElementById('screen-text').textContent";
+const READY = "document.documentElement.dataset.ready === 'true'";
+
+/** Elements whose text is cut or leaves the window. The desk itself is wider on purpose. */
+const OVERFLOWS = `(() => {
+  const bad = [];
+  for (const e of document.querySelectorAll("body *")) {
+    if (e.closest(".for-readers, .disks, svg") || e.matches(".scene, .scene > *, .extra-keys")) continue;
+    const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+    const r = e.getBoundingClientRect();
+    if (!own || !r.width || getComputedStyle(e).visibility === "hidden") continue;
+    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline") bad.push("cut: " + e.textContent.trim());
+    if (r.left < -0.5 || r.right > innerWidth + 0.5) bad.push("outside: " + e.textContent.trim());
+  }
+  if (document.documentElement.scrollWidth > innerWidth) bad.push("the page scrolls sideways");
+  return bad;
+})()`;
+
+describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concurrency: 3 }, () => {
+  let server, browser, home;
+  before(async () => {
+    server = await serve(0);
+    home = `http://localhost:${server.address().port}/`;
+    browser = await Browser.launch();
+  });
+  after(async () => {
+    await browser.close();
+    server.close();
+  });
+  const open = async (hash = "", options) => {
+    const page = await browser.open(home + hash, options);
+    await page.until(READY);
+    return page;
+  };
+  const finish = async (page) => {
+    assert.deepEqual(page.problems, []);
+    await page.close();
+  };
+
+  for (const language of LANGUAGES) {
+    test(`Should_FitAllText_When_TheScreenIs360Wide_${language}`, async () => {
+      const options = { size: [360, 740], phone: true, language };
+      const page = await open("", options);
+      assert.deepEqual(await page.run(OVERFLOWS), []);
+      await page.run("document.getElementById('note-button').click()");
+      assert.deepEqual(await page.run(OVERFLOWS), []);
+      await page.run("document.getElementById('editor').close(); document.getElementById('about-open').click()");
+      assert.deepEqual(await page.run(OVERFLOWS), []);
+      const small = await page.run(`[...document.querySelectorAll(".credits a")].filter((a) => a.offsetWidth < 44 || a.offsetHeight < 44).length`);
+      assert.equal(small, 0);
+      await finish(page);
+      const received = await open(`#${encodeCard({ message: "x" })}`, options);
+      assert.deepEqual(await received.run(OVERFLOWS), []);
+      await finish(received);
+    });
+  }
+
+  test("Should_ShowTheMessageThenOfferAReply_When_OpeningALink", async () => {
+    const message = "<img src=x onerror=alert(1)>\nAté já, Zé!";
+    const page = await open(`#${encodeCard({ message, label: "<b>oi</b>", phosphor: "blood" })}`, { language: "pt-BR" });
+    const note = "document.getElementById('note').innerText";
+    assert.match(await page.run(note), /Mensagem escrita por um visitante/);
+    await page.click("#note-button");
+    await page.until("document.querySelector('.hint').textContent !== ''");
+    await page.press("a"); // skips the boot
+    await page.until(`${note}.includes("Responder com um disquete")`, 30000);
+    await page.until(`${TEXT}.endsWith("A>")`);
+    const text = await page.run(TEXT);
+    assert.ok(text.includes("  <img src=x onerror=alert(1)>\n  Até já, Zé!"), text);
+    assert.match(await page.run(note), /Mensagem escrita por um visitante/);
+    assert.equal(await page.run("document.querySelectorAll('img').length"), 0);
+    await finish(page);
+  });
+
+  test("Should_KeepThePcRunning_When_ChangingLanguageSizeAndFullScreen", async () => {
+    const page = await open();
+    await page.click("#power");
+    await sleep(300);
+    await page.press("a");
+    await page.until(`${TEXT}.endsWith("Enter new date:")`);
+    await page.type("\n\nVER\n");
+    await page.until(`${TEXT}.trimEnd().endsWith("A>") && ${TEXT}.includes("A>VER")`);
+    const before = await page.run(TEXT);
+    await page.click('[data-language="es"]');
+    assert.equal(await page.run("document.documentElement.lang"), "es");
+    assert.match(await page.run("document.querySelector('.credits').innerText"), /Creado por Felipe Bossolani/);
+    await page.press("Enter", { modifiers: 1 });
+    await page.until("document.documentElement.classList.contains('full')");
+    await page.send("Emulation.setDeviceMetricsOverride", { width: 900, height: 700, deviceScaleFactor: 1, mobile: false });
+    await sleep(800);
+    assert.equal(await page.run(TEXT), before);
+    const ratio = await page.run("(() => { const r = document.getElementById('screen').getBoundingClientRect(); return r.width / r.height; })()");
+    assert.ok(Math.abs(ratio - 4 / 3) < 0.01, `ratio ${ratio}`);
+    await page.press("Enter", { modifiers: 1 });
+    await page.until("!document.documentElement.classList.contains('full')");
+    await finish(page);
+  });
+
+  test("Should_ExplainInDosStyle_When_TheLinkIsBad", async () => {
+    const page = await open("#1.AAAAAAAA", { language: "es" });
+    assert.match(await page.run("document.getElementById('announcer').textContent"), /Este disquete está dañado/);
+    await page.click("#power");
+    await sleep(200);
+    await page.press("a");
+    await page.until(`${TEXT}.includes("MS-DOS version 2.00")`);
+    await finish(page);
+  });
+
+  test("Should_WriteAValidLinkAndWarn_When_UsingTheEditor", async () => {
+    const page = await open();
+    await page.click("#note-button");
+    await page.run(`(() => { const m = document.getElementById("message"); m.value = "Hi 👋 “you”"; m.dispatchEvent(new Event("input")); })()`);
+    assert.equal(await page.run("document.getElementById('message').value"), 'Hi ? "you"');
+    assert.match(await page.run("document.getElementById('warning').textContent"), /DOS does not have/);
+    const link = await page.run("document.getElementById('try').href");
+    assert.ok(link.startsWith(`${home}#1.`), link);
+    const post = decodeURIComponent(await page.run("document.getElementById('post').href"));
+    assert.ok(!post.includes("Hi ?"), post);
+    await finish(page);
+  });
+
+  test("Should_EjectAndInsert_When_TappingDisks", async () => {
+    const page = await open();
+    const count = "document.querySelectorAll('.disk').length";
+    assert.equal(await page.run(count), 1);
+    await page.click("[data-drive='0']");
+    await page.until(`${count} === 2`);
+    await page.click(".disk");
+    await page.until(`${count} === 1`);
+    await finish(page);
+  });
+});

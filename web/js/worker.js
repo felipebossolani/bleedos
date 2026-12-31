@@ -19,7 +19,7 @@ let mapOpen = false;
 let mapAt = 0;
 let sent = new Uint8Array(4000);
 let sentCursor = -1;
-let sentWaits = -1;
+let sentWaiting = false;
 
 const post = (type, data = {}, transfer = []) => self.postMessage({ type, ...data }, transfer);
 
@@ -27,15 +27,15 @@ function sendFrame() {
   const cells = core.screen();
   const cursor = core.cursor();
   const cursorKey = cursor.offset | (cursor.start << 16) | (cursor.end << 24);
-  const waits = core.waiting() ? core.keyWaits() : -1;
-  let changed = cursorKey !== sentCursor || waits !== sentWaits;
+  const waiting = core.waiting();
+  let changed = cursorKey !== sentCursor || waiting !== sentWaiting;
   for (let i = 0; !changed && i < 4000; i++) changed = cells[i] !== sent[i];
   if (!changed) return;
   sent.set(cells);
   sentCursor = cursorKey;
-  sentWaits = waits;
+  sentWaiting = waiting;
   const copy = cells.slice();
-  post("frame", { cells: copy, cursor, waiting: waits >= 0 }, [copy.buffer]);
+  post("frame", { cells: copy, cursor, waiting }, [copy.buffer]);
 }
 
 /** Turbo goes as fast as this computer allows, with room to spare. */
@@ -113,9 +113,8 @@ const handlers = {
   },
   key({ code }) {
     if (!on) return;
-    const accepted = core.key(code);
-    if (!accepted) post("full");
-    if (core.waiting() || core.keyWaits() === sentWaits) wake();
+    core.key(code);
+    if (core.waiting()) wake();
   },
   insert({ drive, image }) {
     core.insertDisk(drive, image);

@@ -49,19 +49,30 @@ float sharp(vec2 at) {
   pixel = seam + clamp((pixel - seam) / width, -0.5, 0.5);
   return texture(light, pixel / TEXT).r;
 }
+// On a small monitor several dots share one screen pixel: average them all.
+float dots(vec2 at) {
+  vec2 step_ = fwidth(at);
+  if (step_.y * TEXT.y < 1.05) return sharp(at);
+  float sum = 0.0;
+  for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) {
+    sum += texture(light, at + (vec2(x, y) - 1.5) * 0.25 * step_).r;
+  }
+  return min(1.0, sum / 16.0 * 1.35);
+}
 void main() {
   vec2 c = uv * 2.0 - 1.0;
   c *= 1.0 + curve * vec2(0.022, 0.030) * (c.yx * c.yx);
   // The picture does not touch the edge of the glass.
   vec2 at = (c * vec2(1.05, 1.06)) * 0.5 + 0.5;
   float inside = step(0.0, at.x) * step(at.x, 1.0) * step(0.0, at.y) * step(at.y, 1.0);
-  float text = sharp(at) * inside;
+  float text = dots(at) * inside;
   float beam = 1.0;
   if (lines > 0.0) {
     float row = fract(at.y * TEXT.y);
     beam = 1.0 - lines * smoothstep(0.25, 0.5, abs(row - 0.5));
   }
-  float halo = texture(glow, at).r;
+  vec2 out_ = max(abs(at - 0.5) - 0.5, 0.0);
+  float halo = texture(glow, at).r * exp(-dot(out_, vec2(70.0)));
   vec2 far = abs(c);
   float edge = 1.0 - 0.22 * dot(c * c, c * c) * 0.5 * curve;
   float raster = 0.018 * inside * beam;
@@ -82,21 +93,40 @@ export class Screen {
     this.powered = false;
     this.power = 0;
     this.quiet = matchMedia("(prefers-reduced-motion: reduce)");
-    this.dirty = true;
-    this.settled = 0;
+    this.smoothUntil = 0;
+    this.trailUntil = 0;
+    this.drawnAt = 0;
+    this.blink = false;
     this.gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
     if (this.gl) this.#setup();
     else this.plain = canvas.getContext("2d");
     canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
     canvas.addEventListener("webglcontextrestored", () => {
       this.#setup();
-      this.dirty = true;
+      this.#change();
     });
-    this.quiet.addEventListener("change", () => (this.dirty = true));
+    this.quiet.addEventListener("change", () => this.#change());
     new ResizeObserver(() => this.#resize()).observe(canvas);
     this.#resize();
-    this.frame = this.frame.bind(this);
-    requestAnimationFrame(this.frame);
+    setInterval(() => {
+      if (!this.powered && !this.blink) return;
+      this.blink = this.powered && !this.blink;
+      this.#change(false);
+    }, 267);
+  }
+
+  /** Something new to show. Only text gets every frame; a blink needs a few. */
+  #change(smooth = true) {
+    const now = performance.now();
+    this.dirty = true;
+    this.trailUntil = now + 400;
+    if (smooth) this.smoothUntil = now + 450;
+    this.#ask();
+  }
+
+  #ask() {
+    clearTimeout(this.later);
+    this.asked ||= requestAnimationFrame((now) => this.#frame(now));
   }
 
   #program(fragment) {
@@ -156,26 +186,23 @@ export class Screen {
     if (width === this.canvas.width && height === this.canvas.height) return;
     this.canvas.width = width;
     this.canvas.height = height;
-    this.dirty = true;
-    this.settled = 0;
+    this.#change();
   }
 
   show(cells, cursor) {
     this.cells.set(cells);
     this.cursor = cursor;
-    this.dirty = true;
+    this.#change();
   }
 
   setPower(value) {
     this.powered = value;
-    this.dirty = true;
-    this.settled = 0;
+    this.#change();
   }
 
   setPhosphor(name) {
     this.phosphor = name in PHOSPHORS ? name : "green";
-    this.dirty = true;
-    this.settled = 0;
+    this.#change();
   }
 
   #paint(blink) {
@@ -199,31 +226,24 @@ export class Screen {
     }
   }
 
-  frame(now) {
-    requestAnimationFrame(this.frame);
+  #frame(now) {
+    this.asked = 0;
     const calm = this.quiet.matches;
-    const blink = this.powered && Math.floor(now / 267) % 2 === 0;
-    if (blink !== this.blink) {
-      this.blink = blink;
-      this.dirty = true;
-    }
+    const frames = Math.min(8, Math.max(0.2, (now - this.drawnAt) / 16.7));
+    this.drawnAt = now;
     const goal = this.powered ? 1 : 0;
-    const speed = calm ? 1 : this.powered ? 0.035 : 0.12;
-    if (this.power !== goal) {
-      this.power += Math.max(-speed, Math.min(speed, goal - this.power));
-      if (Math.abs(this.power - goal) < 0.001) this.power = goal;
-      this.settled = 0;
-    }
+    const speed = calm ? 1 : (this.powered ? 0.035 : 0.12) * frames;
+    this.power += Math.max(-speed, Math.min(speed, goal - this.power));
     if (this.dirty) {
       this.dirty = false;
-      this.settled = 0;
-      this.#paint(blink);
+      this.#paint(this.blink);
       this.fresh = true;
     }
-    // Nothing moves once the trail is gone: no work, no battery.
-    if (this.settled++ > 40 || document.hidden) return;
-    if (this.gl) this.#draw(calm);
+    if (this.gl) this.#draw(calm, frames);
     else this.#drawPlain();
+    // Nothing moves once the trail is gone: no work, no battery.
+    if (this.power !== goal || now < this.smoothUntil) this.#ask();
+    else if (now < this.trailUntil) this.later = setTimeout(() => this.#ask(), 60);
   }
 
   #pass({ program, uniforms }, target, values, textures) {
@@ -243,7 +263,7 @@ export class Screen {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  #draw(calm) {
+  #draw(calm, frames) {
     const gl = this.gl;
     if (gl.isContextLost()) return;
     if (this.fresh) {
@@ -254,7 +274,7 @@ export class Screen {
     }
     const [next, before] = this.lights;
     this.lights = [before, next];
-    this.#pass(this.decay, next, { keep: calm ? 0 : 0.84 }, { text: this.text, before });
+    this.#pass(this.decay, next, { keep: calm ? 0 : 0.84 ** frames }, { text: this.text, before });
     const [a, b] = this.glows;
     this.#pass(this.blur, a, { delta: [2 / WIDTH, 0] }, { source: next });
     this.#pass(this.blur, b, { delta: [0, 2 / HEIGHT] }, { source: a });

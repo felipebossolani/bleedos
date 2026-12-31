@@ -1,7 +1,7 @@
 // Runs the hardware captured 8086 tests: https://github.com/SingleStepTests/8086
 // Every opcode is reported. A failure is never skipped.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
@@ -116,6 +116,20 @@ test("Should_MatchTheRealChip_When_RunningTheMinimalCoreSuite", { skip: !existsS
   for (const r of failed) console.log(`${r.opcode}: ${r.passed} passed, ${r.failed} failed. ${r.example}`);
   const total = report.reduce((n, r) => n + r.passed, 0);
   console.log(`${report.length} files, ${total} passed, ${report.reduce((n, r) => n + r.failed, 0)} failed`);
+  if (process.env.CPU_REPORT) {
+    const rows = report.map((r) => `| ${r.opcode} | ${r.passed} | ${r.failed} |`);
+    writeFileSync(join(ROOT, "docs/cpu-tests.md"), `# CPU test report
+
+[SingleStepTests/8086](https://github.com/SingleStepTests/8086), v2/minimal/core, with its flag masks.
+Written by \`CPU_REPORT=1 node --test tests/cpu.test.mjs\`.
+Names with a dot are the opcode and the extension in the ModR/M byte.
+
+| Opcode | Passed | Failed |
+|---|---:|---:|
+${rows.join("\n")}
+| **Total** | ${total} | ${report.reduce((n, r) => n + r.failed, 0)} |
+`);
+  }
   assert.ok(total > 6000, "the suite looks incomplete");
   assert.equal(failed.length, 0);
 });

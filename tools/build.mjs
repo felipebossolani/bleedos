@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { buildFont } from "./font/build.mjs";
+import { sceneCss } from "./scene/layout.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -65,6 +66,8 @@ export function build() {
   if (imports.length) throw new Error(`The module must have no imports: ${JSON.stringify(imports)}`);
 
   cpSync(join(ROOT, "web"), DIST, { recursive: true });
+  cpSync(join(ROOT, "i18n"), join(DIST, "i18n"), { recursive: true });
+  writeFileSync(join(DIST, "scene.css"), sceneCss());
   cpSync(join(ROOT, "third_party/msdos"), join(DIST, "msdos"), { recursive: true });
   writeFileSync(join(DIST, "font.bin"), buildFont());
   return { raw: statSync(wasm).size, gzip: gzipSync(bytes, { level: 9 }).length };
