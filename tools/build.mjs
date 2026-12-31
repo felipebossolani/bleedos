@@ -71,6 +71,7 @@ export function build() {
   writeDiskPages(ROOT, DIST);
   writeFileSync(join(DIST, "scene.css"), sceneCss());
   cpSync(join(ROOT, "third_party/msdos"), join(DIST, "msdos"), { recursive: true });
+  cpSync(join(ROOT, "third_party/library"), join(DIST, "library"), { recursive: true });
   writeFileSync(join(DIST, "font.bin"), buildFont());
   return { raw: statSync(wasm).size, gzip: gzipSync(bytes, { level: 9 }).length };
 }

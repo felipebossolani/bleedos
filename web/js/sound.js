@@ -104,6 +104,14 @@ export class Sound {
     this.#burst(now + 0.19, 0.03, 1900, 0.35);
   }
 
+  /** A page of the catalog. */
+  rustle() {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.#burst(now, 0.22, 4200, 0.1, 0.5);
+    this.#burst(now + 0.16, 0.2, 2600, 0.12, 0.6);
+  }
+
   fan(on) {
     if (!this.ctx) return;
     this.fanGain.gain.setTargetAtTime(on ? 0.11 : 0, this.ctx.currentTime, on ? 0.7 : 0.45);

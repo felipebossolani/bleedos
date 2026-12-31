@@ -66,6 +66,14 @@ export function buildBlankDisk(core) {
   return writeDisk(core, 0, []);
 }
 
+/** A disk for drive B: programs as they came, plus our own small text files. */
+export function buildLibraryDisk(core, files, batch = {}, date) {
+  return writeDisk(core, 0, [
+    ...Object.entries(files).map(([name, data]) => ({ name, data })),
+    ...Object.entries(batch).map(([name, lines]) => ({ name, data: text(lines), options: { date } })),
+  ]);
+}
+
 /** The message is a file and nothing else: never a command, never a file name. */
 export function buildCardDisk(core, dos, card, date) {
   return writeDisk(core, 0, [

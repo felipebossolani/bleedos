@@ -4,9 +4,12 @@ import { after, before, describe, test } from "node:test";
 import { Browser, hasBrowser, sleep } from "../tools/browser.mjs";
 import { serve } from "../tools/serve.mjs";
 import { LABEL_NAMES, diskPath, encodeCard } from "../web/js/card.js";
+import { LIBRARY } from "../web/js/library.js";
 
 const LANGUAGES = ["en-US", "pt-BR", "es-MX"];
 const TEXT = "document.getElementById('screen-text').textContent";
+/** No page of the catalog is turning. */
+const STILL = "!document.querySelector('.leaf')";
 const READY = "document.documentElement.dataset.ready === 'true'";
 
 /** Elements whose text is cut or leaves the window. The desk itself is wider on purpose. */
@@ -54,6 +57,13 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       assert.deepEqual(await page.run(OVERFLOWS), []);
       await page.run("document.getElementById('editor').close(); document.getElementById('about-open').click()");
       assert.deepEqual(await page.run(OVERFLOWS), []);
+      await page.run("document.getElementById('about').close(); document.getElementById('library-open').click()");
+      assert.deepEqual(await page.run(OVERFLOWS), []);
+      await page.until(STILL);
+      await page.click("[data-turn='1']");
+      await page.until(STILL);
+      assert.deepEqual(await page.run(OVERFLOWS), []);
+      await page.run("document.getElementById('library').close()");
       const small = await page.run(`[...document.querySelectorAll(".credits a")].filter((a) => a.offsetWidth < 44 || a.offsetHeight < 44).length`);
       assert.equal(small, 0);
       assert.ok(await page.run(`(() => { const r = document.querySelector(".source").getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth; })()`));
@@ -149,6 +159,102 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     assert.ok(!post.includes("Hi ?"), post);
     await finish(page);
   });
+
+  test("Should_RunAProgramAndKeepItsFiles_When_TakingADiskFromTheShelf", async () => {
+    const page = await open();
+    const hint = "document.getElementById('hint').textContent";
+    const drive = "document.querySelector('[data-drive=\"1\"]').title";
+    const take = async (id) => {
+      await page.click("#library-open");
+      await page.until(STILL);
+      await page.click(`.tab[data-page="${id}"]`);
+      await page.until(STILL);
+      await page.click(`[data-shelf="${id}"]`);
+      await page.until("!document.getElementById('library').open");
+    };
+    await page.click("#power");
+    await sleep(300);
+    await page.press("a");
+    await page.until(`${TEXT}.endsWith("Enter new date:")`);
+    // The PC is running: the disk is written on another machine.
+    await take("gwbasic");
+    await page.until(`${drive}.includes("GW-BASIC")`);
+    await page.type("\n\n");
+    await page.until(`${hint}.includes("GWBASIC")`, 10000);
+    await page.type("B:\nGWBASIC\n");
+    await page.until(`${TEXT}.includes("Bytes free")`, 40000);
+    await page.type('10 PRINT 6*7\nSAVE"T\nSYSTEM\n');
+    await page.until(`${TEXT}.trimEnd().endsWith("B>")`, 40000);
+    // Another disk takes its place, and the first one comes back as it was.
+    await take("rogue");
+    await page.until(`${drive}.includes("Rogue")`);
+    await take("gwbasic");
+    await page.until(`${drive}.includes("GW-BASIC")`);
+    await page.type("DIR *.BAS\n");
+    await page.until(`/T +BAS/.test(${TEXT})`, 40000);
+    await finish(page);
+  });
+
+  test("Should_SayWhatHappened_When_AShelfDiskCannotBeLoaded", async () => {
+    const page = await open();
+    await page.run("window.fetch = () => Promise.reject(new Error('offline'))");
+    await page.click("#library-open");
+    await page.until(STILL);
+    await page.click(".index [data-page='zzt']");
+    await page.until(STILL);
+    await page.click("[data-shelf='zzt']");
+    await page.until("document.getElementById('library-status').textContent !== ''");
+    assert.equal(await page.run("document.getElementById('library').open"), true);
+    assert.deepEqual(page.problems.splice(0).length, 1);
+    await finish(page);
+  });
+
+  test("Should_ServeEveryLicenseAndSource_When_TheShelfLinksToThem", async () => {
+    const page = await open();
+    await page.click("#library-open");
+    const links = [];
+    const pictures = [];
+    for (const { id } of LIBRARY) {
+      await page.until(STILL);
+      await page.click(`.tab[data-page="${id}"]`);
+      await page.until(STILL);
+      links.push(...await page.run("[...document.querySelectorAll('.page a')].map((a) => a.href)"));
+      pictures.push(...await page.run("Promise.all([...document.querySelectorAll('.page img')].map((i) => i.decode().then(() => i.src)))"));
+    }
+    assert.equal(new Set(pictures).size, LIBRARY.length * 2, "a cover and a screenshot each");
+    assert.ok(links.length >= 16, `${links.length} links`);
+    for (const link of links.filter((l) => l.startsWith(home))) assert.equal((await fetch(link)).status, 200, link);
+    await finish(page);
+  });
+
+  for (const calm of [false, true]) {
+    test(`Should_LeafThroughTheCatalog_When_UsingKeysAndButtons_${calm ? "calm" : "moving"}`, async () => {
+      const page = await open("", { calm });
+      const name = () => page.run("document.querySelector('.right h2').textContent");
+      const turn = async (action) => {
+        await action();
+        await page.until(STILL);
+        return name();
+      };
+      assert.equal(await turn(() => page.click("#library-open")), "Contents");
+      assert.equal(await turn(() => page.click("[data-turn='1']")), "Zork I");
+      assert.equal(await turn(() => page.press("ArrowRight")), "Zork II");
+      assert.equal(await turn(() => page.press("End")), "Tools");
+      // The button that was used is now off: the keys still work.
+      assert.equal(await turn(() => page.press("ArrowRight")), "Tools");
+      assert.equal(await turn(() => page.press("ArrowLeft")), "GW-BASIC");
+      assert.equal(await turn(() => page.press("Home")), "Contents");
+      // Two turns at once end on the last one, with one cover.
+      await page.press("ArrowRight");
+      assert.equal(await turn(() => page.press("ArrowRight")), "Zork II");
+      assert.equal(await page.run("document.querySelectorAll('.cover').length"), 1);
+      // The binder opens where it was left.
+      await page.press("Escape", { windowsVirtualKeyCode: 27 });
+      await page.until("!document.getElementById('library').open");
+      assert.equal(await turn(() => page.click("#library-open")), "Zork II");
+      await finish(page);
+    });
+  }
 
   test("Should_EjectAndInsert_When_TappingDisks", async () => {
     const page = await open();

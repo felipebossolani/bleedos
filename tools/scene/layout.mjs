@@ -22,7 +22,11 @@ export const PARTS = {
   lightA: [4.7, 5.75, 5.6, 6.1, 2.1],
   lightB: [4.7, 1.6, 5.6, 1.95, 2.1],
   boxFront: [-38.5, 0, -23.5, 6.2, 16],
+  folder: [24.6, 0, 41.4, 22.6, -4.4],
 };
+
+/** The part of the picture that the folder changes: left, top, right, bottom, from 0 to 1. */
+export const FOLDER_AREA = [0.715, 0.22, 1, 0.83];
 
 /** Percentages inside the picture, after perspective. */
 export function project([x0, y0, x1, y1, z]) {

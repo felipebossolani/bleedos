@@ -38,7 +38,8 @@ float box2(vec2 p, vec2 lo, vec2 hi, float r) {
 
 // Materials
 const float WALL = 1.0, DESK = 2.0, BEIGE = 3.0, BLACK = 4.0, GLASS = 5.0, KEYS = 6.0, RED = 7.0,
-  GREY = 8.0, MUG = 9.0, BINDER = 10.0, LAMP_OFF = 11.0, TRAY = 12.0, COFFEE = 13.0, PAPER = 14.0;
+  GREY = 8.0, MUG = 9.0, BINDER = 10.0, LAMP_OFF = 11.0, TRAY = 12.0, COFFEE = 13.0, PAPER = 14.0,
+  FOLDER = 15.0, LABEL = 16.0, TABS = 17.0, PAGES = 18.0, METAL = 19.0;
 
 vec2 best(vec2 a, vec2 b) { return a.x < b.x ? a : b; }
 
@@ -127,8 +128,34 @@ vec2 keyboard(vec3 p) {
   return best(vec2(body, BEIGE), vec2(key, KEYS));
 }
 
+// The software catalog: a small ring binder that stands in front of the others.
+const vec3 FOLDER_LO = vec3(24.6, 0.05, -8.6), FOLDER_HI = vec3(41.4, 22.6, -4.4);
+
+vec2 folder(vec3 p) {
+  vec3 lo = FOLDER_LO, hi = FOLDER_HI;
+  float bound = box(p, lo - 0.2, hi + vec3(2.6, 0.2, 0.3), 0.0);
+  if (bound > 1.0) return vec2(bound, FOLDER);
+  float front = box(p, vec3(lo.x, lo.y, hi.z - 0.42), hi, 0.16);
+  // The hinge beside the spine.
+  front = max(front, 0.09 - length(p.xz - vec2(lo.x + 1.9, hi.z + 0.02)));
+  float cover = min(front, box(p, lo, vec3(hi.xy, lo.z + 0.4), 0.16));
+  cover = min(cover, box(p, lo, vec3(lo.x + 0.45, hi.yz), 0.2));
+  vec2 r = vec2(cover, FOLDER);
+  r = best(r, vec2(box(p, vec3(lo.x + 0.5, 0.5, lo.z + 0.5), vec3(hi.x - 0.5, 22.0, hi.z - 0.5), 0.05), PAGES));
+  // Dividers, one color each.
+  float i = clamp(floor((p.y - 4.2) / 3.7), 0.0, 4.0);
+  float y = 4.2 + i * 3.7;
+  float z = -5.6 - i * 0.45;
+  r = best(r, vec2(box(p, vec3(38.0, y + 0.15, z - 0.05), vec3(43.8, y + 3.4, z + 0.05), 0.04) * 0.8, TABS));
+  r = best(r, vec2(box(p, vec3(27.7, 12.0, -4.6), vec3(39.3, 18.8, -4.32), 0.05), LABEL));
+  // Metal corners.
+  float corner = max(box(p, vec3(39.0, lo.y - 0.04, hi.z - 0.46), hi + vec3(0.05, 0.05, 0.05), 0.16),
+    (min(p.y - lo.y, hi.y - p.y) + hi.x - p.x - 2.1) * 0.7071);
+  return best(r, vec2(corner, METAL));
+}
+
 vec2 things(vec3 p) {
-  vec2 r = vec2(1e5, 0.0);
+  vec2 r = folder(p);
   // Floppy tray: low front, high back.
   float around = box(p, vec3(-38.5, 0.0, 3.0), vec3(-23.5, 12.0, 16.0), 0.2);
   if (around < 1.5) {
@@ -253,7 +280,7 @@ Surface surface(float kind, inout vec3 n, vec3 p) {
   } else if (kind == COFFEE) {
     s.base = vec3(0.022, 0.010, 0.005); s.rough = 0.02; s.gloss = 0.05;
   } else if (kind == BINDER) {
-    s.base = p.x < 29.8 ? vec3(0.055, 0.075, 0.13) : p.x < 35.2 ? vec3(0.30, 0.045, 0.035)
+    s.base = p.x < 29.8 ? vec3(0.055, 0.075, 0.13) : p.x < 35.2 ? vec3(0.33, 0.19, 0.05)
       : p.x < 38.9 ? vec3(0.20, 0.19, 0.16) : vec3(0.05, 0.10, 0.075);
     n = normalize(n + (vec3(noise(p.xy * 9.0), noise(p.yx * 9.0 + 4.0), 0.5) - 0.5) * 0.12);
     float c = p.x < 29.8 ? 27.1 : p.x < 35.2 ? 32.5 : 37.0;
@@ -264,6 +291,27 @@ Surface surface(float kind, inout vec3 n, vec3 p) {
       if (p.y > 21.2) s.base = mix(s.base, vec3(0.3, 0.05, 0.04), 0.8);
     }
     s.rough = 0.35;
+  } else if (kind == FOLDER) {
+    // Red cloth over cardboard.
+    float weave = noise(p.xy * vec2(14.0, 5.0)) * 0.5 + noise(p.xy * vec2(5.0, 14.0)) * 0.5;
+    s.base = vec3(0.36, 0.030, 0.024) * (0.78 + 0.4 * weave);
+    n = normalize(n + (vec3(noise(p.xy * 16.0), noise(p.yx * 16.0 + 4.0), 0.5) - 0.5) * 0.14);
+    s.rough = 0.45;
+  } else if (kind == LABEL) {
+    s.base = vec3(0.68, 0.62, 0.47) * (0.95 + 0.08 * fbm(p.xy * 1.3));
+    float rim = abs(box2(p.xy, vec2(28.0, 12.3), vec2(39.0, 18.5), 0.1));
+    if (rim < 0.05) s.base = vec3(0.30, 0.03, 0.025);
+    s.gloss = 0.02;
+  } else if (kind == TABS) {
+    float i = clamp(floor((p.y - 4.2) / 3.7), 0.0, 4.0);
+    s.base = i < 0.5 ? vec3(0.62, 0.45, 0.10) : i < 1.5 ? vec3(0.15, 0.32, 0.46) : i < 2.5 ? vec3(0.26, 0.42, 0.18)
+      : i < 3.5 ? vec3(0.58, 0.24, 0.07) : vec3(0.62, 0.56, 0.42);
+    s.gloss = 0.03;
+  } else if (kind == PAGES) {
+    s.base = vec3(0.66, 0.61, 0.49) * (0.8 + 0.2 * step(0.5, fract(p.z * 9.0)));
+    s.gloss = 0.0;
+  } else if (kind == METAL) {
+    s.base = vec3(0.60, 0.44, 0.17); s.gloss = 0.16; s.rough = 0.3;
   } else if (kind == PAPER) {
     s.base = vec3(0.72, 0.68, 0.52); s.gloss = 0.0;
     float line = abs(fract(dot(p.xz, vec2(-0.28, 0.96)) * 1.1) - 0.5);

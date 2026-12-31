@@ -86,6 +86,7 @@
     <i class="edge at-slot-a" id="edge-a"></i>
     <i class="edge at-slot-b" id="edge-b"></i>
 
+    <button type="button" class="folder at-folder" id="library-open" aria-haspopup="dialog"><span data-t="library.open"></span></button>
     <div class="disks" id="disks" role="group" data-t-aria-label="disks.label"></div>
   </div>
 
@@ -136,6 +137,23 @@
       <p class="small" data-t="editor.privacy"></p>
     </div>
   </form>
+</dialog>
+
+<dialog id="library" class="catalog" tabindex="-1" data-t-aria-label="library.title">
+  <div class="binder">
+    <div class="tabs"></div>
+    <div class="book">
+      <div class="pages"><div class="page left"></div><div class="page right"></div></div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <p class="warning" id="library-status" role="status"></p>
+  <div class="turn">
+    <button type="button" data-turn="-1" data-t-aria-label="library.previous">‹</button>
+    <output aria-live="polite"></output>
+    <button type="button" data-turn="1" data-t-aria-label="library.next">›</button>
+  </div>
+  <form method="dialog"><button class="close" data-t-aria-label="about.close" value="close">×</button></form>
 </dialog>
 
 <dialog id="about" aria-labelledby="about-title">

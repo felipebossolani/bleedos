@@ -118,6 +118,16 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
 .disk.dragged { position: fixed; z-index: 40; pointer-events: none; transition: none; rotate: -3deg; }
 .disk.flying { position: fixed; z-index: 40; transition: all .55s cubic-bezier(.5,0,.6,1); }
 
+/* The folder with the catalog. It is part of the picture; only its label is live. */
+.folder { position: absolute; padding: 0; border: 0; background: none; border-radius: 3px; transition: background .15s; }
+.folder:hover { background: rgba(255,226,170,.13); }
+.folder:active { background: rgba(0,0,0,.14); }
+.folder span {
+  position: absolute; inset: 18.1% 14.3% 54.5% 20.2%; display: grid; place-items: center; padding: 2px;
+  color: #3a1713; font-weight: 700; font-size: clamp(10px, calc(var(--w) * .0112), 21px); line-height: 1.12; letter-spacing: .02em; text-align: center; text-transform: uppercase; text-wrap: balance;
+}
+.night .folder span { opacity: .75; }
+
 /* The note on the wall */
 .note {
   position: absolute; z-index: 3;
@@ -202,7 +212,15 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .scene { top: 34px; left: calc(50% - var(--w) / 2); transition: width .25s, height .25s, left .25s, top .25s; }
   .reading .scene { --w: var(--read); top: 2px; }
   .disks { left: calc(50% - 50vw); width: 100vw; top: 100%; height: 150px; overflow: visible; }
-  .disk { width: auto; height: 128px; bottom: auto; top: 8px; left: calc(50% + (var(--i) - (var(--n) - 1) / 2) * 118px - 64px); }
+  /* The folder does not fit beside the monitor: it lies on the desk, at the right of the disks. */
+  .disk { --step: min(118px, (100vw - 252px) / max(var(--n) - 1, 1)); width: auto; height: 128px; bottom: auto; top: 8px; left: calc(50% - 116px + (var(--i) - (var(--n) - 1) / 2) * var(--step)); }
+  #library-open {
+    left: calc(50% + 50vw - 112px); top: calc(100% + 10px); width: 96px; height: 124px; border-radius: 2px 5px 5px 2px; rotate: 2deg;
+    background: linear-gradient(90deg, #0004 0 7%, #fff2 8%, #0000 11%), linear-gradient(165deg, #b92a20, #8c1712);
+    box-shadow: 6px 14px 0 -5px #6f9fc0, 6px 42px 0 -30px #e8c94f, 2px 5px 9px rgba(30,15,5,.55);
+  }
+  #library-open span { inset: 16% 7% auto 14%; height: 40%; padding: 6px; font-size: 12px; text-transform: none; letter-spacing: 0; box-shadow: inset 0 0 0 2px #e9dfc4, inset 0 0 0 3px #7d1a14; background: #e9dfc4; }
+  .night #library-open { filter: brightness(.6); }
   .note { position: fixed; z-index: 12; left: 0; right: 0; top: auto; bottom: 0; width: auto; rotate: none; padding: 9px 14px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -3px 12px rgba(30,20,8,.4); }
   .note p { margin: 0 0 5px; text-align: center; }
   .note-text { font-size: 14px; }
@@ -232,6 +250,8 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .credits { position: static; padding-left: 16px; }
   .on ~ .note { z-index: 3; }
   body { padding-bottom: 40px; }
+  /* Only the spine side of the folder is in the window. */
+  #library-open span { inset: 8% auto 8% 6%; width: 27%; writing-mode: vertical-rl; color: #f3e2c0; font-size: 13px; }
   .note { width: 170px; padding: 10px; top: 52px; left: 8px; }
   .note-title { font-size: 15px; }
   .note-text { font-size: 13px; }
@@ -278,6 +298,113 @@ dialog::backdrop { background: rgba(15,10,7,.62); }
 .credits-slot { display: flex; align-items: center; font-weight: 600; }
 .credits-slot a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
 .credits-slot svg { width: 20px; height: 20px; }
+/* The catalog */
+.catalog { --page-w: min(460px, (100vw - 150px) / 2); --page-h: min(640px, 100dvh - 134px); max-width: none; max-height: none; overflow: visible; background: none; box-shadow: none; border: 0; padding: 44px 56px 0 12px; }
+.catalog:focus { outline: none; }
+.catalog::backdrop { background: radial-gradient(rgba(30,18,10,.55), rgba(10,6,4,.86)); }
+.catalog button { font-weight: 600; }
+.binder { position: relative; }
+.book { position: relative; width: calc(var(--page-w) * 2); height: var(--page-h); perspective: 2600px; }
+/* Red cloth under both halves. */
+.book::before, .book::after {
+  content: ""; position: absolute; top: -12px; bottom: -12px; width: calc(50% + 12px); z-index: -1;
+  background: linear-gradient(90deg, #0000 92%, #0006), linear-gradient(160deg, #a82219, #7c130e); border-radius: 8px 0 0 8px; box-shadow: 0 22px 50px rgba(0,0,0,.6);
+}
+.book::before { left: -12px; }
+.book::after { right: -12px; rotate: y 180deg; }
+.opening::before, .opening .rings { visibility: hidden; }
+.opening .pages .left { visibility: hidden; }
+.pages { position: absolute; inset: 0; display: flex; }
+.page {
+  position: relative; flex: none; width: var(--page-w); height: 100%; overflow: hidden auto; scrollbar-width: thin; padding: 24px 34px 20px;
+  background: linear-gradient(90deg, #0000 88%, rgba(70,45,15,.16) 97%, rgba(50,30,10,.34)), #efe7d3; border-radius: 3px 0 0 3px;
+}
+.page.right { background: linear-gradient(270deg, #0000 88%, rgba(70,45,15,.16) 97%, rgba(50,30,10,.34)), #f3ecda; border-radius: 0 3px 3px 0; padding: 22px 26px 18px 42px; }
+.leaf { position: absolute; z-index: 3; top: 0; width: var(--page-w); height: 100%; transform-style: preserve-3d; }
+.leaf.forward { left: 50%; transform-origin: 0 50%; }
+.leaf.backward { left: 0; transform-origin: 100% 50%; }
+.leaf > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.leaf > .back { transform: rotateY(180deg); }
+.front { background: linear-gradient(90deg, #0005 0 3%, #fff2 4%, #0000 7%), linear-gradient(160deg, #b2261c, #83150f); border-radius: 0 8px 8px 0; margin: -12px -12px -12px 0; }
+.front b { position: absolute; inset: 17% 16% auto 20%; height: 25%; display: grid; place-items: center; padding: 14px; background: #e9dfc4; box-shadow: inset 0 0 0 5px #e9dfc4, inset 0 0 0 7px #7d1a14; font-size: 30px; line-height: 1.1; text-align: center; text-transform: uppercase; }
+.rings { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.rings i { position: absolute; left: calc(50% - 21px); width: 42px; height: 15px; border: 4px solid #b9b4a8; border-bottom-color: #6d685e; border-radius: 50%; border-top-color: #f1eee6; box-shadow: 0 4px 5px -2px rgba(40,20,5,.55); }
+.rings i:nth-child(1) { top: 14%; } .rings i:nth-child(2) { top: 49%; } .rings i:nth-child(3) { top: 84%; }
+.tabs { position: absolute; left: calc(100% + 12px); top: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 3px; }
+.tab {
+  flex: 1 1 0; min-height: 0; width: 34px; padding: 0; border: 0; border-radius: 0 7px 7px 0; background: linear-gradient(90deg, #0004, #0000 30%), var(--c); overflow: hidden;
+  writing-mode: vertical-rl; font-size: 11px; white-space: nowrap; letter-spacing: -.02em; color: #221e18; transition: width .15s;
+}
+.tab:hover, .tab[aria-current] { width: 42px; }
+.tab[aria-current] { background: var(--c); box-shadow: inset -4px 0 0 var(--red); }
+.catalog h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.05; letter-spacing: -.02em; }
+.catalog h2 { margin: 0; font-size: 27px; line-height: 1.1; letter-spacing: -.01em; }
+.catalog p { margin: 8px 0 0; }
+.catalog a { color: var(--red); display: inline-block; padding: 3px 0; }
+.catalog .left { display: flex; flex-direction: column; }
+.legal { margin-top: auto !important; }
+.stack { position: relative; flex: 1 1 200px; min-height: 180px; }
+.stack img { position: absolute; left: 50%; top: 50%; height: min(82%, 290px); translate: -50% -50%; rotate: -13deg; box-shadow: 2px 5px 12px rgba(40,20,5,.5); }
+.stack img:nth-child(1) { translate: -98% -46%; }
+.stack img:nth-child(2) { translate: -2% -46%; rotate: 11deg; }
+.stack img:nth-child(3) { rotate: -2deg; }
+.index { margin: 10px 0 0; padding: 0; list-style: none; }
+.index button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 4px 6px 4px 0; border: 0; border-bottom: 1px dotted #a08f68; background: none; text-align: left; }
+.index button:hover { background: rgba(180,140,60,.16); }
+.index img { width: 38px; box-shadow: 1px 2px 3px rgba(40,20,5,.45); }
+.index span { flex: 1; min-width: 0; }
+.index b, .index small { display: block; }
+.index b { font-size: 16px; }
+.index small { color: #5a5140; font-weight: 400; font-size: 13px; }
+.index i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--red); }
+.cover { flex: 1; min-height: 0; margin: 0; display: grid; place-items: center; }
+.cover img { width: min(100%, (var(--page-h) - 60px) * .75); height: auto; rotate: -1.4deg; box-shadow: 0 0 0 5px #fbf6e8, 3px 10px 18px 3px rgba(50,28,8,.45); }
+.genre { display: inline-block; margin: 0 0 6px !important; padding: 1px 8px; border: 1.5px solid var(--red); color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.title { margin: 2px 0 0 !important; font-weight: 600; font-size: 16px; }
+.maker { margin: 2px 0 0 !important; color: #5a5140; font-size: 13.5px; }
+.show { display: flex; align-items: flex-end; gap: 16px; margin-top: 14px; }
+.crt { flex: 1.45 1 0; min-width: 0; margin: 0; padding: 9px; border-radius: 10px; background: linear-gradient(170deg, #d4c8a6, #b0a37e); box-shadow: 0 2px 5px rgba(40,20,5,.4), inset 0 0 0 1px #fff5; }
+.crt img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 9px / 7px; border: 5px solid #0b120d; background: #0b120d; box-shadow: 0 0 0 2px #55503f; }
+.take { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; }
+.sleeve { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+.sleeve canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: translate .2s; filter: drop-shadow(0 1px 2px rgba(30,15,5,.5)); }
+/* The paper pocket in front of the disk. */
+.sleeve i { position: absolute; inset: 44% -4% -5%; background: linear-gradient(#fbf5e4, #e6dabb); clip-path: polygon(0 0, 30% 0, 38% 17%, 62% 17%, 70% 0, 100% 0, 100% 100%, 0 100%); }
+.take:hover canvas, .take:focus-visible canvas { translate: 0 -9%; }
+.empty canvas { visibility: hidden; }
+.take b { display: grid; place-items: center; min-height: 44px; margin: 8px -4% 0; padding: 4px 6px; background: linear-gradient(#b51713, #970f0c); color: #fff6e6; font-size: 14px; line-height: 1.15; text-wrap: balance; box-shadow: 0 1px 2px rgba(60,10,5,.5); }
+.empty b { background: none; color: #3c5d2c; box-shadow: inset 0 0 0 1.5px currentColor; }
+.type { font-weight: 600; font-size: 14px; }
+.type code { padding: 2px 6px; background: #1c1a17; color: #7dff95; font: 13px/1.5 "SF Mono", Menlo, Consolas, monospace; }
+.page ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.catalog > .warning { position: absolute; left: 50%; bottom: 56px; translate: -50%; z-index: 6; width: max-content; max-width: 90%; padding: 8px 14px; background: var(--paper); box-shadow: 0 3px 12px rgba(0,0,0,.5); }
+.turn { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; color: #f0e6cc; }
+.turn button { width: 52px; height: 44px; border: 0; background: none; font-size: 34px; line-height: 1; }
+.turn button:disabled { opacity: .25; }
+.turn output { min-width: 190px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.catalog .close { position: absolute; right: 50px; top: -8px; width: 44px; height: 44px; border: 0; background: none; color: #f0e6cc; font-size: 30px; line-height: 1; }
+@media (max-width: 820px) {
+  .catalog { --page-w: min(520px, 100vw - 28px); --page-h: calc(100dvh - 116px); padding: 0; margin: 48px auto 0; }
+  .book { width: var(--page-w); perspective: 1600px; }
+  .book::before { width: calc(100% + 16px); left: -8px; top: -8px; bottom: -8px; border-radius: 5px; background: linear-gradient(160deg, #a82219, #7c130e); }
+  .book::after, .rings, .tabs { display: none; }
+  .pages, .leaf.single { display: block; overflow: hidden auto; background: #f1e9d6; border-radius: 3px; }
+  .leaf.single { left: 0; transform-origin: 0 50%; box-shadow: 8px 0 24px rgba(30,15,5,.4); overflow: hidden; }
+  .leaf.single > * { position: relative; inset: auto; }
+  .page, .page.right { width: auto; height: auto; overflow: visible; padding: 18px 18px 14px; background: none; }
+  .page.right { padding-top: 4px; }
+  .cover img { width: min(68%, 260px); }
+  .stack { flex: none; height: 200px; }
+  .legal { margin-top: 8px !important; }
+  .turn { margin-top: 12px; }
+  .catalog .close { right: 0; top: -46px; }
+  .catalog::backdrop { background: rgba(14,9,6,.93); }
+}
+@media (max-height: 520px) {
+  .catalog { padding-right: 12px; }
+  .catalog .close { right: 6px; }
+  .tabs { display: none; }
+}
 @media (max-width: 640px) {
   .sheet { display: block; padding: 16px 16px 20px; }
   .result { margin-top: 18px; }

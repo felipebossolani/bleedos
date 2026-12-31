@@ -23,3 +23,8 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 17 | The main disk has BLEEDOS.BAT, in the language the page had when it opened | DOS itself tells what the project is |
 | 18 | The console driver obeys one escape sequence, ESC [ 2 J | COMMAND.COM uses it for CLS. Messages still cannot carry escape codes |
 | 19 | `tools/video.mjs` records the demo video, with sound, into `out/` | It can be recorded again after any change; the video stays out of git |
+| 20 | Programs from other people are in a catalog, a folder on the desk, and always go into drive B | The box on the desk holds few disks, and drive A keeps DOS |
+| 21 | Programs are in git, unmodified, with their licenses; GPL sources are served from the same site | The page works without other servers and the source is always beside the program |
+| 22 | The console driver gives ESC and scan codes to programs and VT52 codes only to the DOS line editor | It looks at the function of the last INT 21h, because this MS-DOS build wants VT52 codes |
+| 23 | The covers of the catalog are original drawings; the screens are real, taken by `tools/catalog.mjs` | The open licenses cover the programs, not the art of the old boxes |
+| 24 | The folder was rendered alone, over the old pictures of the desk | The rest of the desk did not change, and the area is small enough for a CPU |

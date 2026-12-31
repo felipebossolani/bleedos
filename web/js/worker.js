@@ -1,6 +1,6 @@
 // Runs the PC away from the page, so typing and drawing never wait for it.
 import { Core } from "./core.js";
-import { buildBlankDisk, buildCardDisk, buildSystemDisk } from "./disks.js";
+import { buildBlankDisk, buildCardDisk, buildLibraryDisk, buildSystemDisk } from "./disks.js";
 
 const CYCLES_PER_MS = 4772.727;
 const FRAME = 16;
@@ -9,6 +9,8 @@ const MAX_CATCH_UP = 120;
 const TURBO_MAX = 250;
 
 let core;
+/** A second machine, never turned on: disks are built there while the PC runs. */
+let bench;
 let dos;
 let on = false;
 let turbo = false;
@@ -83,17 +85,15 @@ function wake() {
 
 const handlers = {
   async init({ wasm, files }) {
-    core = await Core.create(wasm);
+    [core, bench] = await Promise.all([Core.create(wasm), Core.create(wasm)]);
     dos = files;
     post("ready");
   },
-  build({ id, kind, card, about, date }) {
-    // Disks are built on a drive that is not in use: the PC is off.
-    if (on) throw new Error("turn the PC off first");
-    const image = kind === "card" ? buildCardDisk(core, dos, card, date)
-      : kind === "blank" ? buildBlankDisk(core)
-      : buildSystemDisk(core, dos, date, about);
-    core.ejectDisk(0);
+  build({ id, kind, card, about, files, batch, date }) {
+    const image = kind === "card" ? buildCardDisk(bench, dos, card, date)
+      : kind === "blank" ? buildBlankDisk(bench)
+      : kind === "library" ? buildLibraryDisk(bench, files, batch, date)
+      : buildSystemDisk(bench, dos, date, about);
     post("built", { id, image }, [image.buffer]);
   },
   power({ value, date, fast }) {

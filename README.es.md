@@ -19,6 +19,8 @@ original, sin modificaciones, y permite enviar a alguien un disquete con un mens
   [CARD.COM](boot/card.asm), escribe el mensaje.
 - El mensaje va dentro del enlace, después del `#`, así que nunca llega a un servidor. Quien tenga el enlace puede
   leerlo.
+- **Programas y juegos**: una carpeta en el escritorio con un catálogo para hojear. Cada disquete de código abierto tiene
+  portada, descripción y una pantalla, y entra en la unidad B: Zork I a III, Kroz, ZZT, GW-BASIC, Rogue, Eliza y un ensamblador. Licencias y fuentes en [third_party/library](third_party/library/README.md).
 - F12 abre un mapa de memoria en vivo. Alt+Enter, o un doble clic en el cristal, llena la pantalla con el monitor.
 - Inglés, portugués y español. El DOS sigue en inglés.
 
@@ -34,7 +36,7 @@ compilación busca Blood en `.toolchain/blood/`, luego en la variable `BLOOD` y 
 | `npm test` | Ejecuta todas las pruebas. Las de la página necesitan Google Chrome |
 | `npm run bench` | Mide la velocidad |
 | `node tools/video.mjs es` | Graba el video de demostración en `out/` (necesita ffmpeg) |
-| `node tools/scene/render.mjs` | Vuelve a renderizar el escritorio. Necesita GPU |
+| `node tools/scene/render.mjs` | Vuelve a renderizar el escritorio. Necesita GPU; `--folder` renderiza solo la zona de la carpeta |
 
 No hay dependencias de npm.
 
@@ -62,3 +64,6 @@ El código, el arte, la fuente y los sonidos originales están bajo la [licencia
 Los archivos de `third_party/msdos/` van aparte. Provienen de [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), sin
 modificaciones, bajo la [licencia MIT de la propia Microsoft](third_party/msdos/LICENSE). MS-DOS es una marca registrada de Microsoft. Este
 proyecto no está afiliado a Microsoft ni respaldado por ella.
+
+Los programas de `third_party/library/` también van aparte. Cada uno conserva su propia licencia, algunos la GPL: mira
+[la lista](third_party/library/README.md).
