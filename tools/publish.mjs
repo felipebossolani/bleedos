@@ -1,11 +1,12 @@
 // Builds the page and sends dist/ to the gh-pages branch: node tools/publish.mjs
 import { execFileSync } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { ROOT, build } from "./build.mjs";
 
 const DIST = join(ROOT, "dist");
-const INDEX = join(ROOT, ".git/pages-index");
+// Asked from git, because in a worktree .git is a file.
+const INDEX = resolve(ROOT, execFileSync("git", ["rev-parse", "--git-path", "pages-index"], { cwd: ROOT }).toString().trim());
 const git = (args) =>
   execFileSync("git", args, { cwd: ROOT, env: { ...process.env, GIT_INDEX_FILE: INDEX } }).toString().trim();
 
