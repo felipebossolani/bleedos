@@ -126,7 +126,7 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   position: absolute; inset: 18.1% 14.3% 54.5% 20.2%; display: grid; place-items: center; padding: 2px;
   color: #3a1713; font-weight: 700; font-size: clamp(10px, calc(var(--w) * .0112), 21px); line-height: 1.12; letter-spacing: .02em; text-align: center; text-transform: uppercase; text-wrap: balance;
 }
-.night .folder span { opacity: .75; }
+.night .folder span { color: #140605; }
 
 /* The note on the wall */
 .note {
