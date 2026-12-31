@@ -1,23 +1,69 @@
 # BleeDOS
 
-An 80s PC in the browser, written in [Blood](https://github.com/anomalyco/blood).
-It boots the original MS-DOS 2.0 and lets people send a floppy disk with a message.
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Work in progress.
+A 1985 PC in the browser, written in [Blood](https://github.com/anomalyco/blood). It boots the original,
+unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
 
-## Toolchain
+**Turn it on: https://felipebossolani.github.io/bleedos/**
 
-| Tool | Version |
+![A beige PC on a desk, running DIR on MS-DOS 2.0](web/img/card.png)
+
+## What it does
+
+- Emulates an 8086 in real mode, 640 KB, an 80x25 text screen, keyboard, timer, speaker and two floppy drives.
+  It is not cycle exact.
+- Boots the real MSDOS.SYS and COMMAND.COM. DIR, COPY, CHKDSK, DEBUG, EDLIN and the rest are the original programs.
+- **Write a disk**: up to 400 characters and a label become a link. Whoever opens it gets a dark room, a PC and a
+  disk. The PC boots for real and a small DOS program, [CARD.COM](boot/card.asm), types the message.
+- The message is inside the link, after the `#`, so it never reaches a server. Anyone with the link can read it.
+- F12 opens a live memory map. Alt+Enter, or a double click on the glass, fills the screen with the monitor.
+- English, Portuguese and Spanish. DOS stays in English.
+
+## Run it
+
+You need Node.js 22 or newer, nasm, clang 16 or newer, wasm-ld and **Blood 0.0.28** (pinned). The build looks for
+Blood in `.toolchain/blood/`, then in the `BLOOD` variable, then in the path.
+
+| Command | What it does |
 |---|---|
-| Blood | 0.0.28 (pinned) |
-| clang | 16 or newer |
-| wasm-ld | any recent LLVM |
-| nasm | build time only |
-| Node.js | 22 or newer, for the build script and the tests |
+| `npm start` | Builds and serves http://localhost:8085 |
+| `npm run fetch` | Downloads the CPU tests to `.cache/` |
+| `npm test` | Runs every test. The page tests need Google Chrome |
+| `npm run bench` | Measures the speed |
+| `node tools/scene/render.mjs` | Renders the desk again. Needs a GPU |
+
+There are no npm dependencies.
+
+## Numbers
+
+| | Result | Target |
+|---|---:|---:|
+| WebAssembly module | 22 KB gzipped, no imports | under 100 KB |
+| Speed against a 4.77 MHz PC | 331 times (median) | at least 20 |
+| CPU tests, v2/minimal/core | 6870 passed, 0 failed | |
+
+Speed is the median of 9 runs of 40 emulated seconds of a loop of common instructions, typed into DEBUG, in Node.js
+on an Apple Silicon laptop ([tools/bench.mjs](tools/bench.mjs)). Results per opcode are in
+[docs/cpu-tests.md](docs/cpu-tests.md). Token usage is in [docs/token-usage.md](docs/token-usage.md) and the
+decisions are in [docs/decisions.md](docs/decisions.md).
+
+## How it is made
+
+| Folder | Content |
+|---|---|
+| `emulator/` | CPU, memory, devices, BIOS, DOS drivers and FAT12, in Blood |
+| `boot/` | 8086 assembly: the start code and CARD.COM |
+| `web/` | Plain JavaScript: screen, sound, input, cards. The emulator runs in a Web Worker |
+| `i18n/` | All the copy |
+| `tools/font/` | An original 8x16 font with the full code page 850 |
+| `tools/scene/` | The path tracer that made the pictures of the desk |
+| `third_party/msdos/` | The Microsoft files and their license |
 
 ## Credits
 
-Created by Felipe Bossolani:
-[X](https://x.com/felipebossolani), [GitHub](https://github.com/felipebossolani).
+Created by Felipe Bossolani: [X](https://x.com/felipebossolani), [GitHub](https://github.com/felipebossolani).
 
-MS-DOS is a trademark of Microsoft. This project is not affiliated with or endorsed by Microsoft.
+The files in `third_party/msdos/` come from [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), unmodified,
+under the [MIT license](third_party/msdos/LICENSE). MS-DOS is a trademark of Microsoft. This project is not
+affiliated with or endorsed by Microsoft.

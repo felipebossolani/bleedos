@@ -10,6 +10,17 @@
         "totalTokens": 8988380,
         "totalCost": 7.439935799999999
       }
+    },
+    {
+      "stage": "Stages 2 to 4: card, machine, finish",
+      "cumulative": {
+        "inputTokens": 126,
+        "outputTokens": 259324,
+        "cacheCreationTokens": 588244,
+        "cacheReadTokens": 13223684,
+        "totalTokens": 14071378,
+        "totalCost": 12.537672799999996
+      }
     }
   ],
   "models": [
