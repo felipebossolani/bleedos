@@ -56,6 +56,7 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       assert.deepEqual(await page.run(OVERFLOWS), []);
       const small = await page.run(`[...document.querySelectorAll(".credits a")].filter((a) => a.offsetWidth < 44 || a.offsetHeight < 44).length`);
       assert.equal(small, 0);
+      assert.ok(await page.run(`(() => { const r = document.querySelector(".source").getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth; })()`));
       await finish(page);
       const received = await open(`#${encodeCard({ message: "x" })}`, options);
       assert.deepEqual(await received.run(OVERFLOWS), []);
