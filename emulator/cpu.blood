@@ -282,6 +282,11 @@ priv fn shift(mut m: Machine, op: u32, value: u32, count: u32, wide: bool) -> u3
 
 @overflow(wrap)
 priv fn interrupt(mut m: Machine, number: u32) {
+    if number == 0x21 && m.host_calls != 0 {
+        let function = m.regs[AX] >> 8
+        // 0Ch empties the buffer and then runs the function in AL.
+        m.dos_function = if function == 0x0C { m.regs[AX] & 0xFF } else { function }
+    }
     // The chip reads the vector before it touches the stack.
     let offset = peek16(m, number * 4)
     let segment = peek16(m, number * 4 + 2)

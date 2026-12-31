@@ -9,6 +9,7 @@ const ROM_BASE: u32 = 0xF0000
 const ROM_STUBS: u32 = 0xE000
 const ROM_TIMER: u32 = 0xE100
 const ROM_FAST_OUTPUT: u32 = 0xE110
+const ROM_NO_MOUSE: u32 = 0xE118
 const ROM_DRIVERS: u32 = 0xE120
 const ROM_RESET: u32 = 0xFFF0
 
@@ -180,6 +181,8 @@ priv fn keyboard_service(mut m: Machine) {
         0 => if key_ready(m) {
             m.regs[AX] = take_key(mut m)
         } else {
+            // As every BIOS does here: the key itself comes by an interrupt.
+            m.flags |= IF
             wait_for_key(mut m)
         }
         1 => if key_ready(m) {

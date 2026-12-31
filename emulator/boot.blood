@@ -45,6 +45,7 @@ priv fn power_on(mut m: Machine) {
     m.key_tail = 0
     m.key_extra = 0
     m.insert_mode = 0
+    m.dos_function = 0
     m.last_scan = 0
     m.last_poll = 0
     m.idle_polls = 0
@@ -92,6 +93,9 @@ priv fn write_rom(mut m: Machine) {
     // Timer: count the tick, INT 1Ch, end of interrupt, IRET.
     rom_code(mut m, ROM_TIMER, b"\x0F\x08\xCD\x1C\x0F\xE0\xCF")
     rom_code(mut m, ROM_FAST_OUTPUT, b"\x0F\x29\xCF")
+    // No mouse driver: IRET leaves AX as it was, and AX = 0 means no mouse.
+    // Many programs ask without looking at the vector first.
+    rom_code(mut m, ROM_NO_MOUSE, b"\xCF")
     for n: u32 in 0..DEVICES + 1 {
         let at = ROM_DRIVERS + n * 4
         rom_code(mut m, at, b"\x0F\x00\xCB")
@@ -111,6 +115,7 @@ priv fn write_vectors(mut m: Machine) {
     for n: u32 in 0..32 { vector(mut m, n, ROM_STUBS + n * 4) }
     vector(mut m, 0x08, ROM_TIMER)
     vector(mut m, 0x29, ROM_FAST_OUTPUT)
+    vector(mut m, 0x33, ROM_NO_MOUSE)
     poke16(mut m, BDA_EQUIPMENT, EQUIPMENT)
     poke16(mut m, BDA_MEMORY, MEMORY_KB)
     poke16(mut m, BDA_KEY_HEAD, BDA_KEY_START)

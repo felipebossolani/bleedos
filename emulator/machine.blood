@@ -64,6 +64,8 @@ pub struct Machine {
     idle_polls: u32
     key_waits: u32
     insert_mode: u32
+    /// Function of the last INT 21h: the console asks who is reading the keys.
+    dos_function: u32
     /// Bytes already moved by a driver call that had to wait.
     driver_done: u32
     /// How much of the clear screen sequence the console just printed.

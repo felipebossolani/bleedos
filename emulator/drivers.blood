@@ -151,6 +151,11 @@ priv fn edit_key(scan: u32) -> u32 {
     }
 }
 
+/// The DOS line editor is reading: a buffered line or the CON file.
+priv fn line_editing(m: Machine) -> bool {
+    m.dos_function == 0x0A || m.dos_function == 0x3F
+}
+
 /// The next character for DOS, without removing it. 100h means none.
 priv fn console_peek(mut m: Machine) -> u32 {
     if m.key_extra != 0 { return m.key_extra }
@@ -158,6 +163,8 @@ priv fn console_peek(mut m: Machine) -> u32 {
         let key = peek_key(m)
         let c = key & 0xFF
         let scan = key >> 8
+        // Programs get what a PC gives: ESC, or zero and then the scan code.
+        if !line_editing(m) { return c }
         if c == ESC { return CTRL_X }
         if c != 0 { return c }
         if scan == 0x40 { return CTRL_Z }
@@ -176,7 +183,9 @@ priv fn console_take(mut m: Machine) -> u32 {
         return c
     }
     let key = take_key(mut m)
-    if (key & 0xFF) == 0 && c == ESC {
+    if (key & 0xFF) == 0 && c == 0 {
+        m.key_extra = key >> 8
+    } else if (key & 0xFF) == 0 && c == ESC {
         let code = edit_key(key >> 8)
         // Ins switches insert mode on and off; DOS has one code for each.
         if code == 'P' {
