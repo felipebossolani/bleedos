@@ -7,7 +7,7 @@ original, sem modificações, e permite mandar para alguém um disquete com um r
 
 **Ligue aqui: https://felipebossolani.github.io/bleedos/**
 
-![Um PC bege sobre a mesa, rodando DIR no MS-DOS 2.0](web/img/card.png)
+![Um PC bege sobre a mesa, rodando DIR no MS-DOS 2.0](web/img/card.jpg)
 
 ## O que ele faz
 
@@ -31,6 +31,7 @@ build procura o Blood em `.toolchain/blood/`, depois na variável `BLOOD` e depo
 | `npm run fetch` | Baixa os testes de CPU para `.cache/` |
 | `npm test` | Roda todos os testes. Os da página precisam do Google Chrome |
 | `npm run bench` | Mede a velocidade |
+| `node tools/video.mjs pt-BR` | Grava o vídeo de demonstração em `out/` (precisa do ffmpeg) |
 | `node tools/scene/render.mjs` | Renderiza a mesa de novo. Precisa de GPU |
 
 Não há dependências do npm.
@@ -39,7 +40,7 @@ Não há dependências do npm.
 
 | | Resultado | Meta |
 |---|---:|---:|
-| Módulo WebAssembly | 22 KB com gzip, sem imports | menos de 100 KB |
+| Módulo WebAssembly | 23 KB com gzip, sem imports | menos de 100 KB |
 | Velocidade em relação a um PC de 4,77 MHz | 331 vezes (mediana) | pelo menos 20 |
 | Testes de CPU, v2/minimal/core | 6870 passaram, 0 falharam | |
 

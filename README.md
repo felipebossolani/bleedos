@@ -7,7 +7,7 @@ unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
 
 **Turn it on: https://felipebossolani.github.io/bleedos/**
 
-![A beige PC on a desk, running DIR on MS-DOS 2.0](web/img/card.png)
+![A beige PC on a desk, running DIR on MS-DOS 2.0](web/img/card.jpg)
 
 ## What it does
 
@@ -31,6 +31,7 @@ Blood in `.toolchain/blood/`, then in the `BLOOD` variable, then in the path.
 | `npm run fetch` | Downloads the CPU tests to `.cache/` |
 | `npm test` | Runs every test. The page tests need Google Chrome |
 | `npm run bench` | Measures the speed |
+| `node tools/video.mjs en` | Records the demo video in `out/` (needs ffmpeg) |
 | `node tools/scene/render.mjs` | Renders the desk again. Needs a GPU |
 
 There are no npm dependencies.
@@ -39,7 +40,7 @@ There are no npm dependencies.
 
 | | Result | Target |
 |---|---:|---:|
-| WebAssembly module | 22 KB gzipped, no imports | under 100 KB |
+| WebAssembly module | 23 KB gzipped, no imports | under 100 KB |
 | Speed against a 4.77 MHz PC | 331 times (median) | at least 20 |
 | CPU tests, v2/minimal/core | 6870 passed, 0 failed | |
 

@@ -7,7 +7,7 @@ original, sin modificaciones, y permite enviar a alguien un disquete con un mens
 
 **Enciéndelo aquí: https://felipebossolani.github.io/bleedos/**
 
-![Un PC beige sobre un escritorio, ejecutando DIR en MS-DOS 2.0](web/img/card.png)
+![Un PC beige sobre un escritorio, ejecutando DIR en MS-DOS 2.0](web/img/card.jpg)
 
 ## Qué hace
 
@@ -33,6 +33,7 @@ compilación busca Blood en `.toolchain/blood/`, luego en la variable `BLOOD` y 
 | `npm run fetch` | Descarga las pruebas de CPU en `.cache/` |
 | `npm test` | Ejecuta todas las pruebas. Las de la página necesitan Google Chrome |
 | `npm run bench` | Mide la velocidad |
+| `node tools/video.mjs es` | Graba el video de demostración en `out/` (necesita ffmpeg) |
 | `node tools/scene/render.mjs` | Vuelve a renderizar el escritorio. Necesita GPU |
 
 No hay dependencias de npm.
@@ -41,7 +42,7 @@ No hay dependencias de npm.
 
 | | Resultado | Objetivo |
 |---|---:|---:|
-| Módulo WebAssembly | 22 KB con gzip, sin imports | menos de 100 KB |
+| Módulo WebAssembly | 23 KB con gzip, sin imports | menos de 100 KB |
 | Velocidad frente a un PC de 4,77 MHz | 331 veces (mediana) | al menos 20 |
 | Pruebas de CPU, v2/minimal/core | 6870 correctas, 0 fallidas | |
 

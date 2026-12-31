@@ -16,7 +16,10 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 10 | Characters that DOS lacks become "?" while typing, except quotes, dashes, ellipses and hearts, which have a plain version | What you see is what DOS shows |
 | 11 | Shift+Tab leaves the PC; Tab goes to DOS | Nobody gets trapped with a keyboard |
 | 12 | At the prompt the memory map draws most of the memory as free | COMMAND.COM borrows all of it while it waits and gives it back to each program |
-| 13 | Link previews are always in English | Preview robots do not run JavaScript, and the fragment never reaches them |
+| 13 | A shared disk links to `disk/<language>/<label color>/#...`, a page with its own preview | Preview robots do not run JavaScript and never see the fragment. Only the language and the color reach the server; the label text and the message do not |
 | 14 | GitHub Pages serves the `gh-pages` branch, written by `tools/publish.mjs` | Blood does not need to be installed on GitHub |
 | 15 | Stages 2 to 4 were built together and share one token reading | The page, the card and the machine use the same code |
 | 16 | No license was chosen for the original code | That choice belongs to the owner |
+| 17 | The main disk has BLEEDOS.BAT, in the language the page had when it opened | DOS itself tells what the project is |
+| 18 | The console driver obeys one escape sequence, ESC [ 2 J | COMMAND.COM uses it for CLS. Messages still cannot carry escape codes |
+| 19 | `tools/video.mjs` records the demo video, with sound, into `out/` | It can be recorded again after any change; the video stays out of git |
