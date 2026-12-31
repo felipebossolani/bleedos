@@ -3,6 +3,7 @@ import { Catalog } from "./catalog.js";
 import { EVENT } from "./core.js";
 import { LABELS, paintDisk } from "./disk-art.js";
 import { Editor } from "./editor.js";
+import { fillHelp, helpLines } from "./help.js";
 import { LANGUAGES, initialLanguage, language, loadCopy, setLanguage, store, t } from "./i18n.js";
 import { Keyboard } from "./keyboard.js";
 import { LIBRARY } from "./library.js";
@@ -43,6 +44,7 @@ let phosphor = card?.phosphor ?? "green";
 let mapOpen = false;
 let mapData = null;
 let cardRead = false;
+let helpTold = false;
 let live = { cells: new Uint8Array(4000), cursor: { offset: 0, start: 6, end: 7 } };
 
 // Screen
@@ -502,6 +504,10 @@ for (const button of document.querySelectorAll("[data-language]")) {
   if (!LANGUAGES.includes(button.dataset.language)) throw new Error("unknown language");
   button.addEventListener("click", () => setLanguage(button.dataset.language, { save: true }));
 }
+$("help-open").addEventListener("click", () => {
+  fillHelp($("help-list"));
+  $("help").showModal();
+});
 $("about-open").addEventListener("click", () => $("about").showModal());
 $("about-credits").append(...[...document.querySelector(".credits").children].map((e) => e.cloneNode(true)));
 for (const dialog of document.querySelectorAll("dialog")) {
@@ -546,7 +552,7 @@ try {
     `${t("credits.author")}   @felipebossolani`,
   ];
   for (const disk of plan) {
-    disk.image = await pc.build(disk.kind, { card, about });
+    disk.image = await pc.build(disk.kind, { card, about, help: helpLines() });
     addDisk(disk);
   }
   pc.listen("frame", ({ cells, cursor, waiting }) => {
@@ -554,6 +560,10 @@ try {
     showLive();
     readScreen(waiting);
     if (waiting) tellCommand();
+    if (waiting && !card && !helpTold && !drives[1] && atPrompt()) {
+      helpTold = true;
+      hint("hint.help", 9000);
+    }
     if (card && !cardRead && waiting && drives[0]?.id === "card" && /^A>$/.test(rowsOf(cells).findLast((r) => r) ?? "")) {
       cardRead = true;
       drawNote();

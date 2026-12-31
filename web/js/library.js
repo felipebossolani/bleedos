@@ -2,6 +2,8 @@
 // The catalog shows them one per page: title, maker and year are the same in every language.
 // Files come from third_party/library/, unmodified. See the README there.
 
+import { BASIC_DISKS, basicMenu } from "./basic-games.js";
+
 const FROTZ = "frotz/FROTZ.EXE";
 const SHELF = "library";
 
@@ -22,6 +24,54 @@ const zork = (number, title, year, text) => ({
     { name: "Frotz", license: "GPL-2.0", text: "frotz/LICENSE", source: "frotz/SOURCES.ZIP" },
   ],
 });
+
+const GWBASIC = { name: "GW-BASIC", license: "MIT", text: "gwbasic/LICENSE", source: "https://gitlab.com/tkchia/GW-BASIC" };
+
+/** One disk of the book BASIC Computer Games. */
+const book = (id, label, color) => ({
+  id,
+  label,
+  title: "BASIC Computer Games",
+  maker: "David H. Ahl",
+  year: "1978",
+  genre: `library.${id}_kind`,
+  color,
+  text: `library.${id}`,
+  files: ["gwbasic/GWBASIC.EXE", ...BASIC_DISKS[id].map(([file]) => `basicgames/${file}.BAS`)],
+  batch: { "MENU.BAT": ["GWBASIC MENU"], "MENU.BAS": basicMenu(label, BASIC_DISKS[id]) },
+  commands: ["MENU"],
+  programs: [
+    { name: "BASIC Computer Games", license: "Unlicense", text: "basicgames/LICENSE", source: "https://github.com/coding-horror/basic-computer-games" },
+    GWBASIC,
+  ],
+});
+
+/** BUILD HELLO: assemble, link and turn into a .COM, as in the manual. */
+const MASM_HELLO = [
+  "; BUILD HELLO turns this file into HELLO.COM",
+  "code    segment",
+  "        assume  cs:code, ds:code",
+  "        org     100h",
+  "start:  mov     ah, 9",
+  "        mov     dx, offset text",
+  "        int     21h",
+  "        int     20h",
+  "text    db      'Built with the 1982 Macro Assembler!', 13, 10, '$'",
+  "code    ends",
+  "        end     start",
+];
+const MASM_BUILD = [
+  "ECHO OFF",
+  "MASM %1;",
+  "IF ERRORLEVEL 1 GOTO END",
+  "ECHO  ",
+  "ECHO A .COM file has no stack segment: the warning of LINK is expected.",
+  "LINK %1;",
+  "EXE2BIN %1 %1.COM",
+  "DEL %1.OBJ",
+  "DEL %1.EXE",
+  ":END",
+];
 
 /** What the assembler disk teaches: write, assemble, run. */
 const HELLO = [
@@ -81,6 +131,43 @@ export const LIBRARY = [
     ],
   },
   {
+    id: "small",
+    label: "Small Games",
+    title: "2048, Zmiy, Lights, Senet",
+    maker: "Trinh Nguyen, M. Viste, Oscar Toledo G., James Hall",
+    year: "2013-2020",
+    genre: "library.puzzles",
+    color: "cream",
+    text: "library.small_games",
+    files: ["2048/2048.EXE", "zmiy/ZMIY.EXE", "lights/LIGHTS.COM", "senet/SENET.EXE"],
+    commands: ["2048", "ZMIY", "LIGHTS", "SENET"],
+    programs: [
+      { name: "2048", license: "MIT", text: "2048/LICENSE", source: "https://github.com/dzutrinh/2048" },
+      { name: "Zmiy", license: "BSD-2-Clause", text: "zmiy/ZMIY.TXT", source: "https://zmiy.sourceforge.net" },
+      { name: "Lights", license: "BSD-2-Clause", text: "lights/LICENSE", source: "https://github.com/nanochess/lights" },
+      { name: "Senet", license: "GPL-2.0", text: "senet/LICENSE", source: "senet/SOURCES.ZIP" },
+    ],
+  },
+  {
+    id: "7iles",
+    label: "7iles",
+    title: "Onze jeux en français",
+    maker: "Sylvain Maltais",
+    year: "2021",
+    genre: "library.french",
+    color: "blue",
+    text: "library.7iles",
+    files: ["SOKOBAN", "GOMOKU", "BOWLING", "SPACEJOC", "FLOOD", "PIPE", "HANOIS", "PATIENCE", "CYATHZEE", "LIFE", "PEGLEAP"].map((f) => `7iles/${f}.EXE`),
+    commands: ["SOKOBAN", "SPACEJOC", "GOMOKU", "PIPE", "FLOOD", "HANOIS", "PATIENCE", "BOWLING", "CYATHZEE", "PEGLEAP", "LIFE"],
+    programs: [{ name: "7iles", license: "MIT", text: "7iles/LICENSE", source: "https://github.com/gladir/7iles" }],
+  },
+  book("space", "Space & War", "blue"),
+  book("casino", "Casino", "red"),
+  book("sports", "Sports", "green"),
+  book("board", "Board Games", "orange"),
+  book("empires", "Empires", "yellow"),
+  book("oddities", "Oddities", "cream"),
+  {
     id: "gwbasic",
     label: "GW-BASIC",
     maker: "Microsoft",
@@ -90,7 +177,21 @@ export const LIBRARY = [
     text: "library.gwbasic",
     files: ["gwbasic/GWBASIC.EXE"],
     commands: ["GWBASIC"],
-    programs: [{ name: "GW-BASIC", license: "MIT", text: "gwbasic/LICENSE", source: "https://gitlab.com/tkchia/GW-BASIC" }],
+    programs: [GWBASIC],
+  },
+  {
+    id: "masm",
+    label: "MASM",
+    title: "Macro Assembler and Linker",
+    maker: "Microsoft",
+    year: "1982",
+    genre: "library.workshop",
+    color: "green",
+    text: "library.masm",
+    files: ["masm/MASM.EXE", "masm/LINK.EXE", "masm/EXE2BIN.EXE"],
+    batch: { "BUILD.BAT": MASM_BUILD, "HELLO.ASM": MASM_HELLO },
+    commands: ["BUILD HELLO", "HELLO"],
+    programs: [{ name: "MASM, LINK, EXE2BIN", license: "MIT", text: "masm/LICENSE", source: "https://github.com/microsoft/MS-DOS" }],
   },
   {
     id: "tools",
@@ -109,6 +210,14 @@ export const LIBRARY = [
       { name: "rcal", license: "MIT", text: "rcal/LICENSE", source: "https://rcal.sourceforge.net" },
     ],
   },
+];
+
+/** The parts of the catalog, in the order of its pages: name and first disk. */
+export const SECTIONS = [
+  ["library.part_adventures", "zork1"],
+  ["library.part_games", "kroz"],
+  ["library.part_book", "space"],
+  ["library.part_programming", "gwbasic"],
 ];
 
 /** The address of a file on the shelf, from the root of the site. */

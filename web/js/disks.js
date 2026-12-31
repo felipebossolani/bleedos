@@ -36,12 +36,15 @@ const LOGO = [
   "###. #### #### #### ###. .##. ###.",
 ].map((row) => row.replace(/./g, (c) => (c === "#" ? "██" : "  ")).trimEnd());
 
-/** BLEEDOS.BAT: the project, told by DOS itself. An empty line in DOS 2.0 is ECHO and two spaces. */
-export function batchFile(lines) {
-  const said = ["", "", "", "", ...LOGO, "", ...lines].map((line) => `ECHO ${line ? `     ${line}` : " "}`);
+/** A batch file that shows text. An empty line in DOS 2.0 is ECHO and two spaces. */
+function sayFile(lines) {
+  const said = lines.map((line) => `ECHO ${line ? `     ${line}` : " "}`);
   const source = ["ECHO OFF", "CLS", ...said].join("\r\n") + "\r\n";
   return Uint8Array.from([...source], (c) => (c < " " ? c.charCodeAt(0) : code850(c)));
 }
+
+/** BLEEDOS.BAT: the project, told by DOS itself. */
+export const batchFile = (lines) => sayFile(["", "", "", "", ...LOGO, "", ...lines]);
 
 /** Writes a disk in a drive and returns a copy of its bytes. */
 function writeDisk(core, drive, files) {
@@ -54,11 +57,12 @@ function systemFiles(dos, names) {
   return names.map((name) => ({ name, data: dos[name], options: name === "MSDOS.SYS" ? HIDDEN : undefined }));
 }
 
-export function buildSystemDisk(core, dos, date, about) {
+export function buildSystemDisk(core, dos, date, about, help) {
   return writeDisk(core, 0, [
     ...systemFiles(dos, DOS_FILES),
     { name: "CREDITS.TXT", data: text(CREDITS), options: { date } },
     { name: "BLEEDOS.BAT", data: batchFile(about), options: { date } },
+    { name: "HELP.BAT", data: sayFile(help), options: { date } },
   ]);
 }
 

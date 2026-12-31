@@ -167,7 +167,9 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     const take = async (id) => {
       await page.click("#library-open");
       await page.until(STILL);
-      await page.click(`.tab[data-page="${id}"]`);
+      await page.press("Home");
+      await page.until(STILL);
+      await page.click(`.index [data-page="${id}"]`);
       await page.until(STILL);
       await page.click(`[data-shelf="${id}"]`);
       await page.until("!document.getElementById('library').open");
@@ -214,9 +216,9 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     await page.click("#library-open");
     const links = [];
     const pictures = [];
-    for (const { id } of LIBRARY) {
+    for (const _ of LIBRARY) {
       await page.until(STILL);
-      await page.click(`.tab[data-page="${id}"]`);
+      await page.press("ArrowRight");
       await page.until(STILL);
       links.push(...await page.run("[...document.querySelectorAll('.page a')].map((a) => a.href)"));
       pictures.push(...await page.run("Promise.all([...document.querySelectorAll('.page img')].map((i) => i.decode().then(() => i.src)))"));
@@ -242,7 +244,10 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       assert.equal(await turn(() => page.press("End")), "Tools");
       // The button that was used is now off: the keys still work.
       assert.equal(await turn(() => page.press("ArrowRight")), "Tools");
-      assert.equal(await turn(() => page.press("ArrowLeft")), "GW-BASIC");
+      assert.equal(await turn(() => page.press("ArrowLeft")), "MASM");
+      // A tab opens the first disk of its part.
+      assert.equal(await turn(() => page.click(".tab:nth-child(3)")), "Space & War");
+      assert.equal(await page.run("document.querySelector('.tab[aria-current]').textContent"), "The 1978 book");
       assert.equal(await turn(() => page.press("Home")), "Contents");
       // Two turns at once end on the last one, with one cover.
       await page.press("ArrowRight");
@@ -255,6 +260,24 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       await finish(page);
     });
   }
+
+  test("Should_ShowTheCommands_When_OpeningTheHelp", async () => {
+    const page = await open();
+    await page.click("#help-open");
+    const text = await page.run("document.getElementById('help').innerText");
+    for (const words of ["Alt+Enter", "Full screen", "Knob", "color of the screen", "DIR", "Memory map"]) assert.ok(text.replace(/\n/g, "").includes(words), `${words}: ${text}`);
+    await page.press("Escape", { windowsVirtualKeyCode: 27 });
+    await page.until("!document.getElementById('help').open");
+    await page.click("#power");
+    await sleep(300);
+    await page.press("a");
+    await page.until(`${TEXT}.endsWith("Enter new date:")`);
+    await page.type("\n\n");
+    await page.until("document.getElementById('hint').textContent.includes('HELP')");
+    await page.type("HELP\n");
+    await page.until(`${TEXT}.includes("Lists the files of the disk")`, 20000);
+    await finish(page);
+  });
 
   test("Should_EjectAndInsert_When_TappingDisks", async () => {
     const page = await open();

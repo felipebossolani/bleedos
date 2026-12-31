@@ -60,8 +60,8 @@ export class Pc extends EventTarget {
     this.addEventListener(type, (e) => handler(e.data));
   }
 
-  async build(kind, { card, about } = {}) {
-    return (await this.ask("build", { kind, card, about, date: new Date() })).image;
+  async build(kind, { card, about, help } = {}) {
+    return (await this.ask("build", { kind, card, about, help, date: new Date() })).image;
   }
 
   /** Downloads the programs of a shelf disk and writes them on it. */

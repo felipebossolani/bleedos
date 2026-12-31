@@ -9,6 +9,7 @@ import { keyFor } from "../web/js/keys.js";
 
 export const CLOCK = new Date(1985, 6, 13, 12, 0, 0);
 export const ABOUT = ["Até já, coração!", "", "https://example.com/x"];
+export const HELP = ["COMMANDS", "", "DIR    Lists the files"];
 const SLICE = 47727; // 10 ms at 4.77 MHz
 
 const wasm = readFileSync(join(ROOT, "dist/bleedos.wasm"));
@@ -22,7 +23,7 @@ export class Pc {
   static async create() {
     const pc = new Pc();
     pc.core = await Core.create(wasm);
-    pc.core.insertDisk(0, buildSystemDisk(pc.core, dosFiles, CLOCK, ABOUT));
+    pc.core.insertDisk(0, buildSystemDisk(pc.core, dosFiles, CLOCK, ABOUT, HELP));
     return pc;
   }
 

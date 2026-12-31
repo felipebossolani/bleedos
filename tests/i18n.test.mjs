@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { ROOT } from "../tools/build.mjs";
 import { code850 } from "../web/js/codepage.js";
+import { helpLines } from "../web/js/help.js";
 
 const LANGUAGES = ["en", "pt-BR", "es"];
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -26,9 +27,10 @@ test("Should_UseOnlyKnownKeys_And_UseThemAll", () => {
   const code = readdirSync(join(ROOT, "web/js")).map((f) => read(`web/js/${f}`)).join("\n") + read("web/index.html") + read("tools/disk-pages.mjs") + read("tools/social.mjs");
   const known = Object.keys(copy.en);
   const groups = new Set(known.map((k) => k.split(".")[0]));
-  const used = new Set([...code.matchAll(/["`]([a-z]+\.[a-z_]+)["`]/g)].map((m) => m[1]).filter((k) => groups.has(k.split(".")[0])));
+  const used = new Set([...code.matchAll(/["`]([a-z]+\.[a-z0-9_]+)["`]/g)].map((m) => m[1]).filter((k) => groups.has(k.split(".")[0])));
   for (const key of used) assert.ok(known.includes(key), `missing copy: ${key}`);
-  const built = /^(color|error)\./; // composed as color.${name} and error.${reason}
+  // Composed: color.${name}, error.${reason}, the parts of the desk and the disks of the book.
+  const built = /^(color|error)\.|^help\.(switch|knob|full_button|turbo|drives|folder)(_name)?$|^library\.(space|casino|sports|board|empires|oddities)(_kind)?$/;
   assert.deepEqual(known.filter((k) => !used.has(k) && !built.test(k)), []);
 });
 
@@ -39,6 +41,19 @@ test("Should_PrintOnTheDosScreen_When_TheTextGoesToTheCrt", () => {
       assert.ok([...text].every((c) => code850(c) !== undefined), `${language} ${key}`);
       assert.ok(text.length <= 80, `${language} ${key} is ${text.length} wide`);
       if (/^map\.(free|vectors|drivers|kernel|command|program|changed)$/.test(key)) assert.ok(text.length <= 20, key);
+    }
+  }
+});
+
+test("Should_FitInOneScreenWithoutRedirecting_When_DosShowsTheHelp", () => {
+  for (const language of LANGUAGES) {
+    const lines = helpLines((key) => copy[language][key]);
+    assert.ok(lines.length <= 22, `${lines.length} lines`);
+    for (const line of lines) {
+      assert.ok(line.length <= 74, `${language}: ${line}`);
+      assert.ok([...line].every((c) => code850(c) !== undefined), line);
+      // DOS would take these as its own.
+      assert.doesNotMatch(line, /[<>|%]/);
     }
   }
 });

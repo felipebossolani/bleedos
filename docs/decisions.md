@@ -29,3 +29,8 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 23 | The covers of the catalog are original drawings; the screens are real, taken by `tools/catalog.mjs` | The open licenses cover the programs, not the art of the old boxes |
 | 24 | The folder was rendered alone, over the old pictures of the desk | The rest of the desk did not change, and the area is small enough for a CPU |
 | 25 | A workflow tests every pull request, and publishes `main` when the tests pass | Publishing by hand was easy to forget; Blood is downloaded with a pinned checksum |
+| 26 | Ctrl+C is also Ctrl+Break: the BIOS calls INT 1Bh and then delivers the key | Keyboards of today have no Break key, and it is the only way to stop a program in GW-BASIC |
+| 27 | The 16 colors of the card become shades of one color, and two shades that are too close are moved apart | Boards and tiles drawn only with background colors were invisible |
+| 28 | The catalog is split in four parts, with one tab each | Seventeen tabs do not fit |
+| 29 | Each disk of the 1978 book has a menu in BASIC, written by us | DOS 2.0 file names say little, and F1 brings the list back after a game |
+| 30 | The help is in two quiet places: the ? at the top and HELP.BAT on the main disk | People type HELP, and MS-DOS 2.0 has none |

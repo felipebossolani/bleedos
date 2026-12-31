@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CLOCK, Pc, bootedPc, dosFiles } from "./pc.mjs";
 import { buildBlankDisk } from "../web/js/disks.js";
+import { keyFor } from "../web/js/keys.js";
+import { shades } from "../web/js/screen.js";
 
 const BOOT_SCREEN = `BleeDOS PC  ROM BIOS 1.0
 
@@ -63,7 +65,7 @@ test("Should_AskForASystemDisk_When_TheDriveIsEmptyOrTheDiskIsBlank", async () =
 test("Should_ListEveryFileButTheHiddenOne_When_RunningDir", async () => {
   const out = (await bootedPc()).command("DIR");
   for (const name of ["COMMAND  COM    15480", "CHKDSK   COM", "DEBUG    COM", "SORT     EXE", "CREDITS  TXT", "BLEEDOS  BAT"]) has(out, name);
-  has(out, "9 File(s)");
+  has(out, "10 File(s)");
   hasNot(out, "MSDOS");
 });
 
@@ -261,4 +263,34 @@ test("Should_GiveEscAndScanCodes_When_AProgramReadsKeysFromDos", async () => {
   ]);
   pc.press("Escape").press("ArrowUp");
   assert.match(pc.screen(), /BX=001B +CX=0000 +DX=0048/);
+});
+
+test("Should_ShowTheHelp_When_TypingHelp", async () => {
+  has((await bootedPc()).command("HELP"), "DIR    Lists the files");
+});
+
+test("Should_StopTheProgram_When_ItHooksTheBreakKey", async () => {
+  // INT 1Bh gets a handler that puts INT 20h over an endless loop.
+  const pc = await bootedPc();
+  const program = [
+    "MOV AX,251B", "MOV DX,010C", "INT 21", "STI", "JMP 0109", "NOP", "CS:", "MOV WORD PTR [0109],20CD", "IRET",
+  ];
+  pc.type(`DEBUG\nA\n${program.join("\n")}\n\nG`);
+  pc.core.key(keyFor("Enter"));
+  pc.runFor(1);
+  assert.ok(!pc.screen().includes("terminated"));
+  pc.core.key(keyFor("c", { ctrl: true }));
+  pc.runFor(1);
+  // Back in DEBUG: the loop is over.
+  assert.match(pc.screen(), /-G\n\^C\n\n-$/);
+});
+
+test("Should_KeepEveryTextReadable_When_ColorsBecomeShades", () => {
+  assert.deepEqual(shades(0x07), [208, 0]);
+  assert.deepEqual(shades(0x70), [0, 208]);
+  assert.deepEqual(shades(0x00), [0, 0]);
+  for (let attribute = 0; attribute < 128; attribute++) {
+    const [ink, paper] = shades(attribute);
+    if ((attribute & 7) !== attribute >> 4) assert.ok(Math.abs(ink - paper) >= 60, attribute.toString(16));
+  }
 });

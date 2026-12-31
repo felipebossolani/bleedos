@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { ROOT } from "../tools/build.mjs";
 import { buildLibraryDisk } from "../web/js/disks.js";
-import { LIBRARY } from "../web/js/library.js";
+import { BASIC_DISKS } from "../web/js/basic-games.js";
+import { LIBRARY, SECTIONS } from "../web/js/library.js";
 import { Core } from "../web/js/core.js";
 import { keyFor } from "../web/js/keys.js";
 import { CLOCK, bootedPc } from "./pc.mjs";
@@ -47,8 +48,9 @@ for (const item of LIBRARY) {
     for (const file of item.programs.flatMap((p) => [p.text, p.source])) {
       if (!file.startsWith("https:")) assert.ok(existsSync(join(SHELF, file)), file);
     }
-    for (const command of item.commands) {
-      assert.ok(["COM", "EXE", "BAT"].some((e) => core.readFile(1, `${command}.${e}`)), command);
+    for (const command of item.commands.map((c) => c.split(" ")[0])) {
+      const made = item.batch?.[`${command}.ASM`];
+      assert.ok(made || ["COM", "EXE", "BAT"].some((e) => core.readFile(1, `${command}.${e}`)), command);
     }
   });
 }
@@ -139,4 +141,80 @@ test("Should_SeeNoMouse_When_AProgramAsksForOne", async () => {
   const pc = await bootedPc();
   pc.type("DEBUG\nA\nMOV AX,0\nINT 33\nINT 20\n\nG=100,105\n");
   assert.match(pc.screen(), /AX=0000/);
+});
+
+test("Should_CoverEveryDiskOnce_When_SplittingTheCatalogInParts", () => {
+  const first = SECTIONS.map(([, id]) => LIBRARY.findIndex((i) => i.id === id));
+  assert.equal(first[0], 0);
+  assert.deepEqual(first, [...first].sort((a, b) => a - b));
+  assert.equal(new Set(LIBRARY.map((i) => i.id)).size, LIBRARY.length);
+});
+
+const CONTROL_C = keyFor("c", { ctrl: true });
+
+for (const [id, games] of Object.entries(BASIC_DISKS)) {
+  test(`Should_StartEveryGameFromTheMenu_When_UsingTheBookDisk_${id}`, async () => {
+    for (const [i, [file, name]] of games.entries()) {
+      const pc = await withDisk(id);
+      pc.core.setSpeed(20);
+      pc.speed = 20;
+      start(pc, "MENU", 6);
+      has(pc, name);
+      start(pc, String(i + 1), 6);
+      const screen = pc.screen();
+      assert.doesNotMatch(screen, /(error|mismatch|illegal|undefined|out of|not found|bad file|overflow|without|range).*( in \d+)?\nOk/i, `${file}:\n${screen}`);
+      assert.ok(!screen.includes("Number of the game"), `${file} did not start:\n${screen}`);
+      if (i) continue;
+      // Ctrl+C, F1 and F2, as the menu says.
+      pc.core.key(CONTROL_C);
+      pc.runFor(1);
+      tap(pc, ["F1"], 6);
+      has(pc, "Number of the game");
+      start(pc, "0", 3);
+      assert.match(pc.screen(), /B>$/);
+    }
+  });
+}
+
+test("Should_RepeatTheLights_When_PlayingLights", async () => {
+  const pc = start(await withDisk("small"), "LIGHTS", 3);
+  assert.match(pc.screen(), /1 +2/);
+  tap(pc, ["Escape"], 2);
+  assert.match(pc.screen(), /B>$/m);
+});
+
+test("Should_CountTheMove_When_Playing2048", async () => {
+  const pc = start(await withDisk("small"), "2048", 6);
+  has(pc, "ENTER:START");
+  tap(pc, ["Enter", "a", "w", "s", "d"], 2);
+  assert.match(pc.screen(), /MOVES[^]*[1-4] │/);
+});
+
+test("Should_MoveAndLeave_When_PlayingZmiy", async () => {
+  const pc = start(await withDisk("small"), "ZMIY", 1);
+  has(pc, "SCORE: 0");
+  const before = pc.screen();
+  const cells = Buffer.from(pc.core.screen());
+  pc.runFor(1);
+  assert.notDeepEqual(Buffer.from(pc.core.screen()), cells, before);
+  tap(pc, ["Escape"], 2);
+  has(pc, "Mateusz Viste");
+});
+
+test("Should_PushABox_When_PlayingSokoban", async () => {
+  const pc = start(await withDisk("7iles"), "SOKOBAN", 3);
+  start(pc, "1", 3);
+  const before = pc.screen();
+  tap(pc, ["ArrowUp"]);
+  assert.notEqual(pc.screen(), before);
+  has(pc, "placement: 1");
+  tap(pc, ["Escape"], 2);
+  assert.match(pc.screen(), /B>$/m);
+});
+
+test("Should_BuildAProgramThatRuns_When_UsingMasm", async () => {
+  const pc = start(await withDisk("masm"), "BUILD HELLO", 30);
+  has(pc, "0       0");
+  start(pc, "HELLO", 2);
+  has(pc, "Built with the 1982 Macro Assembler!");
 });

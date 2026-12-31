@@ -18,8 +18,9 @@ unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
   disk. The PC boots for real and a small DOS program, [CARD.COM](boot/card.asm), types the message.
 - The message is inside the link, after the `#`, so it never reaches a server. Anyone with the link can read it.
 - **Programs and games**: a folder on the desk with a catalog to leaf through. Each open source disk has a cover, a
-  description and a screenshot, and goes into drive B: Zork I to III, Kroz, ZZT, GW-BASIC, Rogue, Eliza and an
-  assembler. Licenses and sources are in [third_party/library](third_party/library/README.md).
+  description and a screenshot, and goes into drive B: 17 disks in all, with Zork I to III, Kroz, ZZT, 99 games
+  of the 1978 book BASIC Computer Games, GW-BASIC and Microsoft's own assembler. Licenses and sources are in [third_party/library](third_party/library/README.md).
+- The **?** at the top, or HELP in DOS, lists the commands and shortcuts.
 - F12 opens a live memory map. Alt+Enter, or a double click on the glass, fills the screen with the monitor.
 - English, Portuguese and Spanish. DOS stays in English.
 

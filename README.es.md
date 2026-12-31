@@ -20,7 +20,9 @@ original, sin modificaciones, y permite enviar a alguien un disquete con un mens
 - El mensaje va dentro del enlace, después del `#`, así que nunca llega a un servidor. Quien tenga el enlace puede
   leerlo.
 - **Programas y juegos**: una carpeta en el escritorio con un catálogo para hojear. Cada disquete de código abierto tiene
-  portada, descripción y una pantalla, y entra en la unidad B: Zork I a III, Kroz, ZZT, GW-BASIC, Rogue, Eliza y un ensamblador. Licencias y fuentes en [third_party/library](third_party/library/README.md).
+  portada, descripción y una pantalla, y entra en la unidad B: 17 disquetes en total, con Zork I a III, Kroz, ZZT, 99 juegos
+  del libro BASIC Computer Games, de 1978, GW-BASIC y el ensamblador de la propia Microsoft. Licencias y fuentes en [third_party/library](third_party/library/README.md).
+- El **?** de arriba, o HELP en DOS, lista los comandos y atajos.
 - F12 abre un mapa de memoria en vivo. Alt+Enter, o un doble clic en el cristal, llena la pantalla con el monitor.
 - Inglés, portugués y español. El DOS sigue en inglés.
 

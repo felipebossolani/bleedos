@@ -2,7 +2,9 @@
 // Wide windows show two pages and a leaf turns between them; narrow ones, one.
 import { LABELS, paintDisk } from "./disk-art.js";
 import { t } from "./i18n.js";
-import { shelfPath } from "./library.js";
+import { SECTIONS, shelfPath } from "./library.js";
+
+const PART_COLORS = ["green", "orange", "yellow", "blue"];
 
 const NARROW = matchMedia("(max-width: 820px)");
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,12 +47,13 @@ export class Catalog {
     this.number = $(".turn output");
     this.back = $("[data-turn='-1']");
     this.next = $("[data-turn='1']");
-    this.tabs = items.map((item, i) => {
-      const tab = make("button.tab", item.label);
+    const starts = SECTIONS.map(([, id]) => items.findIndex((item) => item.id === id));
+    this.parts = SECTIONS.map(([name], i) => ({ name, from: starts[i], to: starts[i + 1] ?? items.length }));
+    this.tabs = this.parts.map(({ from }, i) => {
+      const tab = make("button.tab");
       tab.type = "button";
-      tab.dataset.page = item.id;
-      tab.style.setProperty("--c", LABELS[item.color][0]);
-      tab.style.setProperty("--i", i);
+      tab.dataset.page = items[from].id;
+      tab.style.setProperty("--c", LABELS[PART_COLORS[i]][0]);
       return tab;
     });
     $(".tabs").append(...this.tabs);
@@ -180,26 +183,28 @@ export class Catalog {
     this.back.disabled = this.at === 0;
     this.next.disabled = this.at === this.items.length;
     this.tabs.forEach((tab, i) => {
-      tab.classList.toggle("turned", i + 1 < this.at);
-      if (i + 1 === this.at) tab.setAttribute("aria-current", "page");
+      const { name, from, to } = this.parts[i];
+      tab.textContent = t(name);
+      if (this.at > from && this.at <= to) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     });
     for (const canvas of this.right.querySelectorAll("canvas")) paintDisk(canvas, item);
   }
 
   #welcome() {
-    const stack = make("div.stack", ...[4, 1, 0].map((i) => picture(this.items[i], "svg", "")));
-    return [make("h1", t("library.title")), make("p", t("library.what")), stack, make("p.small.legal", t("library.legal"))];
+    const stack = make("div.stack", ...["zzt", "space", "zork1"].map((id) => picture({ id }, "svg", "")));
+    return [make("h1", t("library.title")), make("p", t("library.what", { count: this.items.length })), stack, make("p.small.legal", t("library.legal"))];
   }
 
   #index() {
-    const rows = this.items.map((item, i) => {
-      const button = make("button", picture(item, "svg", ""), make("span", make("b", item.label), make("small", t(item.genre))), make("i", String(i + 1)));
+    const entry = (item) => {
+      const button = make("button", picture(item, "svg", ""), item.label);
       button.type = "button";
       button.dataset.page = item.id;
       return make("li", button);
-    });
-    return [make("h2", t("library.contents")), make("ol.index", ...rows)];
+    };
+    const parts = this.parts.flatMap(({ name, from, to }) => [make("h3", t(name)), make("ol", ...this.items.slice(from, to).map(entry))]);
+    return [make("h2", t("library.contents")), make("div.index", ...parts)];
   }
 
   #cover(item) {
