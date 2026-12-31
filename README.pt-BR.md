@@ -53,6 +53,10 @@ Node.js num laptop Apple Silicon ([tools/bench.mjs](tools/bench.mjs)). O resulta
 
 Criado por Felipe Bossolani: [X](https://x.com/felipebossolani), [GitHub](https://github.com/felipebossolani).
 
-Os arquivos em `third_party/msdos/` vêm de [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), sem modificações,
-sob a [licença MIT](third_party/msdos/LICENSE). MS-DOS é uma marca registrada da Microsoft. Este projeto não é
+## Licença
+
+O código, a arte, a fonte e os sons originais estão sob a [licença MIT](LICENSE), copyright 2026 Felipe Bossolani.
+
+Os arquivos em `third_party/msdos/` ficam à parte. Eles vêm de [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), sem modificações,
+sob a [licença MIT da própria Microsoft](third_party/msdos/LICENSE). MS-DOS é uma marca registrada da Microsoft. Este projeto não é
 afiliado à Microsoft nem endossado por ela.

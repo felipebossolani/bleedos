@@ -65,6 +65,10 @@ decisions are in [docs/decisions.md](docs/decisions.md).
 
 Created by Felipe Bossolani: [X](https://x.com/felipebossolani), [GitHub](https://github.com/felipebossolani).
 
-The files in `third_party/msdos/` come from [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), unmodified,
-under the [MIT license](third_party/msdos/LICENSE). MS-DOS is a trademark of Microsoft. This project is not
+## License
+
+The original code, art, font and sounds are under the [MIT license](LICENSE), copyright 2026 Felipe Bossolani.
+
+The files in `third_party/msdos/` are not part of it. They come from [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), unmodified,
+under [Microsoft's own MIT license](third_party/msdos/LICENSE). MS-DOS is a trademark of Microsoft. This project is not
 affiliated with or endorsed by Microsoft.

@@ -19,7 +19,7 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 13 | A shared disk links to `disk/<language>/<label color>/#...`, a page with its own preview | Preview robots do not run JavaScript and never see the fragment. Only the language and the color reach the server; the label text and the message do not |
 | 14 | GitHub Pages serves the `gh-pages` branch, written by `tools/publish.mjs` | Blood does not need to be installed on GitHub |
 | 15 | Stages 2 to 4 were built together and share one token reading | The page, the card and the machine use the same code |
-| 16 | No license was chosen for the original code | That choice belongs to the owner |
+| 16 | The original code is under the MIT license, chosen by the owner after stage 5 | The Microsoft files keep their own license in `third_party/msdos/` |
 | 17 | The main disk has BLEEDOS.BAT, in the language the page had when it opened | DOS itself tells what the project is |
 | 18 | The console driver obeys one escape sequence, ESC [ 2 J | COMMAND.COM uses it for CLS. Messages still cannot carry escape codes |
 | 19 | `tools/video.mjs` records the demo video, with sound, into `out/` | It can be recorded again after any change; the video stays out of git |

@@ -55,6 +55,10 @@ en [docs/decisions.md](docs/decisions.md).
 
 Creado por Felipe Bossolani: [X](https://x.com/felipebossolani), [GitHub](https://github.com/felipebossolani).
 
-Los archivos de `third_party/msdos/` provienen de [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), sin
-modificaciones, bajo la [licencia MIT](third_party/msdos/LICENSE). MS-DOS es una marca registrada de Microsoft. Este
+## Licencia
+
+El código, el arte, la fuente y los sonidos originales están bajo la [licencia MIT](LICENSE), copyright 2026 Felipe Bossolani.
+
+Los archivos de `third_party/msdos/` van aparte. Provienen de [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), sin
+modificaciones, bajo la [licencia MIT de la propia Microsoft](third_party/msdos/LICENSE). MS-DOS es una marca registrada de Microsoft. Este
 proyecto no está afiliado a Microsoft ni respaldado por ella.
