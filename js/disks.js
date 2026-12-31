@@ -1,0 +1,59 @@
+// Builds the floppies out of plain files.
+import { cardFile } from "./card.js";
+import { ATTRIBUTE_ARCHIVE, ATTRIBUTE_HIDDEN, ATTRIBUTE_SYSTEM } from "./core.js";
+
+/** Files from Microsoft, unmodified. */
+export const DOS_FILES = [
+  "MSDOS.SYS", "COMMAND.COM", "CHKDSK.COM", "DEBUG.COM", "EDLIN.COM", "FIND.EXE", "MORE.COM", "SORT.EXE",
+];
+
+/** Our own 8086 program; its source is boot/card.asm. */
+export const CARD_PROGRAM = "CARD.COM";
+
+const HIDDEN = { attribute: ATTRIBUTE_HIDDEN | ATTRIBUTE_SYSTEM | ATTRIBUTE_ARCHIVE };
+
+export const text = (lines) => new TextEncoder().encode(lines.join("\r\n") + "\r\n\x1a");
+
+const CREDITS = [
+  "BleeDOS",
+  "",
+  "Created by Felipe Bossolani",
+  "X:      https://x.com/felipebossolani",
+  "GitHub: https://github.com/felipebossolani",
+  "",
+  "Made with Blood: https://github.com/anomalyco/blood",
+  "",
+  "MS-DOS is a trademark of Microsoft. This project is not",
+  "affiliated with or endorsed by Microsoft.",
+];
+
+/** Writes a disk in a drive and returns a copy of its bytes. */
+function writeDisk(core, drive, files) {
+  core.formatDisk(drive);
+  for (const { name, data, options } of files) core.addFile(drive, name, data, options);
+  return core.disk(drive).slice();
+}
+
+function systemFiles(dos, names) {
+  return names.map((name) => ({ name, data: dos[name], options: name === "MSDOS.SYS" ? HIDDEN : undefined }));
+}
+
+export function buildSystemDisk(core, dos, date) {
+  return writeDisk(core, 0, [
+    ...systemFiles(dos, DOS_FILES),
+    { name: "CREDITS.TXT", data: text(CREDITS), options: { date } },
+  ]);
+}
+
+export function buildBlankDisk(core) {
+  return writeDisk(core, 0, []);
+}
+
+/** The message is a file and nothing else: never a command, never a file name. */
+export function buildCardDisk(core, dos, card, date) {
+  return writeDisk(core, 0, [
+    ...systemFiles(dos, ["MSDOS.SYS", "COMMAND.COM", CARD_PROGRAM]),
+    { name: "AUTOEXEC.BAT", data: new TextEncoder().encode("CARD"), options: { date } },
+    { name: "CARD.TXT", data: cardFile(card.message), options: { date } },
+  ]);
+}
