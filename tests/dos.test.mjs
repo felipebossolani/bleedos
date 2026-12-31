@@ -239,3 +239,26 @@ test("Should_ShowWhoOwnsTheMemory_When_LookingAtTheMemoryMap", async () => {
   pc.type("DEBUG\n");
   assert.ok(kinds().includes(PROGRAM));
 });
+
+/** Assembles a program in DEBUG, runs it and returns the PC while it waits. */
+async function debugProgram(lines) {
+  const pc = await bootedPc();
+  pc.type(`DEBUG\nA\n${lines.join("\n")}\n\nG\n`);
+  return pc;
+}
+
+test("Should_ReceiveTheKey_When_AProgramWaitsInTheBios", async () => {
+  const pc = await debugProgram(["MOV AH,0", "INT 16", "MOV DL,AL", "MOV AH,2", "INT 21", "INT 20"]);
+  pc.press("Z");
+  has(pc.lines(), "Program terminated normally");
+  has(pc.lines(), "Z");
+});
+
+test("Should_GiveEscAndScanCodes_When_AProgramReadsKeysFromDos", async () => {
+  // Reads three times without echo and keeps the answers in BX, CX and DX.
+  const pc = await debugProgram([
+    "MOV AH,8", "INT 21", "MOV BL,AL", "MOV AH,8", "INT 21", "MOV CL,AL", "MOV AH,8", "INT 21", "MOV DL,AL", "INT 3",
+  ]);
+  pc.press("Escape").press("ArrowUp");
+  assert.match(pc.screen(), /BX=001B +CX=0000 +DX=0048/);
+});
