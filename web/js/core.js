@@ -24,7 +24,8 @@ export class Core {
     const size = exports.machine_size() >>> 0;
     this.m = this.#alloc(size);
     this.bytes().fill(0, this.m, this.m + size);
-    this.scratchSize = 65536;
+    // A file can be as large as the disk.
+    this.scratchSize = DISK_SIZE;
     this.scratch = this.#alloc(this.scratchSize);
     exports.machine_set_speed(this.m, 1);
   }

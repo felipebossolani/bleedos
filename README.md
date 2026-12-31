@@ -17,6 +17,9 @@ unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
 - **Write a disk**: up to 400 characters and a label become a link. Whoever opens it gets a dark room, a PC and a
   disk. The PC boots for real and a small DOS program, [CARD.COM](boot/card.asm), types the message.
 - The message is inside the link, after the `#`, so it never reaches a server. Anyone with the link can read it.
+- **Programs and games**: a folder on the desk with a catalog to leaf through. Each open source disk has a cover, a
+  description and a screenshot, and goes into drive B: Zork I to III, Kroz, ZZT, GW-BASIC, Rogue, Eliza and an
+  assembler. Licenses and sources are in [third_party/library](third_party/library/README.md).
 - F12 opens a live memory map. Alt+Enter, or a double click on the glass, fills the screen with the monitor.
 - English, Portuguese and Spanish. DOS stays in English.
 
@@ -32,7 +35,7 @@ Blood in `.toolchain/blood/`, then in the `BLOOD` variable, then in the path.
 | `npm test` | Runs every test. The page tests need Google Chrome |
 | `npm run bench` | Measures the speed |
 | `node tools/video.mjs en` | Records the demo video in `out/` (needs ffmpeg) |
-| `node tools/scene/render.mjs` | Renders the desk again. Needs a GPU |
+| `node tools/scene/render.mjs` | Renders the desk again. Needs a GPU; `--folder` renders only the area of the folder |
 
 There are no npm dependencies.
 
@@ -60,6 +63,8 @@ decisions are in [docs/decisions.md](docs/decisions.md).
 | `tools/font/` | An original 8x16 font with the full code page 850 |
 | `tools/scene/` | The path tracer that made the pictures of the desk |
 | `third_party/msdos/` | The Microsoft files and their license |
+| `third_party/library/` | The programs in the catalog and their licenses |
+| `tools/catalog.mjs` | Takes the screenshots of the catalog on the real DOS |
 
 ## Credits
 
@@ -72,3 +77,6 @@ The original code, art, font and sounds are under the [MIT license](LICENSE), co
 The files in `third_party/msdos/` are not part of it. They come from [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), unmodified,
 under [Microsoft's own MIT license](third_party/msdos/LICENSE). MS-DOS is a trademark of Microsoft. This project is not
 affiliated with or endorsed by Microsoft.
+
+The programs in `third_party/library/` are not part of it either. Each one keeps its own license, some of them the GPL:
+see [the list](third_party/library/README.md).

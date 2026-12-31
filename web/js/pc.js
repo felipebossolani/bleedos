@@ -1,13 +1,15 @@
 // The page's side of the worker.
 import { CARD_PROGRAM, DOS_FILES } from "./disks.js";
+import { shelfPath } from "./library.js";
+
+async function get(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.arrayBuffer();
+}
 
 export class Pc extends EventTarget {
   static async load() {
-    const get = async (path) => {
-      const response = await fetch(new URL(path, import.meta.url));
-      if (!response.ok) throw new Error(`${path}: ${response.status}`);
-      return response.arrayBuffer();
-    };
     const [wasm, ...files] = await Promise.all([
       get("../bleedos.wasm"),
       ...DOS_FILES.map((name) => get(`../msdos/${name}`)),
@@ -60,6 +62,13 @@ export class Pc extends EventTarget {
 
   async build(kind, { card, about } = {}) {
     return (await this.ask("build", { kind, card, about, date: new Date() })).image;
+  }
+
+  /** Downloads the programs of a shelf disk and writes them on it. */
+  async buildLibrary({ files, batch }) {
+    const data = await Promise.all(files.map((file) => get(`../${shelfPath(file)}`)));
+    const named = Object.fromEntries(files.map((file, i) => [file.split("/").pop(), new Uint8Array(data[i])]));
+    return (await this.ask("build", { kind: "library", files: named, batch, date: new Date() })).image;
   }
 
   power(value, { fast = false } = {}) {

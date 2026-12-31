@@ -1,9 +1,11 @@
 import { decodeCard, CardError } from "./card.js";
+import { Catalog } from "./catalog.js";
 import { EVENT } from "./core.js";
 import { LABELS, paintDisk } from "./disk-art.js";
 import { Editor } from "./editor.js";
 import { LANGUAGES, initialLanguage, language, loadCopy, setLanguage, store, t } from "./i18n.js";
 import { Keyboard } from "./keyboard.js";
+import { LIBRARY } from "./library.js";
 import { Pc } from "./pc.js";
 import { PHOSPHORS, Screen } from "./screen.js";
 import { Sound } from "./sound.js";
@@ -82,9 +84,9 @@ function readScreen(waiting) {
 // Hints
 
 let hintTimer = 0;
-function hint(key, ms = 4000) {
+function hint(key, ms = 4000, values) {
   clearTimeout(hintTimer);
-  $("hint").textContent = key ? t(key) : "";
+  $("hint").textContent = key ? t(key, values) : "";
   if (key && ms) hintTimer = setTimeout(() => hint(null), ms);
 }
 
@@ -137,6 +139,7 @@ function insert(disk, drive = drives[0] ? 1 : 0) {
   sound.latch();
   drawBox();
   if (!pc.on && !card) hint("hint.power");
+  tellCommand();
 }
 
 async function eject(drive) {
@@ -149,6 +152,54 @@ async function eject(drive) {
   drives[drive] = null;
   drawBox();
 }
+
+// The catalog of programs
+
+const atPrompt = () => /^[A-Z]>$/.test(rowsOf(live.cells).findLast((r) => r) ?? "");
+
+/** At the DOS prompt, says once how to start what is in drive B. */
+function tellCommand() {
+  const disk = drives[1];
+  if (!disk?.commands || disk.told || !pc.on || !atPrompt()) return;
+  disk.told = true;
+  hint("hint.run", 20000, { command: disk.commands[0] });
+}
+
+const shelf = LIBRARY.map((item) => ({ ...item, printed: true }));
+
+async function takeFromShelf(disk) {
+  if (!pc) return;
+  $("library-status").textContent = "";
+  try {
+    // The image stays with the disk, so saved games last until the page closes.
+    disk.image ??= await pc.buildLibrary(disk);
+  } catch (error) {
+    console.error(error);
+    $("library-status").textContent = t("library.failed");
+    return;
+  }
+  $("library").close();
+  // Closing gives the focus back to the button, and Enter would open the shelf again.
+  if (!pc.on) $("power").focus({ preventScroll: true });
+  else if (!coarse.matches) focusPc();
+  if (drives[1] === disk) return;
+  await eject(1);
+  disk.told = false;
+  insert(disk, 1);
+}
+
+const catalog = new Catalog($("library"), shelf, {
+  take: takeFromShelf,
+  inDrive: (disk) => drives[1] === disk,
+  rustle: () => sound.rustle(),
+});
+
+$("library-open").addEventListener("click", () => {
+  sound.unlock();
+  sound.rustle();
+  $("library-status").textContent = "";
+  catalog.open();
+});
 
 function allowDrag(disk) {
   const { element } = disk;
@@ -502,6 +553,7 @@ try {
     live = { cells, cursor };
     showLive();
     readScreen(waiting);
+    if (waiting) tellCommand();
     if (card && !cardRead && waiting && drives[0]?.id === "card" && /^A>$/.test(rowsOf(cells).findLast((r) => r) ?? "")) {
       cardRead = true;
       drawNote();

@@ -1,0 +1,230 @@
+// The software catalog: a ring binder with one program on each spread.
+// Wide windows show two pages and a leaf turns between them; narrow ones, one.
+import { LABELS, paintDisk } from "./disk-art.js";
+import { t } from "./i18n.js";
+import { shelfPath } from "./library.js";
+
+const NARROW = matchMedia("(max-width: 820px)");
+const CALM = matchMedia("(prefers-reduced-motion: reduce)");
+const TURN = { duration: 620, easing: "cubic-bezier(.45,.05,.35,1)" };
+
+/** make("p.small", "text", node): an element with classes and children. */
+function make(kind, ...children) {
+  const [tag, ...classes] = kind.split(".");
+  const element = document.createElement(tag);
+  element.className = classes.join(" ");
+  element.append(...children.filter((c) => c !== null && c !== undefined));
+  return element;
+}
+
+function picture(item, type, alt) {
+  const image = make("img");
+  image.src = new URL(`../img/catalog/${item.id}.${type}`, import.meta.url);
+  image.alt = alt;
+  image.draggable = false;
+  return image;
+}
+
+function link(file, words) {
+  const a = make("a", words);
+  a.href = file.startsWith("https:") ? file : new URL(`../${shelfPath(file)}`, import.meta.url);
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
+
+export class Catalog {
+  /** take(item) puts a disk in the drive. inDrive(item) tells if it is there. */
+  constructor(dialog, items, { take, inDrive, rustle }) {
+    Object.assign(this, { dialog, items, take, inDrive, rustle, at: 0 });
+    const $ = (selector) => dialog.querySelector(selector);
+    this.book = $(".book");
+    this.pages = $(".pages");
+    this.left = $(".left");
+    this.right = $(".right");
+    this.number = $(".turn output");
+    this.back = $("[data-turn='-1']");
+    this.next = $("[data-turn='1']");
+    this.tabs = items.map((item, i) => {
+      const tab = make("button.tab", item.label);
+      tab.type = "button";
+      tab.dataset.page = item.id;
+      tab.style.setProperty("--c", LABELS[item.color][0]);
+      tab.style.setProperty("--i", i);
+      return tab;
+    });
+    $(".tabs").append(...this.tabs);
+    dialog.addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (button?.dataset.turn) this.turn(this.at + Number(button.dataset.turn));
+      else if (button?.dataset.page) this.turn(this.items.findIndex((i) => i.id === button.dataset.page) + 1);
+      else if (button?.dataset.shelf) this.take(this.items.find((i) => i.id === button.dataset.shelf));
+    });
+    dialog.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: this.at + 1, PageDown: this.at + 1, ArrowLeft: this.at - 1, PageUp: this.at - 1, Home: 0, End: items.length }[e.key];
+      if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      this.turn(to);
+    });
+    let finger = null;
+    this.book.addEventListener("touchstart", (e) => {
+      finger = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    this.book.addEventListener("touchend", (e) => {
+      if (!finger) return;
+      const [dx, dy] = [e.changedTouches[0].clientX - finger.x, e.changedTouches[0].clientY - finger.y];
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) this.turn(this.at - Math.sign(dx));
+    }, { passive: true });
+    NARROW.addEventListener("change", () => dialog.open && this.#show());
+  }
+
+  open() {
+    this.dialog.showModal();
+    this.dialog.focus();
+    this.#show();
+    if (CALM.matches) return;
+    if (NARROW.matches) return this.book.animate([{ translate: "0 40px", opacity: 0 }, {}], { duration: 260, easing: "ease-out" });
+    // The cover opens to the left, over an empty desk.
+    const cover = make("div.front", make("b", t("library.title")));
+    const { fresh, release } = this.#hold(this.left, make("div"));
+    this.book.classList.add("opening");
+    this.#leaf(cover, fresh, 1, () => {
+      release();
+      this.book.classList.remove("opening");
+    });
+  }
+
+  turn(to) {
+    if (to < 0 || to > this.items.length || to === this.at) return;
+    this.leaf?.finish();
+    const forward = to > this.at;
+    const inside = this.pages.contains(document.activeElement);
+    const settle = () => {
+      if (inside) this.dialog.querySelector(".take, .index button")?.focus({ preventScroll: true });
+      // A button that was just disabled loses the focus, and the arrow keys with it.
+      else if (!this.dialog.contains(document.activeElement) || document.activeElement.disabled) this.dialog.focus();
+    };
+    this.at = to;
+    if (CALM.matches) {
+      this.#show();
+      return settle();
+    }
+    const old = [this.left, this.right].map((page) => {
+      const copy = page.cloneNode(false);
+      copy.append(...page.childNodes);
+      return copy;
+    });
+    this.#show();
+    this.rustle();
+    if (NARROW.matches) this.#slide(old, forward, settle);
+    else {
+      // The new page is on the back of the leaf; under it, the old one stays until it lands.
+      const { fresh, release } = forward ? this.#hold(this.left, old[0]) : this.#hold(this.right, old[1]);
+      this.#leaf(old[forward ? 1 : 0], fresh, forward ? 1 : -1, () => {
+        release();
+        settle();
+      });
+    }
+  }
+
+  /** Puts the old content in a page and gives the new one to a leaf, until release. */
+  #hold(page, old) {
+    const fresh = page.cloneNode(false);
+    fresh.append(...page.childNodes);
+    page.append(...old.childNodes);
+    return { fresh, release: () => page.replaceChildren(...fresh.childNodes) };
+  }
+
+  #leaf(front, back, way, done) {
+    const leaf = make(way > 0 ? "div.leaf.forward" : "div.leaf.backward", front, back);
+    back.classList.add("back");
+    leaf.inert = true;
+    this.book.append(leaf);
+    this.#run(leaf, [{ transform: "rotateY(0)" }, { transform: `rotateY(${-180 * way}deg)` }], done);
+  }
+
+  #slide(old, forward, done) {
+    const held = forward ? [] : [this.#hold(this.left, old[0]), this.#hold(this.right, old[1])];
+    const leaf = make("div.leaf.single", ...(forward ? old : held.map((h) => h.fresh)));
+    leaf.inert = true;
+    this.book.append(leaf);
+    const frames = [{ transform: "rotateY(0)" }, { transform: "rotateY(-105deg)" }];
+    this.#run(leaf, forward ? frames : frames.reverse(), () => {
+      for (const { release } of held) release();
+      done();
+    });
+  }
+
+  #run(leaf, frames, done) {
+    this.pages.inert = true;
+    const animation = leaf.animate(frames, { ...TURN, fill: "forwards" });
+    const end = () => {
+      if (this.leaf !== turning) return;
+      this.leaf = null;
+      this.pages.inert = false;
+      done();
+      leaf.remove();
+    };
+    const turning = { finish: end };
+    this.leaf = turning;
+    animation.finished.then(end, end);
+  }
+
+  #show() {
+    const item = this.items[this.at - 1];
+    const [left, right] = item ? [this.#cover(item), this.#sheet(item)] : [this.#welcome(), this.#index()];
+    this.left.replaceChildren(...left);
+    this.right.replaceChildren(...right);
+    this.pages.scrollTop = this.left.scrollTop = this.right.scrollTop = 0;
+    this.number.textContent = item ? `${item.label} · ${this.at}/${this.items.length}` : t("library.contents");
+    this.back.disabled = this.at === 0;
+    this.next.disabled = this.at === this.items.length;
+    this.tabs.forEach((tab, i) => {
+      tab.classList.toggle("turned", i + 1 < this.at);
+      if (i + 1 === this.at) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    });
+    for (const canvas of this.right.querySelectorAll("canvas")) paintDisk(canvas, item);
+  }
+
+  #welcome() {
+    const stack = make("div.stack", ...[4, 1, 0].map((i) => picture(this.items[i], "svg", "")));
+    return [make("h1", t("library.title")), make("p", t("library.what")), stack, make("p.small.legal", t("library.legal"))];
+  }
+
+  #index() {
+    const rows = this.items.map((item, i) => {
+      const button = make("button", picture(item, "svg", ""), make("span", make("b", item.label), make("small", t(item.genre))), make("i", String(i + 1)));
+      button.type = "button";
+      button.dataset.page = item.id;
+      return make("li", button);
+    });
+    return [make("h2", t("library.contents")), make("ol.index", ...rows)];
+  }
+
+  #cover(item) {
+    return [make("figure.cover", picture(item, "svg", t("library.cover", { program: item.label })))];
+  }
+
+  #sheet(item) {
+    const inside = this.inDrive(item);
+    const take = make("button.take", make("span.sleeve", make("canvas"), make("i")), make("b", t(inside ? "library.taken" : "library.take")));
+    take.type = "button";
+    take.dataset.shelf = item.id;
+    take.classList.toggle("empty", inside);
+    take.setAttribute("aria-label", `${take.textContent}: ${item.label}`);
+    const commands = item.commands.flatMap((command) => [" ", make("code", command)]);
+    const origins = item.programs.map((program) => make("li",
+      `${program.name} · `, link(program.text, program.license), " · ", link(program.source, t("about.source"))));
+    return [
+      make("p.genre", t(item.genre)),
+      make("h2", item.label),
+      item.title ? make("p.title", item.title) : null,
+      make("p.maker", [item.maker, item.year].filter(Boolean).join(" · ")),
+      make("p", t(item.text)),
+      make("div.show", make("figure.crt", picture(item, "png", t("library.screen", { program: item.label }))), take),
+      make("p.type", t("library.type"), ...commands),
+      make("ul.small", ...origins),
+    ].filter(Boolean);
+  }
+}

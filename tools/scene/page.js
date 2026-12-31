@@ -121,7 +121,7 @@ function decalSheet() {
   return canvas;
 }
 
-window.renderScene = async ({ shader, width, height, samples, light, eye, view, exposure, type, quality }) => {
+window.renderScene = async ({ shader, width, height, samples, light, eye, view, exposure, type, quality, area = [0, 0, 1, 1], over }) => {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -185,14 +185,15 @@ window.renderScene = async ({ shader, width, height, samples, light, eye, view, 
   gl.activeTexture(gl.TEXTURE0);
   // Small tiles, so the system never thinks that the GPU is stuck.
   const tile = 400;
+  const [ax0, ay0, ax1, ay1] = [area[0] * width, (1 - area[3]) * height, area[2] * width, (1 - area[1]) * height].map(Math.round);
   for (let n = 0; n < samples; n++) {
     const [from, to] = n % 2 ? [targets[1], targets[0]] : [targets[0], targets[1]];
     gl.bindTexture(gl.TEXTURE_2D, from.t);
     gl.bindFramebuffer(gl.FRAMEBUFFER, to.f);
     gl.uniform1i(u("frame"), n);
-    for (let y = 0; y < height; y += tile) {
-      for (let x = 0; x < width; x += tile) {
-        gl.scissor(x, y, tile, tile);
+    for (let y = ay0; y < ay1; y += tile) {
+      for (let x = ax0; x < ax1; x += tile) {
+        gl.scissor(x, y, Math.min(tile, ax1 - x), Math.min(tile, ay1 - y));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       gl.flush();
@@ -237,7 +238,32 @@ window.renderScene = async ({ shader, width, height, samples, light, eye, view, 
   gl.uniform1f(gl.getUniformLocation(develop, "exposure"), exposure);
   gl.uniform1i(gl.getUniformLocation(develop, "plain"), light === 2 ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+  let result = canvas;
+  if (over) {
+    // Only one area is new: it goes over the old picture with soft edges.
+    const old = await createImageBitmap(await (await fetch(over)).blob());
+    const soft = document.createElement("canvas");
+    soft.width = width;
+    soft.height = height;
+    const s = soft.getContext("2d");
+    const edge = width * 0.012;
+    const [left, top, right, bottom] = [ax0, height - ay1, ax1, height - ay0];
+    s.filter = `blur(${edge / 2}px)`;
+    // An edge on the border of the picture stays hard.
+    const out = (at, limit, sign) => (at === limit ? sign * edge * 4 : -sign * edge);
+    const [x0, y0, x1, y1] = [left + out(left, 0, -1), top + out(top, 0, -1), right + out(right, width, 1), bottom + out(bottom, height, 1)];
+    s.fillRect(x0, y0, x1 - x0, y1 - y0);
+    s.filter = "none";
+    s.globalCompositeOperation = "source-in";
+    s.drawImage(canvas, 0, 0);
+    result = document.createElement("canvas");
+    result.width = width;
+    result.height = height;
+    const g = result.getContext("2d");
+    g.drawImage(old, 0, 0, width, height);
+    g.drawImage(soft, 0, 0);
+  }
+  const blob = await new Promise((resolve) => result.toBlob(resolve, type, quality));
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let binary = "";
   for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
