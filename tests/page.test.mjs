@@ -35,8 +35,8 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     browser = await Browser.launch();
   });
   after(async () => {
-    await browser.close();
     server.close();
+    await browser?.close();
   });
   const open = async (hash = "", options) => {
     const page = await browser.open(home + hash, options);

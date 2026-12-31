@@ -20,7 +20,11 @@ export class Browser {
     ], { stdio: "ignore" });
     const portFile = join(browser.profile, "DevToolsActivePort");
     for (let i = 0; !existsSync(portFile) || !readFileSync(portFile, "utf8").includes("\n"); i++) {
-      if (i > 200) throw new Error("Chrome did not start");
+      // A cold machine may need far more than ten seconds. Left alive, Chrome would keep Node waiting forever.
+      if (i > 1200) {
+        browser.process.kill("SIGKILL");
+        throw new Error("Chrome did not start");
+      }
       await sleep(50);
     }
     const [port, path] = readFileSync(portFile, "utf8").split("\n");
