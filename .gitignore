@@ -1,0 +1,9 @@
+.blood/
+.toolchain/
+.cache/
+.shots/
+bleedos-proof/
+node_modules/
+dist/
+.DS_Store
+*.log
