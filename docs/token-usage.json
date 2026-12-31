@@ -21,6 +21,17 @@
         "totalTokens": 14071378,
         "totalCost": 12.537672799999996
       }
+    },
+    {
+      "stage": "Stage 5: publish",
+      "cumulative": {
+        "inputTokens": 134,
+        "outputTokens": 261452,
+        "cacheCreationTokens": 593898,
+        "cacheReadTokens": 14306908,
+        "totalTokens": 15162392,
+        "totalCost": 12.842141599999996
+      }
     }
   ],
   "models": [

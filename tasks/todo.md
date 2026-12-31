@@ -24,7 +24,7 @@
 - [x] Memory map, disk box, mobile, language switch, credits, images
 
 ## Stage 5: publish
-- [ ] Public repository and GitHub Pages (approved by the owner)
+- [x] Public repository and GitHub Pages (approved by the owner)
 
 ## Review
 - Visual round 1: flat glass, uneven small text, dark pill hints, light smeared at the edge of the tube. Fixed.
