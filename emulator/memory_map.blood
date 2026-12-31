@@ -14,6 +14,8 @@ const BLOCKS: u32 = 640
 const PARAGRAPHS_PER_BLOCK: u32 = 64
 const MEMORY_TOP: u32 = 0xA000
 const OWNER_SYSTEM: u32 = 8
+const BORROWED: u32 = 0x1000
+const TRANSIENT: u32 = 0x300
 
 /// Follows the DOS memory chain. Answers true when it ends exactly at 640 KB.
 @overflow(wrap)
@@ -76,7 +78,17 @@ priv fn map_memory(mut m: Machine, mut out: [u8]) -> u32 {
             } else {
                 // The first program DOS starts is COMMAND.COM.
                 if command == 0 { command = owner }
-                if owner == command { MAP_COMMAND } else { MAP_PROGRAM }
+                if owner != command {
+                    MAP_PROGRAM
+                } else if size > BORROWED {
+                    // At the prompt COMMAND.COM holds all the free memory, but
+                    // only its second half lives there, at the very top.
+                    paint(mut out, next - TRANSIENT, next, MAP_COMMAND)
+                    largest = std.num.max(largest, size - TRANSIENT)
+                    MAP_FREE
+                } else {
+                    MAP_COMMAND
+                }
             }
             if kind != MAP_FREE { paint(mut out, at, next, kind) }
             at = next

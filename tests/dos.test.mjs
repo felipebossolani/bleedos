@@ -201,3 +201,18 @@ test("Should_KeepMicrosoftFilesUnmodified_When_BuildingTheDisk", async () => {
   }
   assert.equal(CLOCK.getFullYear(), 1985);
 });
+
+test("Should_ShowWhoOwnsTheMemory_When_LookingAtTheMemoryMap", async () => {
+  const pc = await bootedPc();
+  const kinds = () => Array.from(pc.core.memoryMap().blocks, (b) => b & 0x7f);
+  const [FREE, VECTORS, COMMAND, PROGRAM] = [0, 1, 4, 5];
+  const atPrompt = kinds();
+  assert.equal(atPrompt[0], VECTORS);
+  assert.equal(atPrompt[300], FREE);
+  assert.equal(atPrompt[639], COMMAND);
+  assert.ok(!atPrompt.includes(PROGRAM));
+  assert.ok(pc.core.memoryMap().free > 500 * 1024);
+  assert.ok(pc.core.memoryMap().blocks.every((b) => b < 0x80), "nothing changes while the PC is stopped");
+  pc.type("DEBUG\n");
+  assert.ok(kinds().includes(PROGRAM));
+});
