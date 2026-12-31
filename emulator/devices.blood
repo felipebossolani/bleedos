@@ -1,0 +1,273 @@
+namespace bleedos
+
+// Interrupt controller, timer, speaker, I/O ports, host events and the run loop.
+
+const EVENT_SPEAKER: u32 = 1
+const EVENT_BEEP: u32 = 2
+const EVENT_DISK: u32 = 3
+const EVENT_BOOT: u32 = 4
+
+const RUNNING: u32 = 0
+/// HLT: only an accepted interrupt continues.
+const HALTED: u32 = 1
+/// The BIOS waits for a key: any tick or key tries again.
+const WAITING: u32 = 2
+
+const CYCLES_PER_COUNT: u32 = 4
+
+@overflow(wrap)
+priv fn event_time(m: Machine) -> u32 {
+    m.now + (m.now_phase + m.batch) / (CYCLES_PER_COUNT * m.speed)
+}
+
+@overflow(wrap)
+priv fn emit(mut m: Machine, kind: u32, a: u32, b: u32) {
+    let next = (m.event_head + 4) & 1023
+    // A full queue drops the newest event; sound and lights are not state.
+    if next == m.event_tail { return }
+    let at = (m.event_head & 1020).to_u64()
+    m.events[at & 1023] = kind
+    m.events[(at + 1) & 1023] = a
+    m.events[(at + 2) & 1023] = b
+    m.events[(at + 3) & 1023] = event_time(m)
+    m.event_head = next
+}
+
+// Timer
+
+@overflow(wrap)
+priv fn timer_period(m: Machine) -> u32 {
+    m.timer_reload * CYCLES_PER_COUNT * m.speed
+}
+
+@overflow(wrap)
+priv fn timer_count(m: Machine) -> u32 {
+    let period = timer_period(m)
+    let phase = (m.timer_phase + m.batch) % period
+    (m.timer_reload - phase / (CYCLES_PER_COUNT * m.speed)) & 0xFFFF
+}
+
+/// Moves time forward for every device.
+@overflow(wrap)
+priv fn advance(mut m: Machine, cycles: u32) {
+    let per_count = CYCLES_PER_COUNT * m.speed
+    let total = m.now_phase + cycles
+    m.now += total / per_count
+    m.now_phase = total % per_count
+    m.timer_phase += cycles
+    let period = timer_period(m)
+    while m.timer_phase >= period {
+        m.timer_phase -= period
+        m.ticks_pending += 1
+    }
+}
+
+// Interrupt controller
+
+@inline
+priv fn irq_waiting(m: Machine) -> u32 {
+    let request = m.irq_request | (if m.ticks_pending != 0 { 1 } else { 0 })
+    request & ~m.irq_mask
+}
+
+@overflow(wrap)
+priv fn accept_irq(mut m: Machine) -> bool {
+    let waiting = irq_waiting(m)
+    if waiting == 0 || (m.flags & IF) == 0 || m.inhibit_irq != 0 { return false }
+    for line: u32 in 0..8 {
+        let bit: u32 = 1 << line
+        if (m.irq_service & bit) != 0 { return false }
+        if (waiting & bit) != 0 {
+            m.irq_service |= bit
+            if line == 0 {
+                m.ticks_pending -= 1
+            } else {
+                m.irq_request &= ~bit
+            }
+            m.halted = RUNNING
+            m.cost = 0
+            interrupt(mut m, 8 + line)
+            return true
+        }
+    }
+    false
+}
+
+@overflow(wrap)
+priv fn end_of_interrupt(mut m: Machine) {
+    // Clears the lowest bit set, the line with the highest priority.
+    m.irq_service &= m.irq_service - 1
+}
+
+// Ports
+
+@overflow(wrap)
+priv fn port_in(mut m: Machine, port: u32) -> u32 {
+    if m.host_calls == 0 { return 0xFF }
+    match port {
+        0x20 => m.irq_request & 0xFF
+        0x21 => m.irq_mask
+        0x40 => {
+            if m.timer_latched == 0 { m.timer_latch = timer_count(m) }
+            let high = m.timer_flip != 0
+            m.timer_flip ^= 1
+            if high {
+                m.timer_latched = 0
+                m.timer_latch >> 8
+            } else {
+                m.timer_latch & 0xFF
+            }
+        }
+        0x60 => m.last_scan
+        0x61 => m.speaker_gate
+        0x3D4 => m.crtc_index
+        0x3D5 => {
+            let at = cursor_offset(m)
+            match m.crtc_index {
+                14 => at >> 8
+                15 => at & 0xFF
+                _ => 0xFF
+            }
+        }
+        0x3DA => {
+            // Display enable and vertical retrace, as programs expect them to toggle.
+            let line = event_time(m) / 76
+            (line & 1) | (if line % 262 > 200 { 9 } else { 0 })
+        }
+        _ => 0xFF
+    }
+}
+
+@overflow(wrap)
+priv fn port_out(mut m: Machine, port: u32, value: u32) {
+    if m.host_calls == 0 { return }
+    match port {
+        0x20 => if (value & 0x20) != 0 { end_of_interrupt(mut m) }
+        0x21 => m.irq_mask = value
+        0x40 => {
+            if m.timer_write_flip == 0 {
+                m.timer_latch = value
+            } else {
+                let reload = m.timer_latch | (value << 8)
+                m.timer_reload = if reload == 0 { 0x10000 } else { reload }
+                m.timer_phase = 0
+                m.timer_latched = 0
+            }
+            m.timer_write_flip ^= 1
+        }
+        0x42 => {
+            if m.speaker_flip == 0 {
+                m.speaker_divisor = (m.speaker_divisor & 0xFF00) | value
+            } else {
+                m.speaker_divisor = (m.speaker_divisor & 0x00FF) | (value << 8)
+                speaker_changed(mut m)
+            }
+            m.speaker_flip ^= 1
+        }
+        0x43 => match value >> 6 {
+            0 => if (value & 0x30) == 0 {
+                m.timer_latch = timer_count(m)
+                m.timer_latched = 1
+                m.timer_flip = 0
+            } else {
+                m.timer_write_flip = 0
+                m.timer_flip = 0
+            }
+            2 => m.speaker_flip = 0
+            _ => {}
+        }
+        0x61 => {
+            let before = m.speaker_gate
+            m.speaker_gate = value
+            if ((before ^ value) & 3) != 0 { speaker_changed(mut m) }
+        }
+        0x3D4 => m.crtc_index = value & 31
+        0x3D5 => {
+            let at = cursor_offset(m)
+            match m.crtc_index {
+                10 => m.cursor_shape = (m.cursor_shape & 0x00FF) | (value << 8)
+                11 => m.cursor_shape = (m.cursor_shape & 0xFF00) | value
+                14 => set_cursor_offset(mut m, (at & 0x00FF) | (value << 8))
+                15 => set_cursor_offset(mut m, (at & 0xFF00) | value)
+                _ => {}
+            }
+        }
+        _ => {}
+    }
+}
+
+priv fn speaker_changed(mut m: Machine) {
+    let gate = m.speaker_gate & 3
+    let divisor = m.speaker_divisor
+    emit(mut m, EVENT_SPEAKER, gate, divisor)
+}
+
+// Run loop
+
+/// Runs for about `budget` cycles of PC time and returns the cycles spent
+/// executing code. The rest was idle or waiting, and cost the host nothing.
+@overflow(wrap)
+priv fn run(mut m: Machine, budget: u32) -> u32 {
+    let left = budget
+    let busy: u32 = 0
+    while left > 0 {
+        let to_tick = timer_period(m) - m.timer_phase
+        let limit = if left < to_tick { left } else { to_tick }
+        if m.stall > 0 {
+            let wait = if m.stall < limit { m.stall } else { limit }
+            m.stall -= wait
+            advance(mut m, wait)
+            left -= wait
+            continue
+        }
+        // Time spent asleep does not count between two questions.
+        if m.halted == WAITING && irq_waiting(m) != 0 { m.last_poll = event_time(m) }
+        if !accept_irq(mut m) && m.halted != RUNNING {
+            if m.halted == WAITING && irq_waiting(m) != 0 {
+                m.halted = RUNNING
+            } else {
+                advance(mut m, limit)
+                left -= limit
+                continue
+            }
+        }
+        m.batch = 0
+        while m.batch < limit {
+            m.cost = 0
+            step(mut m)
+            m.batch += m.cost
+            if m.halted != RUNNING || m.stall != 0 { break }
+            if irq_waiting(m) != 0 && (m.flags & IF) != 0 { break }
+        }
+        let spent = m.batch
+        m.batch = 0
+        advance(mut m, spent)
+        busy += spent
+        left = if spent < left { left - spent } else { 0 }
+    }
+    busy
+}
+
+/// Tells the run loop that a program asked for a key and there was none.
+/// Many quick questions in a row mean the PC is idle.
+@overflow(wrap)
+priv fn key_poll_missed(mut m: Machine) {
+    let now = event_time(m)
+    let gap = (now - m.last_poll) * m.speed
+    m.last_poll = now
+    if gap < POLL_GAP {
+        m.idle_polls += 1
+        if m.idle_polls > 16 {
+            // Stays idle: after a tick, one missed question is enough.
+            m.idle_polls = 16
+            m.halted = WAITING
+            m.key_waits += 1
+            m.fast_boot = 0
+        }
+    } else {
+        m.idle_polls = 0
+    }
+}
+
+/// In timer counts at normal speed.
+const POLL_GAP: u32 = 2500

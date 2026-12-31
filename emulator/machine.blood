@@ -1,0 +1,241 @@
+namespace bleedos
+
+/// Everything the PC is made of, in one flat block of memory.
+/// The host allocates it once; nothing in the emulator allocates afterwards.
+@repr(C)
+pub struct Machine {
+    /// 1 MB address space: 640 KB of RAM, text memory at B8000h, ROM at F0000h.
+    ram: [u8; 1048576]
+    /// Two 360 KB floppies, A: then B:.
+    disks: [u8; 737280]
+
+    /// AX CX DX BX SP BP SI DI, 16 bits each.
+    regs: [u32; 8]
+    /// ES CS SS DS, 16 bits each.
+    segs: [u32; 4]
+    ip: u32
+    flags: u32
+
+    // Decoder scratch, valid during one instruction.
+    seg_override: u32
+    repeat: u32
+    modrm: u32
+    ea_seg: u32
+    ea_off: u32
+    cost: u32
+    inhibit_irq: u32
+
+    /// Writes at or above this address are ignored. 100000h turns the ROM off.
+    rom_base: u32
+    /// Host calls (0Fh nn inside segment F000h) are enabled.
+    host_calls: u32
+    /// RUNNING, HALTED or WAITING.
+    halted: u32
+
+    // Interrupt controller.
+    irq_request: u32
+    irq_service: u32
+    irq_mask: u32
+
+    // Timer. One timer count lasts 4 * speed CPU cycles.
+    speed: u32
+    timer_reload: u32
+    timer_phase: u32
+    timer_latch: u32
+    timer_latched: u32
+    timer_flip: u32
+    timer_write_flip: u32
+    /// Cycles spent in the batch of instructions being run right now.
+    batch: u32
+    ticks_pending: u32
+
+    // PC speaker.
+    speaker_divisor: u32
+    speaker_flip: u32
+    speaker_gate: u32
+
+    // Keyboard queue, from the host to the keyboard interrupt.
+    keys: [u32; 32]
+    key_head: u32
+    key_tail: u32
+    key_extra: u32
+    last_scan: u32
+    last_poll: u32
+    idle_polls: u32
+    key_waits: u32
+    insert_mode: u32
+    /// Bytes already moved by a driver call that had to wait.
+    driver_done: u32
+
+    // Floppy drives.
+    disk_present: [u32; 2]
+    disk_changed: [u32; 2]
+    disk_protected: [u32; 2]
+    disk_track: [u32; 2]
+    disk_last_use: [u32; 2]
+    disk_busy: u32
+    disk_status: u32
+
+    // Boot sequence.
+    boot_phase: u32
+    boot_step: u32
+    boot_cluster: u32
+    fast_boot: u32
+    /// Cycles the CPU still has to wait for a slow device.
+    stall: u32
+
+    // Clock, as DOS sees it.
+    clock_days: u32
+    clock_ticks: u32
+
+    /// Address of the DOS request packet, ES:BX of the last strategy call.
+    packet: u32
+    crtc_index: u32
+    cursor_shape: u32
+
+    // Events for the host: kind, value, value, time.
+    events: [u32; 1024]
+    event_head: u32
+    event_tail: u32
+    /// Timer counts since power on.
+    now: u32
+    now_phase: u32
+
+    /// Checksum of each KB, to see what changed since the last look.
+    map_sums: [u32; 640]
+}
+
+pub const RAM_SIZE: u32 = 1048576
+pub const DISK_SIZE: u32 = 368640
+
+const AX: u64 = 0
+const CX: u64 = 1
+const DX: u64 = 2
+const BX: u64 = 3
+const SP: u64 = 4
+const BP: u64 = 5
+const SI: u64 = 6
+const DI: u64 = 7
+
+const ES: u64 = 0
+const CS: u64 = 1
+const SS: u64 = 2
+const DS: u64 = 3
+
+const CF: u32 = 0x001
+const PF: u32 = 0x004
+const AF: u32 = 0x010
+const ZF: u32 = 0x040
+const SF: u32 = 0x080
+const TF: u32 = 0x100
+const IF: u32 = 0x200
+const DF: u32 = 0x400
+const OF: u32 = 0x800
+/// Bits that always read as one on an 8086.
+const FLAGS_FIXED: u32 = 0xF002
+const FLAGS_USED: u32 = 0x0FD5
+
+@inline
+@overflow(wrap)
+priv fn linear(seg: u32, off: u32) -> u64 {
+    (((seg << 4) + (off & 0xFFFF)) & 0xFFFFF).to_u64()
+}
+
+@inline
+priv fn peek8(m: Machine, at: u32) -> u32 {
+    m.ram[(at & 0xFFFFF).to_u64()].to_u32()
+}
+
+@inline
+@overflow(wrap)
+priv fn peek16(m: Machine, at: u32) -> u32 {
+    peek8(m, at) | (peek8(m, at + 1) << 8)
+}
+
+@inline
+priv fn poke8(mut m: Machine, at: u32, value: u32) {
+    m.ram[(at & 0xFFFFF).to_u64()] = value.to_u8()
+}
+
+@inline
+@overflow(wrap)
+priv fn poke16(mut m: Machine, at: u32, value: u32) {
+    poke8(mut m, at, value & 0xFF)
+    poke8(mut m, at + 1, (value >> 8) & 0xFF)
+}
+
+@inline
+priv fn read8(m: Machine, seg: u32, off: u32) -> u32 {
+    m.ram[linear(seg, off)].to_u32()
+}
+
+@inline
+@overflow(wrap)
+priv fn read16(m: Machine, seg: u32, off: u32) -> u32 {
+    read8(m, seg, off) | (read8(m, seg, off + 1) << 8)
+}
+
+@inline
+priv fn write8(mut m: Machine, seg: u32, off: u32, value: u32) {
+    let at = linear(seg, off)
+    if at < m.rom_base.to_u64() {
+        m.ram[at] = value.to_u8()
+    }
+}
+
+@inline
+@overflow(wrap)
+priv fn write16(mut m: Machine, seg: u32, off: u32, value: u32) {
+    write8(mut m, seg, off, value & 0xFF)
+    write8(mut m, seg, off + 1, (value >> 8) & 0xFF)
+}
+
+@inline
+priv fn get_reg8(m: Machine, r: u32) -> u32 {
+    let whole = m.regs[(r & 3).to_u64()]
+    if (r & 4) == 0 { whole & 0xFF } else { whole >> 8 }
+}
+
+@inline
+priv fn set_reg8(mut m: Machine, r: u32, value: u32) {
+    let i = (r & 3).to_u64()
+    let whole = m.regs[i]
+    if (r & 4) == 0 {
+        m.regs[i] = (whole & 0xFF00) | (value & 0xFF)
+    } else {
+        m.regs[i] = (whole & 0x00FF) | ((value & 0xFF) << 8)
+    }
+}
+
+@inline
+priv fn get_reg(m: Machine, r: u32) -> u32 {
+    m.regs[(r & 7).to_u64()]
+}
+
+@inline
+priv fn set_reg(mut m: Machine, r: u32, value: u32) {
+    m.regs[(r & 7).to_u64()] = value & 0xFFFF
+}
+
+@inline
+@overflow(wrap)
+priv fn push16(mut m: Machine, value: u32) {
+    let sp = (m.regs[SP] - 2) & 0xFFFF
+    m.regs[SP] = sp
+    let ss = m.segs[SS]
+    write16(mut m, ss, sp, value)
+}
+
+@inline
+@overflow(wrap)
+priv fn pop16(mut m: Machine) -> u32 {
+    let sp = m.regs[SP]
+    let value = read16(m, m.segs[SS], sp)
+    m.regs[SP] = (sp + 2) & 0xFFFF
+    value
+}
+
+@inline
+priv fn set_flag(mut m: Machine, flag: u32, on: bool) {
+    if on { m.flags = m.flags | flag } else { m.flags = m.flags & ~flag }
+}

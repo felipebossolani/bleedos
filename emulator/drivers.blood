@@ -1,0 +1,337 @@
+namespace bleedos
+
+// The layer that Microsoft left to each PC maker: the DOS device drivers.
+// Their headers live in low memory; their code is Blood, behind host calls.
+
+const IO_SEGMENT: u32 = 0x0070
+const IO_BASE: u32 = 0x00700
+const DOS_SEGMENT: u32 = 0x0100
+
+const HEADER_SIZE: u32 = 18
+const IO_STUBS: u32 = 0x60
+const IO_BPB: u32 = 0xA0
+const IO_BPB_LIST: u32 = 0xB8
+const IO_SYSINIT: u32 = 0xC0
+
+const DEVICE_CON: u32 = 0
+const DEVICE_AUX: u32 = 1
+const DEVICE_PRN: u32 = 2
+const DEVICE_CLOCK: u32 = 3
+const DEVICE_DISK: u32 = 4
+const DEVICES: u32 = 5
+
+const DEVICE_NAMES: [u8; 40] = b"CON     AUX     PRN     CLOCK$  \x02       "
+
+// Request packet fields.
+const PACKET_UNIT: u32 = 1
+const PACKET_COMMAND: u32 = 2
+const PACKET_STATUS: u32 = 3
+const PACKET_MEDIA: u32 = 13
+const PACKET_ADDRESS: u32 = 14
+const PACKET_COUNT: u32 = 18
+const PACKET_START: u32 = 20
+
+const STATUS_DONE: u32 = 0x0100
+const STATUS_BUSY: u32 = 0x0200
+const STATUS_ERROR: u32 = 0x8100
+const ERROR_WRITE_PROTECT: u32 = 0
+const ERROR_NOT_READY: u32 = 2
+const ERROR_BAD_COMMAND: u32 = 3
+const ERROR_SECTOR: u32 = 8
+
+const ESC: u32 = 0x1B
+const CTRL_X: u32 = 0x18
+const CTRL_Z: u32 = 0x1A
+
+@inline
+priv fn device_attributes(device: u32) -> u32 {
+    match device {
+        DEVICE_CON => 0x8013
+        DEVICE_CLOCK => 0x8008
+        DEVICE_DISK => 0x0000
+        _ => 0x8000
+    }
+}
+
+/// Writes the driver headers and their far jumps into the ROM.
+@overflow(wrap)
+priv fn install_drivers(mut m: Machine) {
+    for device: u32 in 0..DEVICES {
+        let at = IO_BASE + device * HEADER_SIZE
+        if device + 1 < DEVICES {
+            poke16(mut m, at, (device + 1) * HEADER_SIZE)
+            poke16(mut m, at + 2, IO_SEGMENT)
+        } else {
+            poke16(mut m, at, 0xFFFF)
+            poke16(mut m, at + 2, 0xFFFF)
+        }
+        poke16(mut m, at + 4, device_attributes(device))
+        poke16(mut m, at + 6, IO_STUBS)
+        poke16(mut m, at + 8, IO_STUBS + (device + 1) * 8)
+        for i: u32 in 0..8 {
+            poke8(mut m, at + 10 + i, DEVICE_NAMES[((device * 8 + i) % 40).to_u64()].to_u32())
+        }
+    }
+    for stub: u32 in 0..DEVICES + 1 {
+        let at = IO_BASE + IO_STUBS + stub * 8
+        poke8(mut m, at, 0xEA)
+        poke16(mut m, at + 1, ROM_DRIVERS + stub * 4)
+        poke16(mut m, at + 3, ROM_SEGMENT)
+    }
+    write_bpb(mut m, IO_BASE + IO_BPB)
+    poke16(mut m, IO_BASE + IO_BPB_LIST, IO_BPB)
+    poke16(mut m, IO_BASE + IO_BPB_LIST + 2, IO_BPB)
+}
+
+/// The BIOS parameter block of a 360 KB floppy.
+@overflow(wrap)
+priv fn write_bpb(mut m: Machine, at: u32) {
+    poke16(mut m, at, 512)
+    poke8(mut m, at + 2, SECTORS_PER_CLUSTER)
+    poke16(mut m, at + 3, RESERVED_SECTORS)
+    poke8(mut m, at + 5, FAT_COPIES)
+    poke16(mut m, at + 6, ROOT_ENTRIES)
+    poke16(mut m, at + 8, SECTORS)
+    poke8(mut m, at + 10, MEDIA)
+    poke16(mut m, at + 11, FAT_SECTORS)
+}
+
+@inline
+@overflow(wrap)
+priv fn far_pointer(m: Machine, at: u32) -> u32 {
+    (peek16(m, at + 2) << 4) + peek16(m, at)
+}
+
+@overflow(wrap)
+priv fn driver_call(mut m: Machine, call: u32) {
+    if call == CALL_STRATEGY {
+        m.packet = ((m.segs[ES] << 4) + m.regs[BX]) & 0xFFFFF
+        return
+    }
+    let device = call - CALL_DRIVERS
+    let command = peek8(m, m.packet + PACKET_COMMAND)
+    let status: u32 = match device {
+        DEVICE_CON => console_driver(mut m, command)
+        DEVICE_AUX => silent_driver(mut m, command, false)
+        DEVICE_PRN => silent_driver(mut m, command, true)
+        DEVICE_CLOCK => clock_driver(mut m, command)
+        DEVICE_DISK => disk_driver(mut m, command)
+        _ => STATUS_ERROR | ERROR_BAD_COMMAND
+    }
+    if status == 0 {
+        // Not finished: the PC waits and this call runs again.
+        return
+    }
+    m.driver_done = 0
+    let packet = m.packet
+    poke16(mut m, packet + PACKET_STATUS, status)
+}
+
+@overflow(wrap)
+priv fn driver_init(mut m: Machine) -> u32 {
+    let packet = m.packet
+    poke16(mut m, packet + PACKET_ADDRESS, 0)
+    poke16(mut m, packet + PACKET_ADDRESS + 2, DOS_SEGMENT)
+    STATUS_DONE
+}
+
+/// What the DOS line editor expects for an extended key. This MS-DOS build
+/// wants VT52 codes, so the driver translates, as each PC maker had to do.
+priv fn edit_key(scan: u32) -> u32 {
+    match scan {
+        0x3B | 0x4D => 'S'
+        0x3C => 'T'
+        0x3D => 'U'
+        0x3E => 'W'
+        0x3F => 'J'
+        0x4B => 'D'
+        0x53 => 'V'
+        0x52 => 'P'
+        _ => 0
+    }
+}
+
+/// The next character for DOS, without removing it. 100h means none.
+priv fn console_peek(mut m: Machine) -> u32 {
+    if m.key_extra != 0 { return m.key_extra }
+    while key_ready(m) {
+        let key = peek_key(m)
+        let c = key & 0xFF
+        let scan = key >> 8
+        if c == ESC { return CTRL_X }
+        if c != 0 { return c }
+        if scan == 0x40 { return CTRL_Z }
+        if edit_key(scan) != 0 { return ESC }
+        // A key that means nothing to DOS.
+        let _ = take_key(mut m)
+    }
+    0x100
+}
+
+priv fn console_take(mut m: Machine) -> u32 {
+    let c = console_peek(mut m)
+    if c == 0x100 { return c }
+    if m.key_extra != 0 {
+        m.key_extra = 0
+        return c
+    }
+    let key = take_key(mut m)
+    if (key & 0xFF) == 0 && c == ESC {
+        let code = edit_key(key >> 8)
+        // Ins switches insert mode on and off; DOS has one code for each.
+        if code == 'P' {
+            if m.insert_mode != 0 { code = 'Q' }
+            m.insert_mode ^= 1
+        }
+        m.key_extra = code
+    } else {
+        m.insert_mode = 0
+    }
+    c
+}
+
+@overflow(wrap)
+priv fn console_driver(mut m: Machine, command: u32) -> u32 {
+    let packet = m.packet
+    match command {
+        0 => driver_init(mut m)
+        4 => {
+            let count = peek16(m, packet + PACKET_COUNT)
+            let address = far_pointer(m, packet + PACKET_ADDRESS)
+            while m.driver_done < count {
+                let c = console_take(mut m)
+                if c == 0x100 {
+                    wait_for_key(mut m)
+                    return 0
+                }
+                let at = address + m.driver_done
+                poke8(mut m, at, c)
+                m.driver_done += 1
+            }
+            STATUS_DONE
+        }
+        5 | 6 => {
+            let c = console_peek(mut m)
+            if c == 0x100 {
+                key_poll_missed(mut m)
+                STATUS_DONE | STATUS_BUSY
+            } else {
+                if command == 5 { poke8(mut m, packet + PACKET_MEDIA, c) }
+                STATUS_DONE
+            }
+        }
+        7 => {
+            while console_take(mut m) != 0x100 {}
+            STATUS_DONE
+        }
+        8 | 9 => {
+            let count = peek16(m, packet + PACKET_COUNT)
+            let address = far_pointer(m, packet + PACKET_ADDRESS)
+            for i in 0..count {
+                let c = peek8(m, address + i)
+                teletype(mut m, c)
+            }
+            STATUS_DONE
+        }
+        _ => STATUS_DONE
+    }
+}
+
+/// AUX accepts everything; PRN says that no printer is connected.
+@overflow(wrap)
+priv fn silent_driver(mut m: Machine, command: u32, printer: bool) -> u32 {
+    let packet = m.packet
+    match command {
+        0 => driver_init(mut m)
+        4 => {
+            poke16(mut m, packet + PACKET_COUNT, 0)
+            STATUS_ERROR | ERROR_NOT_READY
+        }
+        5 => STATUS_DONE | STATUS_BUSY
+        8 | 9 => if printer {
+            poke16(mut m, packet + PACKET_COUNT, 0)
+            STATUS_ERROR | ERROR_NOT_READY
+        } else {
+            STATUS_DONE
+        }
+        _ => STATUS_DONE
+    }
+}
+
+@overflow(wrap)
+priv fn clock_driver(mut m: Machine, command: u32) -> u32 {
+    let packet = m.packet
+    let address = far_pointer(m, packet + PACKET_ADDRESS)
+    match command {
+        0 => driver_init(mut m)
+        4 => {
+            let ticks = peek16(m, BDA_TICKS) | (peek16(m, BDA_TICKS + 2) << 16)
+            // Rounded up, so that a time set by the user reads back the same.
+            let hundredths = ((ticks.to_u64() * 6_553_600 + 1_193_181) / 1_193_182).to_u32()
+            let days = m.clock_days
+            poke16(mut m, address, days)
+            poke8(mut m, address + 2, hundredths / 6000 % 60)
+            poke8(mut m, address + 3, hundredths / 360_000 % 24)
+            poke8(mut m, address + 4, hundredths % 100)
+            poke8(mut m, address + 5, hundredths / 100 % 60)
+            STATUS_DONE
+        }
+        8 | 9 => {
+            m.clock_days = peek16(m, address)
+            let minutes = peek8(m, address + 3) * 60 + peek8(m, address + 2)
+            let hundredths = minutes * 6000 + peek8(m, address + 5) * 100 + peek8(m, address + 4)
+            set_ticks(mut m, (hundredths.to_u64() * 1_193_182 / 6_553_600).to_u32())
+            STATUS_DONE
+        }
+        _ => STATUS_DONE
+    }
+}
+
+@overflow(wrap)
+priv fn disk_driver(mut m: Machine, command: u32) -> u32 {
+    let packet = m.packet
+    let unit = peek8(m, packet + PACKET_UNIT) & 1
+    let slot = unit.to_u64()
+    match command {
+        0 => {
+            let _ = driver_init(mut m)
+            poke8(mut m, packet + PACKET_MEDIA, 2)
+            poke16(mut m, packet + PACKET_COUNT, IO_BPB_LIST)
+            poke16(mut m, packet + PACKET_COUNT + 2, IO_SEGMENT)
+            STATUS_DONE
+        }
+        1 => {
+            if m.disk_present[slot] == 0 { return STATUS_ERROR | ERROR_NOT_READY }
+            let answer: u32 = if m.disk_changed[slot] != 0 { 0xFF } else { 1 }
+            poke8(mut m, packet + PACKET_ADDRESS, answer)
+            STATUS_DONE
+        }
+        2 => {
+            if m.disk_present[slot] == 0 { return STATUS_ERROR | ERROR_NOT_READY }
+            m.disk_changed[slot] = 0
+            poke16(mut m, packet + PACKET_COUNT, IO_BPB)
+            poke16(mut m, packet + PACKET_COUNT + 2, IO_SEGMENT)
+            STATUS_DONE
+        }
+        4 | 8 | 9 => {
+            let write = command != 4
+            let count = peek16(m, packet + PACKET_COUNT)
+            let lba = peek16(m, packet + PACKET_START)
+            let check = disk_check(m, unit, lba, count, write)
+            if check != DISK_OK {
+                m.disk_busy = 0
+                poke16(mut m, packet + PACKET_COUNT, 0)
+                return STATUS_ERROR | match check {
+                    DISK_TIMEOUT => ERROR_NOT_READY
+                    DISK_WRITE_PROTECTED => ERROR_WRITE_PROTECT
+                    _ => ERROR_SECTOR
+                }
+            }
+            if disk_starts(mut m, unit, lba, count, write) { return 0 }
+            let address = far_pointer(m, packet + PACKET_ADDRESS)
+            disk_copy(mut m, unit, lba, count, address, write)
+            STATUS_DONE
+        }
+        _ => STATUS_DONE
+    }
+}

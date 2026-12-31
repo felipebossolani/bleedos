@@ -1,0 +1,18 @@
+{
+  "stages": [
+    {
+      "stage": "Setup and stage 1: CPU and boot",
+      "cumulative": {
+        "inputTokens": 82,
+        "outputTokens": 151000,
+        "cacheCreationTokens": 340019,
+        "cacheReadTokens": 8497279,
+        "totalTokens": 8988380,
+        "totalCost": 7.439935799999999
+      }
+    }
+  ],
+  "models": [
+    "claude-opus-5-6"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "bleedos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An 80s PC in the browser, written in Blood",
+  "author": "Felipe Bossolani (https://github.com/felipebossolani)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fetch": "node tools/fetch-tests.mjs",
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node tools/bench.mjs"
+  }
+}

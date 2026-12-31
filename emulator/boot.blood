@@ -1,0 +1,232 @@
+namespace bleedos
+
+// Power on, memory test, and loading MSDOS.SYS from the floppy in drive A:.
+
+const BOOT_START: u32 = 0
+const BOOT_MEMORY: u32 = 1
+const BOOT_FIND: u32 = 2
+const BOOT_LOAD: u32 = 3
+const BOOT_WAIT: u32 = 4
+
+const BOOT_DRIVE: u32 = 0
+
+/// Stops the PC for a while, unless the visitor skipped the boot.
+@overflow(wrap)
+priv fn pause(mut m: Machine, ms: u32) {
+    if m.fast_boot == 0 {
+        m.stall = ms * COUNTS_PER_MS * CYCLES_PER_COUNT * m.speed
+    }
+}
+
+/// Clears everything except the floppies, the clock and the settings.
+@overflow(wrap)
+priv fn power_on(mut m: Machine) {
+    for i: u64 in 0..1048576 { m.ram[i] = 0 }
+    for i: u64 in 0..8 { m.regs[i] = 0 }
+    for i: u64 in 0..4 { m.segs[i] = 0 }
+    m.flags = FLAGS_FIXED | IF
+    m.rom_base = ROM_BASE
+    m.host_calls = 1
+    m.halted = RUNNING
+    m.irq_request = 0
+    m.irq_service = 0
+    m.irq_mask = 0
+    m.timer_reload = 0x10000
+    m.timer_phase = 0
+    m.timer_latched = 0
+    m.timer_flip = 0
+    m.timer_write_flip = 0
+    m.batch = 0
+    m.ticks_pending = 0
+    m.speaker_divisor = 0
+    m.speaker_flip = 0
+    m.speaker_gate = 0
+    m.key_head = 0
+    m.key_tail = 0
+    m.key_extra = 0
+    m.insert_mode = 0
+    m.last_scan = 0
+    m.last_poll = 0
+    m.idle_polls = 0
+    m.key_waits = 0
+    m.driver_done = 0
+    m.disk_busy = 0
+    m.disk_status = 0
+    m.disk_changed = [0, 0]
+    m.disk_track = [0, 0]
+    m.disk_last_use = [0, 0]
+    m.stall = 0
+    m.packet = 0
+    m.crtc_index = 0
+    m.cursor_shape = 0x0607
+    m.event_head = 0
+    m.event_tail = 0
+    m.now = 0
+    m.now_phase = 0
+
+    write_rom(mut m)
+    write_vectors(mut m)
+    m.segs[CS] = ROM_SEGMENT
+    m.ip = ROM_RESET
+    m.regs[SP] = 0x7C00
+    m.boot_phase = BOOT_START
+    m.boot_step = 0
+    clear_screen(mut m)
+}
+
+@overflow(wrap)
+priv fn rom_code(mut m: Machine, at: u32, code: [u8]) {
+    for i: u64 in 0..code.len() {
+        poke8(mut m, ROM_BASE + at + i.to_u32(), code[i].to_u32())
+    }
+}
+
+@overflow(wrap)
+priv fn write_rom(mut m: Machine) {
+    for n: u32 in 0..32 {
+        let at = ROM_STUBS + n * 4
+        rom_code(mut m, at, b"\x0F\x00\xCF")
+        poke8(mut m, ROM_BASE + at + 1, n)
+    }
+    // Timer: count the tick, INT 1Ch, end of interrupt, IRET.
+    rom_code(mut m, ROM_TIMER, b"\x0F\x08\xCD\x1C\x0F\xE0\xCF")
+    rom_code(mut m, ROM_FAST_OUTPUT, b"\x0F\x29\xCF")
+    for n: u32 in 0..DEVICES + 1 {
+        let at = ROM_DRIVERS + n * 4
+        rom_code(mut m, at, b"\x0F\x00\xCB")
+        poke8(mut m, ROM_BASE + at + 1, CALL_STRATEGY + n)
+    }
+    rom_code(mut m, ROM_RESET, b"\x0F\xF0")
+}
+
+@overflow(wrap)
+priv fn vector(mut m: Machine, n: u32, offset: u32) {
+    poke16(mut m, n * 4, offset)
+    poke16(mut m, n * 4 + 2, ROM_SEGMENT)
+}
+
+@overflow(wrap)
+priv fn write_vectors(mut m: Machine) {
+    for n: u32 in 0..32 { vector(mut m, n, ROM_STUBS + n * 4) }
+    vector(mut m, 0x08, ROM_TIMER)
+    vector(mut m, 0x29, ROM_FAST_OUTPUT)
+    poke16(mut m, BDA_EQUIPMENT, EQUIPMENT)
+    poke16(mut m, BDA_MEMORY, MEMORY_KB)
+    poke16(mut m, BDA_KEY_HEAD, BDA_KEY_START)
+    poke16(mut m, BDA_KEY_TAIL, BDA_KEY_START)
+    poke8(mut m, BDA_MODE, 3)
+    poke16(mut m, BDA_COLUMNS, COLUMNS)
+    poke16(mut m, BDA_PAGE_SIZE, 0x1000)
+    poke16(mut m, BDA_CURSOR_SHAPE, 0x0607)
+    poke16(mut m, BDA_CRTC, 0x3D4)
+    let ticks = m.clock_ticks
+    set_ticks(mut m, ticks)
+}
+
+priv fn restart_boot(mut m: Machine) {
+    m.segs[CS] = ROM_SEGMENT
+    m.ip = ROM_RESET
+    m.boot_phase = BOOT_FIND
+    m.boot_step = 1
+    write_vectors(mut m)
+}
+
+/// Prints the memory counted so far over the previous number.
+@overflow(wrap)
+priv fn print_memory(mut m: Machine, kb: u32) {
+    let zero: u32 = '0'
+    teletype(mut m, 13)
+    teletype(mut m, zero + kb / 100)
+    teletype(mut m, zero + kb / 10 % 10)
+    teletype(mut m, zero + kb % 10)
+    print(mut m, b" KB OK")
+}
+
+/// One step of the boot. It runs again until DOS takes over.
+@overflow(wrap)
+priv fn boot(mut m: Machine) {
+    retry(mut m)
+    match m.boot_phase {
+        BOOT_START => {
+            emit(mut m, EVENT_BOOT, BOOT_START, 0)
+            print(mut m, b"BleeDOS PC  ROM BIOS 1.0\r\n\r\n")
+            m.boot_phase = BOOT_MEMORY
+            m.boot_step = 0
+            pause(mut m, 700)
+        }
+        BOOT_MEMORY => {
+            if m.boot_step < MEMORY_KB {
+                m.boot_step += 16
+                let kb = m.boot_step
+                print_memory(mut m, kb)
+                pause(mut m, 32)
+            } else {
+                print(mut m, b"\r\n\r\n")
+                emit(mut m, EVENT_BEEP, 1, 0)
+                m.boot_phase = BOOT_FIND
+                pause(mut m, 450)
+            }
+        }
+        BOOT_FIND => find_system(mut m)
+        BOOT_LOAD => load_system(mut m)
+        _ => if key_ready(m) {
+            let _ = take_key(mut m)
+            print(mut m, b"\r\n")
+            m.boot_phase = BOOT_FIND
+        } else {
+            m.halted = WAITING
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn find_system(mut m: Machine) {
+    let entry = NO_ENTRY
+    if m.disk_present[0] != 0 {
+        // Directory first: a short seek, as on the real thing.
+        m.disk_busy = 0
+        if m.boot_step != 0 {
+            m.boot_step = 0
+            let delay = disk_delay(mut m, 0, ROOT_SECTOR, 7)
+            emit(mut m, EVENT_DISK, BOOT_DRIVE, delay + 200)
+            pause(mut m, delay + 200)
+            return
+        }
+        entry = fat_find(m, BOOT_DRIVE, b"MSDOS   SYS")
+    }
+    if entry == NO_ENTRY {
+        print(mut m, b"Non-System disk or disk error\r\n")
+        print(mut m, b"Replace and strike any key when ready\r\n")
+        m.boot_phase = BOOT_WAIT
+        m.boot_step = 1
+        m.fast_boot = 0
+        return
+    }
+    m.boot_cluster = disk_get16(m, BOOT_DRIVE, entry + 26)
+    m.boot_step = 0
+    m.boot_phase = BOOT_LOAD
+}
+
+@overflow(wrap)
+priv fn load_system(mut m: Machine) {
+    let cluster = m.boot_cluster
+    if cluster >= 2 && cluster < CLUSTERS + 2 && m.boot_step < 32 {
+        let lba = cluster_sector(cluster)
+        let address = (DOS_SEGMENT << 4) + m.boot_step * CLUSTER_SIZE
+        disk_copy(mut m, BOOT_DRIVE, lba, SECTORS_PER_CLUSTER, address, false)
+        m.boot_step += 1
+        m.boot_cluster = fat_get(m, BOOT_DRIVE, cluster)
+        let delay = disk_delay(mut m, 0, lba, SECTORS_PER_CLUSTER)
+        emit(mut m, EVENT_DISK, BOOT_DRIVE | ((lba / 18) << 16), delay)
+        pause(mut m, delay)
+        return
+    }
+    for at in IO_BASE..(DOS_SEGMENT << 4) { poke8(mut m, at, 0) }
+    install_drivers(mut m)
+    for i: u64 in 0..SYSINIT_CODE.len() {
+        poke8(mut m, IO_BASE + IO_SYSINIT + i.to_u32(), SYSINIT_CODE[i].to_u32())
+    }
+    emit(mut m, EVENT_BOOT, BOOT_LOAD, 0)
+    m.segs[CS] = IO_SEGMENT
+    m.ip = IO_SYSINIT
+}

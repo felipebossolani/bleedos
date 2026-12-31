@@ -1,0 +1,176 @@
+namespace bleedos
+
+// The functions JavaScript calls. The host owns the memory: it asks for the
+// size, allocates one block and passes its address every time.
+
+@export("machine_size")
+pub fn machine_size() -> u32 {
+    std.mem.size_of<Machine>().to_u32()
+}
+
+/// Powers on. The clock comes from the host: days since 1980 and timer ticks
+/// since midnight. `fast` skips the waiting, not the boot.
+@export("machine_power_on")
+pub fn machine_power_on(mut m: Machine, days: u32, ticks: u32, fast: u32) {
+    m.clock_days = days
+    m.clock_ticks = ticks % TICKS_PER_DAY
+    m.fast_boot = if fast != 0 { 1 } else { 0 }
+    if m.speed == 0 { m.speed = 1 }
+    power_on(mut m)
+}
+
+@export("machine_run")
+pub fn machine_run(mut m: Machine, budget: u32) -> u32 {
+    run(mut m, budget)
+}
+
+/// 1 is about 4.77 MHz; larger values run that many times faster.
+@export("machine_set_speed")
+@overflow(wrap)
+pub fn machine_set_speed(mut m: Machine, speed: u32) {
+    let next = std.num.clamp(speed, 1, 1000)
+    if m.speed == 0 { m.speed = next }
+    if next == m.speed { return }
+    // Everything measured in cycles is rescaled to keep the same time.
+    m.timer_phase = m.timer_phase / m.speed * next
+    m.now_phase = m.now_phase / m.speed * next
+    m.stall = (m.stall.to_u64() * next.to_u64() / m.speed.to_u64()).to_u32()
+    m.speed = next
+}
+
+/// Ends the waiting of the boot sequence.
+@export("machine_skip_boot")
+pub fn machine_skip_boot(mut m: Machine) {
+    m.fast_boot = 1
+    m.stall = 0
+}
+
+/// Queues a key: scan code in bits 8 to 15, character in bits 0 to 7, shift
+/// state above. Answers 0 when the queue is full.
+@export("machine_key")
+@overflow(wrap)
+pub fn machine_key(mut m: Machine, key: u32) -> u32 {
+    let next = (m.key_head + 1) & 31
+    if next == m.key_tail { return 0 }
+    m.keys[(m.key_head & 31).to_u64()] = key
+    m.key_head = next
+    m.irq_request |= 2
+    1
+}
+
+/// 1 while the PC is only waiting for a key.
+@export("machine_waiting")
+pub fn machine_waiting(m: Machine) -> u32 {
+    if m.halted != RUNNING && m.stall == 0 && m.key_head == m.key_tail { 1 } else { 0 }
+}
+
+/// How many times the PC stopped to wait for a key since power on.
+@export("machine_key_waits")
+pub fn machine_key_waits(m: Machine) -> u32 { m.key_waits }
+
+/// Cursor position in bits 0 to 15, cursor shape in bits 16 to 31.
+@export("machine_cursor")
+pub fn machine_cursor(m: Machine) -> u32 {
+    cursor_offset(m) | (m.cursor_shape << 16)
+}
+
+/// Timer counts since power on, 1193182 per second.
+@export("machine_time")
+pub fn machine_time(m: Machine) -> u32 { m.now }
+
+/// Copies waiting events, four numbers each, and returns how many numbers.
+@export("machine_events")
+@overflow(wrap)
+pub fn machine_events(mut m: Machine, mut out: [u32]) -> u32 {
+    let count: u64 = 0
+    while m.event_tail != m.event_head && count + 4 <= out.len() {
+        for i: u64 in 0..4 {
+            out[count + i] = m.events[(m.event_tail.to_u64() + i) & 1023]
+        }
+        count += 4
+        m.event_tail = (m.event_tail + 4) & 1023
+    }
+    count.to_u32()
+}
+
+/// One byte per KB: what lives there, plus 80h when it changed since the
+/// last call. Returns the size of the largest free block.
+@export("machine_memory_map")
+pub fn machine_memory_map(mut m: Machine, mut out: [u8]) -> u32 {
+    map_memory(mut m, mut out)
+}
+
+/// The host already changed the bytes of the disk; this closes the door.
+@export("disk_insert")
+pub fn disk_insert(mut m: Machine, drive: u32, protected: u32) {
+    let slot = (drive & 1).to_u64()
+    m.disk_present[slot] = 1
+    m.disk_changed[slot] = 1
+    m.disk_protected[slot] = protected
+}
+
+@export("disk_eject")
+pub fn disk_eject(mut m: Machine, drive: u32) {
+    let slot = (drive & 1).to_u64()
+    m.disk_present[slot] = 0
+    m.disk_changed[slot] = 1
+}
+
+@export("disk_format")
+pub fn disk_format(mut m: Machine, drive: u32) { fat_format(mut m, drive) }
+
+@export("disk_add_file")
+pub fn disk_add_file(mut m: Machine, drive: u32, name: [u8], data: [u8], attribute: u32, stamp: u32) -> u32 {
+    fat_add(mut m, drive, name, data, attribute, stamp)
+}
+
+@export("disk_read_file")
+pub fn disk_read_file(m: Machine, drive: u32, name: [u8], mut out: [u8]) -> u32 {
+    fat_read(m, drive, name, mut out)
+}
+
+// CPU tests
+
+/// Prepares a bare CPU: 1 MB of RAM, no ROM, no devices.
+@export("cpu_test_begin")
+pub fn cpu_test_begin(mut m: Machine, registers: [u16]) {
+    m.rom_base = RAM_SIZE
+    m.host_calls = 0
+    m.halted = RUNNING
+    m.speed = 1
+    // File order: ax bx cx dx cs ss ds es sp bp si di ip flags.
+    m.regs[AX] = registers[0].to_u32()
+    m.regs[BX] = registers[1].to_u32()
+    m.regs[CX] = registers[2].to_u32()
+    m.regs[DX] = registers[3].to_u32()
+    m.segs[CS] = registers[4].to_u32()
+    m.segs[SS] = registers[5].to_u32()
+    m.segs[DS] = registers[6].to_u32()
+    m.segs[ES] = registers[7].to_u32()
+    m.regs[SP] = registers[8].to_u32()
+    m.regs[BP] = registers[9].to_u32()
+    m.regs[SI] = registers[10].to_u32()
+    m.regs[DI] = registers[11].to_u32()
+    m.ip = registers[12].to_u32()
+    m.flags = registers[13].to_u32()
+}
+
+@export("cpu_test_step")
+pub fn cpu_test_step(mut m: Machine, mut registers: [u16]) {
+    m.cost = 0
+    step(mut m)
+    registers[0] = m.regs[AX].to_u16()
+    registers[1] = m.regs[BX].to_u16()
+    registers[2] = m.regs[CX].to_u16()
+    registers[3] = m.regs[DX].to_u16()
+    registers[4] = m.segs[CS].to_u16()
+    registers[5] = m.segs[SS].to_u16()
+    registers[6] = m.segs[DS].to_u16()
+    registers[7] = m.segs[ES].to_u16()
+    registers[8] = m.regs[SP].to_u16()
+    registers[9] = m.regs[BP].to_u16()
+    registers[10] = m.regs[SI].to_u16()
+    registers[11] = m.regs[DI].to_u16()
+    registers[12] = m.ip.to_u16()
+    registers[13] = ((m.flags & FLAGS_USED) | FLAGS_FIXED).to_u16()
+}

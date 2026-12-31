@@ -1,0 +1,218 @@
+namespace bleedos
+
+// FAT12 on a 360 KB floppy: enough to build a disk, and to find and read
+// files on it. DOS itself does everything else.
+
+const SECTORS_PER_CLUSTER: u32 = 2
+const RESERVED_SECTORS: u32 = 1
+const FAT_COPIES: u32 = 2
+const FAT_SECTORS: u32 = 2
+const ROOT_ENTRIES: u32 = 112
+const MEDIA: u32 = 0xFD
+const ROOT_SECTOR: u32 = 5
+const DATA_SECTOR: u32 = 12
+const CLUSTERS: u32 = 354
+const CLUSTER_SIZE: u32 = 1024
+const END_OF_CHAIN: u32 = 0xFFF
+const NO_ENTRY: u32 = 0xFFFF_FFFF
+
+const FAT_OK: u32 = 0
+const FAT_BAD_NAME: u32 = 1
+const FAT_FULL: u32 = 2
+
+@inline
+@overflow(wrap)
+priv fn disk_at(drive: u32, offset: u32) -> u64 {
+    ((drive & 1) * DISK_SIZE + offset % DISK_SIZE).to_u64()
+}
+
+@inline
+priv fn disk_get(m: Machine, drive: u32, offset: u32) -> u32 {
+    m.disks[disk_at(drive, offset)].to_u32()
+}
+
+@inline
+priv fn disk_put(mut m: Machine, drive: u32, offset: u32, value: u32) {
+    m.disks[disk_at(drive, offset)] = value.to_u8()
+}
+
+@overflow(wrap)
+priv fn disk_put16(mut m: Machine, drive: u32, offset: u32, value: u32) {
+    disk_put(mut m, drive, offset, value & 0xFF)
+    disk_put(mut m, drive, offset + 1, value >> 8)
+}
+
+@overflow(wrap)
+priv fn disk_get16(m: Machine, drive: u32, offset: u32) -> u32 {
+    disk_get(m, drive, offset) | (disk_get(m, drive, offset + 1) << 8)
+}
+
+@overflow(wrap)
+priv fn fat_get(m: Machine, drive: u32, cluster: u32) -> u32 {
+    let at = RESERVED_SECTORS * 512 + cluster + cluster / 2
+    let pair = disk_get16(m, drive, at)
+    if (cluster & 1) != 0 { pair >> 4 } else { pair & 0xFFF }
+}
+
+@overflow(wrap)
+priv fn fat_set(mut m: Machine, drive: u32, cluster: u32, value: u32) {
+    for copy: u32 in 0..FAT_COPIES {
+        let at = (RESERVED_SECTORS + copy * FAT_SECTORS) * 512 + cluster + cluster / 2
+        let pair = disk_get16(m, drive, at)
+        let mixed = if (cluster & 1) != 0 {
+            (pair & 0x000F) | (value << 4)
+        } else {
+            (pair & 0xF000) | value
+        }
+        disk_put16(mut m, drive, at, mixed & 0xFFFF)
+    }
+}
+
+/// Makes an empty disk.
+@overflow(wrap)
+priv fn fat_format(mut m: Machine, drive: u32) {
+    for i in 0..DISK_SIZE {
+        let fill: u32 = if i < DATA_SECTOR * 512 { 0 } else { 0xF6 }
+        disk_put(mut m, drive, i, fill)
+    }
+    // A boot sector with a parameter block. The ROM loads DOS by itself, so
+    // the code here is only INT 19h.
+    disk_put(mut m, drive, 0, 0xEB)
+    disk_put(mut m, drive, 1, 0x1C)
+    disk_put(mut m, drive, 2, 0x90)
+    let maker: [u8; 8] = b"BLEEDOS "
+    for i: u32 in 0..8 { disk_put(mut m, drive, 3 + i, maker[i.to_u64()].to_u32()) }
+    disk_put16(mut m, drive, 11, 512)
+    disk_put(mut m, drive, 13, SECTORS_PER_CLUSTER)
+    disk_put16(mut m, drive, 14, RESERVED_SECTORS)
+    disk_put(mut m, drive, 16, FAT_COPIES)
+    disk_put16(mut m, drive, 17, ROOT_ENTRIES)
+    disk_put16(mut m, drive, 19, SECTORS)
+    disk_put(mut m, drive, 21, MEDIA)
+    disk_put16(mut m, drive, 22, FAT_SECTORS)
+    disk_put16(mut m, drive, 24, SECTORS_PER_TRACK)
+    disk_put16(mut m, drive, 26, 2)
+    disk_put16(mut m, drive, 30, 0x19CD)
+    disk_put16(mut m, drive, 510, 0xAA55)
+    fat_set(mut m, drive, 0, 0xF00 | MEDIA)
+    fat_set(mut m, drive, 1, END_OF_CHAIN)
+}
+
+/// Turns "NAME.EXT" into the 11 bytes of a directory entry.
+@overflow(wrap)
+priv fn fat_name(name: [u8], mut out: [u8; 11]) -> bool {
+    for i: u64 in 0..11 { out[i] = ' ' }
+    let at: u64 = 0
+    let extension: bool = false
+    for c in name {
+        if c == '.' {
+            if extension || at == 0 { return false }
+            extension = true
+            at = 8
+            continue
+        }
+        let letter = c >= 'A' && c <= 'Z'
+        let digit = c >= '0' && c <= '9'
+        if !letter && !digit && c != '_' && c != '-' && c != '$' { return false }
+        if at >= 11 || (!extension && at >= 8) { return false }
+        out[at] = c
+        at += 1
+    }
+    at > 0
+}
+
+/// Position of a directory entry on the disk, or NO_ENTRY.
+@overflow(wrap)
+priv fn fat_find(m: Machine, drive: u32, name: [u8; 11]) -> u32 {
+    for entry: u32 in 0..ROOT_ENTRIES {
+        let at = ROOT_SECTOR * 512 + entry * 32
+        let first = disk_get(m, drive, at)
+        if first == 0 { return NO_ENTRY }
+        let same: bool = first != 0xE5
+        for i: u32 in 0..11 {
+            if disk_get(m, drive, at + i) != name[i.to_u64()].to_u32() { same = false }
+        }
+        if same { return at }
+    }
+    NO_ENTRY
+}
+
+@overflow(wrap)
+priv fn cluster_sector(cluster: u32) -> u32 {
+    DATA_SECTOR + (cluster - 2) * SECTORS_PER_CLUSTER
+}
+
+/// Adds a file. `stamp` is the DOS date in the high half, time in the low one.
+@overflow(wrap)
+priv fn fat_add(mut m: Machine, drive: u32, name: [u8], data: [u8], attribute: u32, stamp: u32) -> u32 {
+    let entry_name: [u8; 11] = b"           "
+    if !fat_name(name, mut entry_name) { return FAT_BAD_NAME }
+    let slot = NO_ENTRY
+    for entry: u32 in 0..ROOT_ENTRIES {
+        let at = ROOT_SECTOR * 512 + entry * 32
+        let first = disk_get(m, drive, at)
+        if first == 0 || first == 0xE5 {
+            slot = at
+            break
+        }
+    }
+    let size = data.len().to_u32()
+    let needed = (size + CLUSTER_SIZE - 1) / CLUSTER_SIZE
+    let free: u32 = 0
+    for cluster in 2..CLUSTERS + 2 {
+        if fat_get(m, drive, cluster) == 0 { free += 1 }
+    }
+    if slot == NO_ENTRY || needed > free { return FAT_FULL }
+
+    let previous: u32 = 0
+    let first_cluster: u32 = 0
+    let written: u32 = 0
+    for cluster in 2..CLUSTERS + 2 {
+        if written >= size { break }
+        if fat_get(m, drive, cluster) != 0 { continue }
+        if previous == 0 { first_cluster = cluster } else { fat_set(mut m, drive, previous, cluster) }
+        fat_set(mut m, drive, cluster, END_OF_CHAIN)
+        previous = cluster
+        let at = cluster_sector(cluster) * 512
+        for i in 0..CLUSTER_SIZE {
+            let from = (written + i).to_u64()
+            let b: u32 = if from < data.len() { data[from].to_u32() } else { 0 }
+            disk_put(mut m, drive, at + i, b)
+        }
+        written += CLUSTER_SIZE
+    }
+    for i: u32 in 0..32 { disk_put(mut m, drive, slot + i, 0) }
+    for i: u32 in 0..11 { disk_put(mut m, drive, slot + i, entry_name[i.to_u64()].to_u32()) }
+    disk_put(mut m, drive, slot + 11, attribute)
+    disk_put16(mut m, drive, slot + 22, stamp & 0xFFFF)
+    disk_put16(mut m, drive, slot + 24, stamp >> 16)
+    disk_put16(mut m, drive, slot + 26, first_cluster)
+    disk_put16(mut m, drive, slot + 28, size & 0xFFFF)
+    disk_put16(mut m, drive, slot + 30, size >> 16)
+    FAT_OK
+}
+
+/// Reads a whole file and returns its size, or NO_ENTRY when it is missing,
+/// damaged or larger than `out`.
+@overflow(wrap)
+priv fn fat_read(m: Machine, drive: u32, name: [u8], mut out: [u8]) -> u32 {
+    let entry_name: [u8; 11] = b"           "
+    if !fat_name(name, mut entry_name) { return NO_ENTRY }
+    let entry = fat_find(m, drive, entry_name)
+    if entry == NO_ENTRY { return NO_ENTRY }
+    let size = disk_get16(m, drive, entry + 28) | (disk_get16(m, drive, entry + 30) << 16)
+    if size.to_u64() > out.len() { return NO_ENTRY }
+    let cluster = disk_get16(m, drive, entry + 26)
+    let done: u32 = 0
+    while done < size {
+        if cluster < 2 || cluster >= CLUSTERS + 2 { return NO_ENTRY }
+        let at = cluster_sector(cluster) * 512
+        for i in 0..CLUSTER_SIZE {
+            if done >= size { break }
+            out[done.to_u64()] = disk_get(m, drive, at + i).to_u8()
+            done += 1
+        }
+        cluster = fat_get(m, drive, cluster)
+    }
+    size
+}

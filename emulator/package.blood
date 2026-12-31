@@ -1,0 +1,28 @@
+Package {
+    name: "bleedos"
+    version: "0.1.0"
+    caps: []
+    ffi: Ffi {
+        symbols: [
+            "machine_size"
+            "machine_power_on"
+            "machine_run"
+            "machine_set_speed"
+            "machine_skip_boot"
+            "machine_key"
+            "machine_waiting"
+            "machine_key_waits"
+            "machine_cursor"
+            "machine_time"
+            "machine_events"
+            "machine_memory_map"
+            "disk_insert"
+            "disk_eject"
+            "disk_format"
+            "disk_add_file"
+            "disk_read_file"
+            "cpu_test_begin"
+            "cpu_test_step"
+        ]
+    }
+}

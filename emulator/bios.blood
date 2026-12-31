@@ -1,0 +1,438 @@
+namespace bleedos
+
+// The BIOS services. Each interrupt vector points to a two byte host call in
+// ROM, so the services themselves are Blood, not 8086 code.
+
+const ROM_SEGMENT: u32 = 0xF000
+const ROM_BASE: u32 = 0xF0000
+/// Interrupt stubs, four bytes each, at F000:E000.
+const ROM_STUBS: u32 = 0xE000
+const ROM_TIMER: u32 = 0xE100
+const ROM_FAST_OUTPUT: u32 = 0xE110
+const ROM_DRIVERS: u32 = 0xE120
+const ROM_RESET: u32 = 0xFFF0
+
+const VIDEO: u32 = 0xB8000
+const COLUMNS: u32 = 80
+const ROWS: u32 = 25
+const NORMAL: u32 = 0x07
+
+// BIOS data area.
+const BDA_EQUIPMENT: u32 = 0x410
+const BDA_MEMORY: u32 = 0x413
+const BDA_SHIFT: u32 = 0x417
+const BDA_KEY_HEAD: u32 = 0x41A
+const BDA_KEY_TAIL: u32 = 0x41C
+const BDA_KEY_START: u32 = 0x1E
+const BDA_KEY_END: u32 = 0x3E
+const BDA_MODE: u32 = 0x449
+const BDA_COLUMNS: u32 = 0x44A
+const BDA_PAGE_SIZE: u32 = 0x44C
+const BDA_CURSOR: u32 = 0x450
+const BDA_CURSOR_SHAPE: u32 = 0x460
+const BDA_CRTC: u32 = 0x463
+const BDA_TICKS: u32 = 0x46C
+const BDA_MIDNIGHT: u32 = 0x470
+
+const EQUIPMENT: u32 = 0x0061
+const MEMORY_KB: u32 = 640
+const TICKS_PER_DAY: u32 = 0x1800B0
+
+const CALL_FAST_OUTPUT: u32 = 0x29
+const CALL_STRATEGY: u32 = 0x40
+const CALL_DRIVERS: u32 = 0x41
+const CALL_END_OF_INTERRUPT: u32 = 0xE0
+const CALL_BOOT: u32 = 0xF0
+
+const DISK_OK: u32 = 0
+const DISK_BAD_COMMAND: u32 = 1
+const DISK_WRITE_PROTECTED: u32 = 3
+const DISK_BAD_SECTOR: u32 = 4
+const DISK_TIMEOUT: u32 = 0x80
+
+const SECTORS: u32 = 720
+const SECTORS_PER_TRACK: u32 = 9
+const COUNTS_PER_MS: u32 = 1193
+
+/// Runs the instruction under the host call again later.
+@overflow(wrap)
+priv fn retry(mut m: Machine) {
+    m.ip = (m.ip - 2) & 0xFFFF
+}
+
+/// Changes a flag in the copy that IRET will restore.
+@overflow(wrap)
+priv fn return_flag(mut m: Machine, flag: u32, on: bool) {
+    let ss = m.segs[SS]
+    let sp = m.regs[SP]
+    let flags = read16(m, ss, sp + 4)
+    write16(mut m, ss, sp + 4, if on { flags | flag } else { flags & ~flag })
+}
+
+priv fn host_call(mut m: Machine, call: u32) {
+    m.cost += 40
+    match call {
+        0x08 => timer_tick(mut m)
+        0x09 => keyboard_interrupt(mut m)
+        0x10 => video_service(mut m)
+        0x11 => m.regs[AX] = peek16(m, BDA_EQUIPMENT)
+        0x12 => m.regs[AX] = peek16(m, BDA_MEMORY)
+        0x13 => disk_service(mut m)
+        0x14 | 0x17 => set_reg8(mut m, 4, 0x80)
+        0x15 => {
+            set_reg8(mut m, 4, 0x86)
+            return_flag(mut m, CF, true)
+        }
+        0x16 => keyboard_service(mut m)
+        0x19 => restart_boot(mut m)
+        0x1A => clock_service(mut m)
+        CALL_FAST_OUTPUT => {
+            let c = m.regs[AX] & 0xFF
+            teletype(mut m, c)
+        }
+        CALL_END_OF_INTERRUPT => end_of_interrupt(mut m)
+        CALL_BOOT => boot(mut m)
+        _ => if call >= CALL_STRATEGY && call <= CALL_DRIVERS + DEVICES { driver_call(mut m, call) }
+    }
+}
+
+@overflow(wrap)
+priv fn timer_tick(mut m: Machine) {
+    let ticks = (peek16(m, BDA_TICKS) | (peek16(m, BDA_TICKS + 2) << 16)) + 1
+    if ticks >= TICKS_PER_DAY {
+        ticks = 0
+        poke8(mut m, BDA_MIDNIGHT, 1)
+        m.clock_days += 1
+    }
+    set_ticks(mut m, ticks)
+}
+
+@overflow(wrap)
+priv fn set_ticks(mut m: Machine, ticks: u32) {
+    poke16(mut m, BDA_TICKS, ticks & 0xFFFF)
+    poke16(mut m, BDA_TICKS + 2, ticks >> 16)
+}
+
+priv fn clock_service(mut m: Machine) {
+    match m.regs[AX] >> 8 {
+        0 => {
+            m.regs[CX] = peek16(m, BDA_TICKS + 2)
+            m.regs[DX] = peek16(m, BDA_TICKS)
+            let midnight = peek8(m, BDA_MIDNIGHT)
+            set_reg8(mut m, 0, midnight)
+            poke8(mut m, BDA_MIDNIGHT, 0)
+        }
+        1 => set_ticks(mut m, (m.regs[CX] << 16) | m.regs[DX])
+        _ => return_flag(mut m, CF, true)
+    }
+}
+
+// Keyboard
+
+/// Moves one key from the host queue to the BIOS buffer.
+@overflow(wrap)
+priv fn keyboard_interrupt(mut m: Machine) {
+    if m.key_head != m.key_tail {
+        let key = m.keys[(m.key_tail & 31).to_u64()]
+        m.key_tail = (m.key_tail + 1) & 31
+        m.last_scan = (key >> 8) & 0xFF
+        poke8(mut m, BDA_SHIFT, key >> 16)
+        let tail = peek16(m, BDA_KEY_TAIL)
+        let next = if tail + 2 >= BDA_KEY_END { BDA_KEY_START } else { tail + 2 }
+        if next == peek16(m, BDA_KEY_HEAD) {
+            emit(mut m, EVENT_BEEP, 0, 0)
+        } else {
+            poke16(mut m, 0x400 + tail, key & 0xFFFF)
+            poke16(mut m, BDA_KEY_TAIL, next)
+        }
+        if m.key_head != m.key_tail { m.irq_request |= 2 }
+    }
+    end_of_interrupt(mut m)
+}
+
+priv fn key_ready(m: Machine) -> bool {
+    peek16(m, BDA_KEY_HEAD) != peek16(m, BDA_KEY_TAIL)
+}
+
+@overflow(wrap)
+priv fn peek_key(m: Machine) -> u32 {
+    peek16(m, 0x400 + peek16(m, BDA_KEY_HEAD))
+}
+
+@overflow(wrap)
+priv fn take_key(mut m: Machine) -> u32 {
+    let key = peek_key(m)
+    let head = peek16(m, BDA_KEY_HEAD) + 2
+    poke16(mut m, BDA_KEY_HEAD, if head >= BDA_KEY_END { BDA_KEY_START } else { head })
+    m.idle_polls = 0
+    key
+}
+
+priv fn wait_for_key(mut m: Machine) {
+    m.halted = WAITING
+    m.key_waits += 1
+    m.fast_boot = 0
+    retry(mut m)
+}
+
+priv fn keyboard_service(mut m: Machine) {
+    match m.regs[AX] >> 8 {
+        0 => if key_ready(m) {
+            m.regs[AX] = take_key(mut m)
+        } else {
+            wait_for_key(mut m)
+        }
+        1 => if key_ready(m) {
+            m.regs[AX] = peek_key(m)
+            return_flag(mut m, ZF, false)
+        } else {
+            return_flag(mut m, ZF, true)
+            key_poll_missed(mut m)
+        }
+        2 => {
+            let shift = peek8(m, BDA_SHIFT)
+            set_reg8(mut m, 0, shift)
+        }
+        _ => {}
+    }
+}
+
+// Screen
+
+@overflow(wrap)
+priv fn cursor_offset(m: Machine) -> u32 {
+    peek8(m, BDA_CURSOR + 1) * COLUMNS + peek8(m, BDA_CURSOR)
+}
+
+priv fn set_cursor_offset(mut m: Machine, at: u32) {
+    set_cursor(mut m, (at / COLUMNS) & 0xFF, at % COLUMNS)
+}
+
+priv fn set_cursor(mut m: Machine, row: u32, column: u32) {
+    poke8(mut m, BDA_CURSOR, column)
+    poke8(mut m, BDA_CURSOR + 1, row)
+}
+
+@overflow(wrap)
+priv fn cell(row: u32, column: u32) -> u32 {
+    VIDEO + (row * COLUMNS + column) * 2
+}
+
+/// Scrolls a window. `lines` zero clears it.
+@overflow(wrap)
+priv fn scroll(mut m: Machine, up: bool, lines: u32, attribute: u32, corner: u32, end: u32) {
+    let top = corner >> 8
+    let left = corner & 0xFF
+    let bottom = std.num.min(end >> 8, ROWS - 1)
+    let right = std.num.min(end & 0xFF, COLUMNS - 1)
+    if top > bottom || left > right { return }
+    let height = bottom - top + 1
+    let count = if lines == 0 || lines > height { height } else { lines }
+    let blank = 0x20 | (attribute << 8)
+    for i in 0..height {
+        let row = if up { top + i } else { bottom - i }
+        let keep = i + count < height
+        let from = if up { row + count } else { row - count }
+        for column in left..right + 1 {
+            let value = if keep { peek16(m, cell(from, column)) } else { blank }
+            poke16(mut m, cell(row, column), value)
+        }
+    }
+}
+
+priv fn clear_screen(mut m: Machine) {
+    scroll(mut m, true, 0, NORMAL, 0, 0x184F)
+    set_cursor(mut m, 0, 0)
+}
+
+/// Prints one character the way a terminal does.
+@overflow(wrap)
+priv fn teletype(mut m: Machine, c: u32) {
+    m.idle_polls = 0
+    let row = peek8(m, BDA_CURSOR + 1)
+    let column = peek8(m, BDA_CURSOR)
+    match c {
+        7 => {
+            emit(mut m, EVENT_BEEP, 1, 0)
+            return
+        }
+        8 => if column > 0 { column -= 1 }
+        10 => row += 1
+        13 => column = 0
+        _ => {
+            poke8(mut m, cell(row, column), c)
+            column += 1
+            if column >= COLUMNS {
+                column = 0
+                row += 1
+            }
+        }
+    }
+    if row >= ROWS {
+        let attribute = peek8(m, cell(ROWS - 1, 0) + 1)
+        scroll(mut m, true, 1, attribute, 0, 0x184F)
+        row = ROWS - 1
+    }
+    set_cursor(mut m, row, column)
+    m.cost += 400
+}
+
+priv fn print(mut m: Machine, text: [u8]) {
+    for c in text { teletype(mut m, c.to_u32()) }
+}
+
+@overflow(wrap)
+priv fn video_service(mut m: Machine) {
+    let al = m.regs[AX] & 0xFF
+    let row = peek8(m, BDA_CURSOR + 1)
+    let column = peek8(m, BDA_CURSOR)
+    match m.regs[AX] >> 8 {
+        // Every mode request gives the 80x25 text mode, the only one here.
+        0 => clear_screen(mut m)
+        1 => {
+            m.cursor_shape = m.regs[CX]
+            let shape = m.regs[CX]
+            poke16(mut m, BDA_CURSOR_SHAPE, shape)
+        }
+        2 => {
+            let to = m.regs[DX]
+            set_cursor(mut m, std.num.min(to >> 8, ROWS - 1), std.num.min(to & 0xFF, COLUMNS - 1))
+        }
+        3 => {
+            m.regs[DX] = (row << 8) | column
+            m.regs[CX] = m.cursor_shape
+        }
+        6 | 7 => {
+            let up = (m.regs[AX] >> 8) == 6
+            let attribute = m.regs[BX] >> 8
+            let corner = m.regs[CX]
+            let end = m.regs[DX]
+            scroll(mut m, up, al, attribute, corner, end)
+        }
+        8 => m.regs[AX] = peek16(m, cell(row, column))
+        9 | 10 => {
+            let with_attribute = (m.regs[AX] >> 8) == 9
+            let attribute = m.regs[BX] & 0xFF
+            let at = cell(row, column)
+            let count = std.num.min(m.regs[CX], COLUMNS * ROWS - cursor_offset(m))
+            for i in 0..count {
+                poke8(mut m, at + i * 2, al)
+                if with_attribute { poke8(mut m, at + i * 2 + 1, attribute) }
+            }
+        }
+        14 => teletype(mut m, al)
+        15 => {
+            m.regs[AX] = (COLUMNS << 8) | 3
+            m.regs[BX] = m.regs[BX] & 0x00FF
+        }
+        _ => {}
+    }
+}
+
+// Floppy drives
+
+/// How long the drive needs, in milliseconds. Turbo shortens it.
+@overflow(wrap)
+priv fn disk_delay(mut m: Machine, drive: u64, lba: u32, count: u32) -> u32 {
+    let track = lba / (SECTORS_PER_TRACK * 2)
+    let from = m.disk_track[drive]
+    let distance = if track > from { track - from } else { from - track }
+    m.disk_track[drive] = track
+    let now = event_time(m)
+    let resting = now - m.disk_last_use[drive]
+    m.disk_last_use[drive] = now
+    let delay = count * 22
+    if distance > 0 { delay += distance * 4 + 12 }
+    if resting > 2000 * COUNTS_PER_MS { delay += 200 }
+    if m.speed > 1 { delay / 8 } else { delay }
+}
+
+/// Starts the drive on the first call and answers true: the caller must leave
+/// and will be called again when the drive is ready.
+@overflow(wrap)
+priv fn disk_starts(mut m: Machine, drive: u32, lba: u32, count: u32, write: bool) -> bool {
+    m.idle_polls = 0
+    if m.disk_busy != 0 {
+        m.disk_busy = 0
+        return false
+    }
+    let delay = disk_delay(mut m, (drive & 1).to_u64(), lba, count)
+    let kind: u32 = if write { 0x100 } else { 0 }
+    let track = lba / (SECTORS_PER_TRACK * 2)
+    emit(mut m, EVENT_DISK, drive | kind | (track << 16), delay)
+    if m.fast_boot != 0 || delay == 0 { return false }
+    m.disk_busy = 1
+    m.stall = delay * COUNTS_PER_MS * CYCLES_PER_COUNT * m.speed
+    retry(mut m)
+    true
+}
+
+/// Checks a transfer before it starts. Zero means it can go ahead.
+@overflow(wrap)
+priv fn disk_check(m: Machine, drive: u32, lba: u32, count: u32, write: bool) -> u32 {
+    if drive > 1 || m.disk_present[(drive & 1).to_u64()] == 0 { return DISK_TIMEOUT }
+    if lba >= SECTORS || count > SECTORS - lba { return DISK_BAD_SECTOR }
+    if write && m.disk_protected[(drive & 1).to_u64()] != 0 { return DISK_WRITE_PROTECTED }
+    DISK_OK
+}
+
+@overflow(wrap)
+priv fn disk_copy(mut m: Machine, drive: u32, lba: u32, count: u32, address: u32, write: bool) {
+    let base = (drive & 1) * DISK_SIZE + lba * 512
+    for i in 0..count * 512 {
+        let on_disk = (base + i).to_u64()
+        if on_disk >= 737280 { return }
+        if write {
+            m.disks[on_disk] = peek8(m, address + i).to_u8()
+        } else {
+            let b = m.disks[on_disk].to_u32()
+            poke8(mut m, address + i, b)
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn disk_service(mut m: Machine) {
+    let ah = m.regs[AX] >> 8
+    let al = m.regs[AX] & 0xFF
+    let drive = m.regs[DX] & 0xFF
+    let status: u32 = match ah {
+        0 => DISK_OK
+        1 => {
+            let last = m.disk_status
+            set_reg8(mut m, 0, last)
+            last
+        }
+        2 | 3 | 4 | 5 => {
+            let track = m.regs[CX] >> 8
+            let head = m.regs[DX] >> 8
+            let format = ah == 5
+            let sector = if format { 1 } else { m.regs[CX] & 0x3F }
+            let count = if format { SECTORS_PER_TRACK } else { al }
+            let write = ah == 3 || format
+            let bad = sector == 0 || sector > SECTORS_PER_TRACK || head > 1 || track > 39
+            let lba = (track * 2 + head) * SECTORS_PER_TRACK + sector - 1
+            let check = if bad { DISK_BAD_SECTOR } else { disk_check(m, drive, lba, count, write) }
+            if check == DISK_OK {
+                if disk_starts(mut m, drive, lba, count, write) { return }
+                let address = (m.segs[ES] << 4) + m.regs[BX]
+                match ah {
+                    2 => disk_copy(mut m, drive, lba, count, address, false)
+                    3 => disk_copy(mut m, drive, lba, count, address, true)
+                    5 => {
+                        let base = (drive & 1) * DISK_SIZE + lba * 512
+                        for i in 0..count * 512 {
+                            m.disks[((base + i) % (DISK_SIZE * 2)).to_u64()] = 0xF6
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            check
+        }
+        _ => DISK_BAD_COMMAND
+    }
+    m.disk_status = status
+    set_reg8(mut m, 4, status)
+    return_flag(mut m, CF, status != DISK_OK)
+}

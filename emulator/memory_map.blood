@@ -1,0 +1,97 @@
+namespace bleedos
+
+// What lives in each KB of memory, for the F12 screen.
+
+const MAP_FREE: u32 = 0
+const MAP_VECTORS: u32 = 1
+const MAP_DRIVERS: u32 = 2
+const MAP_KERNEL: u32 = 3
+const MAP_COMMAND: u32 = 4
+const MAP_PROGRAM: u32 = 5
+const MAP_CHANGED: u32 = 0x80
+
+const BLOCKS: u32 = 640
+const PARAGRAPHS_PER_BLOCK: u32 = 64
+const MEMORY_TOP: u32 = 0xA000
+const OWNER_SYSTEM: u32 = 8
+
+/// Follows the DOS memory chain. Answers true when it ends exactly at 640 KB.
+@overflow(wrap)
+priv fn chain_is_valid(m: Machine, start: u32) -> bool {
+    let at = start
+    for _ in 0u32..200 {
+        let mark = peek8(m, at << 4)
+        if mark != 'M' && mark != 'Z' { return false }
+        let next = at + peek16(m, (at << 4) + 3) + 1
+        if mark == 'Z' { return next == MEMORY_TOP }
+        if next >= MEMORY_TOP { return false }
+        at = next
+    }
+    false
+}
+
+@overflow(wrap)
+priv fn checksum(m: Machine, block: u32) -> u32 {
+    let sum: u32 = 1
+    for i in 0u32..256 {
+        let at = block * 1024 + i * 4
+        sum = (sum ^ (peek16(m, at) | (peek16(m, at + 2) << 16))) * 0x01000193
+    }
+    sum
+}
+
+@overflow(wrap)
+priv fn paint(mut out: [u8], from: u32, to: u32, kind: u32) {
+    let last = (to + PARAGRAPHS_PER_BLOCK - 1) / PARAGRAPHS_PER_BLOCK
+    for block in from / PARAGRAPHS_PER_BLOCK..std.num.min(last, BLOCKS) {
+        out[block.to_u64()] = kind.to_u8()
+    }
+}
+
+/// Fills one byte per KB and returns the free bytes in the largest block.
+@overflow(wrap)
+priv fn map_memory(mut m: Machine, mut out: [u8]) -> u32 {
+    if out.len() < BLOCKS.to_u64() { return 0 }
+    paint(mut out, 0, MEMORY_TOP, MAP_FREE)
+    let largest: u32 = 0
+    let first: u32 = 0
+    for at in DOS_SEGMENT..0x1000 {
+        if chain_is_valid(m, at) {
+            first = at
+            break
+        }
+    }
+    if first != 0 {
+        let at = first
+        let command: u32 = 0
+        while at < MEMORY_TOP {
+            let owner = peek16(m, (at << 4) + 1)
+            let size = peek16(m, (at << 4) + 3)
+            let next = at + size + 1
+            let kind: u32 = if owner == 0 {
+                largest = std.num.max(largest, size)
+                MAP_FREE
+            } else if owner == OWNER_SYSTEM {
+                MAP_KERNEL
+            } else {
+                // The first program DOS starts is COMMAND.COM.
+                if command == 0 { command = owner }
+                if owner == command { MAP_COMMAND } else { MAP_PROGRAM }
+            }
+            if kind != MAP_FREE { paint(mut out, at, next, kind) }
+            at = next
+        }
+        paint(mut out, DOS_SEGMENT, first, MAP_KERNEL)
+        paint(mut out, IO_SEGMENT, DOS_SEGMENT, MAP_DRIVERS)
+    }
+    paint(mut out, 0, 0x40, MAP_VECTORS)
+    for block in 0u32..BLOCKS {
+        let i = block.to_u64()
+        let sum = checksum(m, block)
+        if sum != m.map_sums[i] {
+            m.map_sums[i] = sum
+            out[i] = out[i] | MAP_CHANGED.to_u8()
+        }
+    }
+    largest * 16
+}

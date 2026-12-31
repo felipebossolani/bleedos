@@ -1,0 +1,960 @@
+namespace bleedos
+
+// The 8086, one instruction at a time. Timing is approximate on purpose:
+// each instruction has a typical cost, never less than its code fetch.
+
+const NO_OVERRIDE: u32 = 0xFFFF_FFFF
+
+const REPEAT_NONE: u32 = 0
+const REPEAT_NOT_EQUAL: u32 = 1
+const REPEAT_EQUAL: u32 = 2
+
+@inline
+@overflow(wrap)
+priv fn fetch8(mut m: Machine) -> u32 {
+    let ip = m.ip
+    m.ip = (ip + 1) & 0xFFFF
+    read8(m, m.segs[CS], ip)
+}
+
+@inline
+@overflow(wrap)
+priv fn fetch16(mut m: Machine) -> u32 {
+    let ip = m.ip
+    m.ip = (ip + 2) & 0xFFFF
+    read16(m, m.segs[CS], ip)
+}
+
+@inline
+@overflow(wrap)
+priv fn fetch8_signed(mut m: Machine) -> u32 {
+    let b = fetch8(mut m)
+    ((b ^ 0x80) - 0x80) & 0xFFFF
+}
+
+@inline
+priv fn data_segment(m: Machine, normal: u64) -> u32 {
+    if m.seg_override == NO_OVERRIDE {
+        m.segs[normal & 3]
+    } else {
+        m.segs[(m.seg_override & 3).to_u64()]
+    }
+}
+
+/// Reads the ModR/M byte and works out the operand address.
+@overflow(wrap)
+priv fn decode_modrm(mut m: Machine) {
+    let b = fetch8(mut m)
+    m.modrm = b
+    if b >= 0xC0 { return }
+    let mode = b >> 6
+    let rm = b & 7
+    let stack: bool = rm == 2 || rm == 3 || (rm == 6 && mode != 0)
+    let off: u32 = match rm {
+        0 => m.regs[BX] + m.regs[SI]
+        1 => m.regs[BX] + m.regs[DI]
+        2 => m.regs[BP] + m.regs[SI]
+        3 => m.regs[BP] + m.regs[DI]
+        4 => m.regs[SI]
+        5 => m.regs[DI]
+        6 => if mode == 0 { fetch16(mut m) } else { m.regs[BP] }
+        _ => m.regs[BX]
+    }
+    if mode == 1 {
+        off += fetch8_signed(mut m)
+    } else if mode == 2 {
+        off += fetch16(mut m)
+    }
+    m.ea_off = off & 0xFFFF
+    m.ea_seg = data_segment(m, if stack { SS } else { DS })
+    m.cost += 12
+}
+
+@inline
+priv fn is_register(m: Machine) -> bool { m.modrm >= 0xC0 }
+
+@inline
+priv fn modrm_reg(m: Machine) -> u32 { (m.modrm >> 3) & 7 }
+
+@inline
+priv fn read_rm8(m: Machine) -> u32 {
+    if is_register(m) { get_reg8(m, m.modrm) } else { read8(m, m.ea_seg, m.ea_off) }
+}
+
+@inline
+priv fn read_rm16(m: Machine) -> u32 {
+    if is_register(m) { get_reg(m, m.modrm) } else { read16(m, m.ea_seg, m.ea_off) }
+}
+
+@inline
+priv fn write_rm8(mut m: Machine, value: u32) {
+    if is_register(m) {
+        let r = m.modrm
+        set_reg8(mut m, r, value)
+    } else {
+        let seg = m.ea_seg
+        let off = m.ea_off
+        write8(mut m, seg, off, value)
+    }
+}
+
+@inline
+priv fn write_rm16(mut m: Machine, value: u32) {
+    if is_register(m) {
+        let r = m.modrm
+        set_reg(mut m, r, value)
+    } else {
+        let seg = m.ea_seg
+        let off = m.ea_off
+        write16(mut m, seg, off, value)
+    }
+}
+
+@inline
+priv fn read_rm(m: Machine, wide: bool) -> u32 {
+    if wide { read_rm16(m) } else { read_rm8(m) }
+}
+
+@inline
+priv fn write_rm(mut m: Machine, wide: bool, value: u32) {
+    if wide { write_rm16(mut m, value) } else { write_rm8(mut m, value) }
+}
+
+@inline
+priv fn read_reg(m: Machine, wide: bool, r: u32) -> u32 {
+    if wide { get_reg(m, r) } else { get_reg8(m, r) }
+}
+
+@inline
+priv fn write_reg(mut m: Machine, wide: bool, r: u32, value: u32) {
+    if wide { set_reg(mut m, r, value) } else { set_reg8(mut m, r, value) }
+}
+
+@inline
+priv fn sign_bit(wide: bool) -> u32 { if wide { 0x8000 } else { 0x80 } }
+
+@inline
+priv fn value_mask(wide: bool) -> u32 { if wide { 0xFFFF } else { 0xFF } }
+
+/// Sign, zero and parity of a result, as flag bits.
+@inline
+priv fn szp(value: u32, wide: bool) -> u32 {
+    let low = value & 0xFF
+    let nibbles = (low ^ (low >> 4)) & 15
+    let parity: u32 = if ((0x9669 >> nibbles) & 1) != 0 { PF } else { 0 }
+    let zero: u32 = if value == 0 { ZF } else { 0 }
+    let sign: u32 = if (value & sign_bit(wide)) != 0 { SF } else { 0 }
+    parity | zero | sign
+}
+
+const ARITHMETIC: u32 = 0x8D5
+
+@inline
+@overflow(wrap)
+priv fn add_with(mut m: Machine, a: u32, b: u32, carry: u32, wide: bool) -> u32 {
+    let mask = value_mask(wide)
+    let full = a + b + carry
+    let r = full & mask
+    let f = szp(r, wide) | ((a ^ b ^ r) & AF)
+    if full > mask { f |= CF }
+    if ((a ^ r) & (b ^ r) & sign_bit(wide)) != 0 { f |= OF }
+    m.flags = (m.flags & ~ARITHMETIC) | f
+    r
+}
+
+@inline
+@overflow(wrap)
+priv fn sub_with(mut m: Machine, a: u32, b: u32, borrow: u32, wide: bool) -> u32 {
+    let mask = value_mask(wide)
+    let full = a - b - borrow
+    let r = full & mask
+    let f = szp(r, wide) | ((a ^ b ^ r) & AF)
+    if full > mask { f |= CF }
+    if ((a ^ b) & (a ^ r) & sign_bit(wide)) != 0 { f |= OF }
+    m.flags = (m.flags & ~ARITHMETIC) | f
+    r
+}
+
+@inline
+priv fn logic(mut m: Machine, r: u32, wide: bool) -> u32 {
+    m.flags = (m.flags & ~ARITHMETIC) | szp(r, wide)
+    r
+}
+
+/// ADD OR ADC SBB AND SUB XOR CMP, in opcode order.
+@inline
+priv fn arithmetic(mut m: Machine, op: u32, a: u32, b: u32, wide: bool) -> u32 {
+    let carry = m.flags & CF
+    match op & 7 {
+        0 => add_with(mut m, a, b, 0, wide)
+        1 => logic(mut m, a | b, wide)
+        2 => add_with(mut m, a, b, carry, wide)
+        3 => sub_with(mut m, a, b, carry, wide)
+        4 => logic(mut m, a & b, wide)
+        5 => sub_with(mut m, a, b, 0, wide)
+        6 => logic(mut m, a ^ b, wide)
+        _ => sub_with(mut m, a, b, 0, wide)
+    }
+}
+
+@inline
+priv fn increment(mut m: Machine, a: u32, wide: bool) -> u32 {
+    let carry = m.flags & CF
+    let r = add_with(mut m, a, 1, 0, wide)
+    m.flags = (m.flags & ~CF) | carry
+    r
+}
+
+@inline
+priv fn decrement(mut m: Machine, a: u32, wide: bool) -> u32 {
+    let carry = m.flags & CF
+    let r = sub_with(mut m, a, 1, 0, wide)
+    m.flags = (m.flags & ~CF) | carry
+    r
+}
+
+/// Shifts and rotates, one bit at a time as the real chip does.
+@overflow(wrap)
+priv fn shift(mut m: Machine, op: u32, value: u32, count: u32, wide: bool) -> u32 {
+    if count == 0 { return value }
+    let mask = value_mask(wide)
+    let sign = sign_bit(wide)
+    let v = value
+    let carry = m.flags & CF
+    let overflow: bool = false
+    let aux: u32 = 0
+    if op == 6 {
+        // SETMO, an undocumented alias.
+        let r = logic(mut m, mask, wide)
+        return r
+    }
+    for _ in 0..count {
+        let before = v
+        match op {
+            0 => {
+                carry = if (v & sign) != 0 { 1 } else { 0 }
+                v = ((v << 1) | carry) & mask
+                overflow = ((v & sign) != 0) != (carry != 0)
+            }
+            1 => {
+                carry = v & 1
+                v = (v >> 1) | (if carry != 0 { sign } else { 0 })
+                overflow = ((v ^ before) & sign) != 0
+            }
+            2 => {
+                let out: u32 = if (v & sign) != 0 { 1 } else { 0 }
+                v = ((v << 1) | carry) & mask
+                carry = out
+                overflow = ((v & sign) != 0) != (carry != 0)
+            }
+            3 => {
+                let out = v & 1
+                v = (v >> 1) | (if carry != 0 { sign } else { 0 })
+                carry = out
+                overflow = ((v ^ before) & sign) != 0
+            }
+            4 => {
+                carry = if (v & sign) != 0 { 1 } else { 0 }
+                v = (v << 1) & mask
+                overflow = ((v & sign) != 0) != (carry != 0)
+                aux = v & AF
+            }
+            5 => {
+                carry = v & 1
+                v = v >> 1
+                overflow = (before & sign) != 0
+            }
+            _ => {
+                carry = v & 1
+                v = (v >> 1) | (v & sign)
+                overflow = false
+            }
+        }
+    }
+    let f: u32 = carry | (if overflow { OF } else { 0 })
+    if op >= 4 {
+        m.flags = (m.flags & ~ARITHMETIC) | f | aux | szp(v, wide)
+    } else {
+        m.flags = (m.flags & ~(CF | OF)) | f
+    }
+    v
+}
+
+@overflow(wrap)
+priv fn interrupt(mut m: Machine, number: u32) {
+    // The chip reads the vector before it touches the stack.
+    let offset = peek16(m, number * 4)
+    let segment = peek16(m, number * 4 + 2)
+    let flags = (m.flags & FLAGS_USED) | FLAGS_FIXED
+    push16(mut m, flags)
+    let cs = m.segs[CS]
+    push16(mut m, cs)
+    let ip = m.ip
+    push16(mut m, ip)
+    m.flags = m.flags & ~(IF | TF)
+    m.ip = offset
+    m.segs[CS] = segment
+    m.cost += 50
+}
+
+@inline
+@overflow(wrap)
+priv fn jump_short(mut m: Machine, taken: bool) {
+    let distance = fetch8_signed(mut m)
+    if taken {
+        m.ip = (m.ip + distance) & 0xFFFF
+        m.cost += 12
+    }
+}
+
+@inline
+priv fn condition(flags: u32, code: u32) -> bool {
+    let hit: bool = match (code >> 1) & 7 {
+        0 => (flags & OF) != 0
+        1 => (flags & CF) != 0
+        2 => (flags & ZF) != 0
+        3 => (flags & (CF | ZF)) != 0
+        4 => (flags & SF) != 0
+        5 => (flags & PF) != 0
+        6 => ((flags & SF) != 0) != ((flags & OF) != 0)
+        _ => (flags & ZF) != 0 || ((flags & SF) != 0) != ((flags & OF) != 0)
+    }
+    hit != ((code & 1) != 0)
+}
+
+@inline
+@overflow(wrap)
+priv fn string_delta(m: Machine, wide: bool) -> u32 {
+    let size: u32 = if wide { 2 } else { 1 }
+    if (m.flags & DF) != 0 { 0 - size } else { size }
+}
+
+/// MOVS CMPS STOS LODS SCAS, with an optional repeat prefix.
+@overflow(wrap)
+priv fn string_op(mut m: Machine, op: u32) {
+    let wide = (op & 1) != 0
+    let kind = op & 0xFE
+    let delta = string_delta(m, wide)
+    let source = data_segment(m, DS)
+    let target = m.segs[ES]
+    let compares = kind == 0xA6 || kind == 0xAE
+    while true {
+        if m.repeat != REPEAT_NONE {
+            if m.regs[CX] == 0 { break }
+            m.regs[CX] = (m.regs[CX] - 1) & 0xFFFF
+        }
+        let si = m.regs[SI]
+        let di = m.regs[DI]
+        let uses_si = kind == 0xA4 || kind == 0xA6 || kind == 0xAC
+        let uses_di = kind != 0xAC
+        let from: u32 = if !uses_si {
+            if wide { m.regs[AX] } else { m.regs[AX] & 0xFF }
+        } else if wide {
+            read16(m, source, si)
+        } else {
+            read8(m, source, si)
+        }
+        if compares {
+            let other = if wide { read16(m, target, di) } else { read8(m, target, di) }
+            let _ = sub_with(mut m, from, other, 0, wide)
+        } else if kind == 0xAC {
+            write_reg(mut m, wide, 0, from)
+        } else if wide {
+            write16(mut m, target, di, from)
+        } else {
+            write8(mut m, target, di, from)
+        }
+        if uses_si { m.regs[SI] = (si + delta) & 0xFFFF }
+        if uses_di { m.regs[DI] = (di + delta) & 0xFFFF }
+        m.cost += 15
+        if m.repeat == REPEAT_NONE { break }
+        if compares {
+            let equal = (m.flags & ZF) != 0
+            if equal != (m.repeat == REPEAT_EQUAL) { break }
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn multiply(mut m: Machine, value: u32, wide: bool, signed: bool) {
+    let a = if wide { m.regs[AX] } else { m.regs[AX] & 0xFF }
+    let shift_by: u32 = if wide { 16 } else { 24 }
+    let product: u32 = if signed {
+        let x = (a << shift_by).to_i32() >> shift_by.to_i32()
+        let y = (value << shift_by).to_i32() >> shift_by.to_i32()
+        (x * y).to_u32()
+    } else {
+        a * value
+    }
+    // A repeat prefix flips the sign of the product on this chip.
+    if m.repeat != REPEAT_NONE { product = 0 - product }
+    let extended: bool = false
+    if wide {
+        let low = product & 0xFFFF
+        let high = product >> 16
+        m.regs[AX] = low
+        m.regs[DX] = high
+        extended = if signed {
+            high != (if (low & 0x8000) != 0 { 0xFFFF } else { 0 })
+        } else {
+            high != 0
+        }
+        m.flags = (m.flags & ~ARITHMETIC) | szp(high, true)
+        m.cost += 118
+    } else {
+        let low = product & 0xFF
+        let high = (product >> 8) & 0xFF
+        m.regs[AX] = product & 0xFFFF
+        extended = if signed {
+            high != (if (low & 0x80) != 0 { 0xFF } else { 0 })
+        } else {
+            high != 0
+        }
+        m.flags = (m.flags & ~ARITHMETIC) | szp(high, false)
+        m.cost += 70
+    }
+    if extended { m.flags = m.flags | CF | OF }
+}
+
+@overflow(wrap)
+priv fn divide(mut m: Machine, value: u32, wide: bool, signed: bool) {
+    m.cost += if wide { 150 } else { 85 }
+    let dividend: u32 = if wide { (m.regs[DX] << 16) | m.regs[AX] } else { m.regs[AX] }
+    if value == 0 {
+        interrupt(mut m, 0)
+        return
+    }
+    if !signed {
+        let quotient = dividend / value
+        let rest = dividend % value
+        if quotient > value_mask(wide) {
+            interrupt(mut m, 0)
+            return
+        }
+        store_quotient(mut m, wide, quotient, rest)
+        return
+    }
+    let n: i64 = if wide {
+        dividend.to_i32().to_i64()
+    } else {
+        ((dividend << 16).to_i32() >> 16).to_i64()
+    }
+    let d: i64 = if wide {
+        ((value << 16).to_i32() >> 16).to_i64()
+    } else {
+        ((value << 24).to_i32() >> 24).to_i64()
+    }
+    let quotient = n / d
+    let rest = n % d
+    let limit: i64 = if wide { 0x7FFF } else { 0x7F }
+    if quotient > limit || quotient < 0 - limit {
+        interrupt(mut m, 0)
+        return
+    }
+    // A repeat prefix flips the sign of the quotient on this chip.
+    if m.repeat != REPEAT_NONE { quotient = 0 - quotient }
+    store_quotient(mut m, wide, quotient.to_u32(), rest.to_u32())
+}
+
+priv fn store_quotient(mut m: Machine, wide: bool, quotient: u32, rest: u32) {
+    if wide {
+        m.regs[AX] = quotient & 0xFFFF
+        m.regs[DX] = rest & 0xFFFF
+    } else {
+        m.regs[AX] = (quotient & 0xFF) | ((rest & 0xFF) << 8)
+    }
+}
+
+/// DAA and DAS.
+@overflow(wrap)
+priv fn decimal_adjust(mut m: Machine, subtract: bool) {
+    let al = m.regs[AX] & 0xFF
+    let had_aux = (m.flags & AF) != 0
+    let limit: u32 = if had_aux { 0x9F } else { 0x99 }
+    let fix: u32 = 0
+    let f: u32 = 0
+    if (al & 15) > 9 || had_aux {
+        fix = 6
+        f |= AF
+    }
+    if al > limit || (m.flags & CF) != 0 {
+        fix += 0x60
+        f |= CF
+    }
+    let r = (if subtract { al - fix } else { al + fix }) & 0xFF
+    let over = if subtract { (al ^ fix) & (al ^ r) } else { (al ^ r) & (fix ^ r) }
+    if (over & 0x80) != 0 { f |= OF }
+    set_reg8(mut m, 0, r)
+    m.flags = (m.flags & ~ARITHMETIC) | f | szp(r, false)
+}
+
+/// AAA and AAS.
+@overflow(wrap)
+priv fn ascii_adjust(mut m: Machine, subtract: bool) {
+    let al = m.regs[AX] & 0xFF
+    let ah = m.regs[AX] >> 8
+    let adjust = (al & 15) > 9 || (m.flags & AF) != 0
+    if adjust {
+        al = if subtract { al - 6 } else { al + 6 }
+        ah = if subtract { ah - 1 } else { ah + 1 }
+    }
+    m.regs[AX] = ((ah & 0xFF) << 8) | (al & 15)
+    let f: u32 = if adjust { AF | CF } else { 0 }
+    m.flags = (m.flags & ~ARITHMETIC) | f | szp(al & 0xFF, false)
+}
+
+/// Opcodes F6h and F7h.
+@overflow(wrap)
+priv fn unary_group(mut m: Machine, wide: bool) {
+    decode_modrm(mut m)
+    let value = read_rm(m, wide)
+    match modrm_reg(m) {
+        0 | 1 => {
+            let mask = if wide { fetch16(mut m) } else { fetch8(mut m) }
+            let _ = logic(mut m, value & mask, wide)
+        }
+        2 => write_rm(mut m, wide, ~value)
+        3 => {
+            let r = sub_with(mut m, 0, value, 0, wide)
+            write_rm(mut m, wide, r)
+        }
+        4 => multiply(mut m, value, wide, false)
+        5 => multiply(mut m, value, wide, true)
+        6 => divide(mut m, value, wide, false)
+        _ => divide(mut m, value, wide, true)
+    }
+}
+
+/// Opcodes FEh and FFh.
+@overflow(wrap)
+priv fn step_group(mut m: Machine, wide: bool) {
+    decode_modrm(mut m)
+    let value = read_rm(m, wide)
+    match modrm_reg(m) {
+        0 => {
+            let r = increment(mut m, value, wide)
+            write_rm(mut m, wide, r)
+        }
+        1 => {
+            let r = decrement(mut m, value, wide)
+            write_rm(mut m, wide, r)
+        }
+        2 => {
+            let back = m.ip
+            m.ip = value
+            push16(mut m, back)
+            m.cost += 16
+        }
+        3 => {
+            let segment = read16(m, m.ea_seg, m.ea_off + 2)
+            let cs = m.segs[CS]
+            let back = m.ip
+            push16(mut m, cs)
+            push16(mut m, back)
+            m.segs[CS] = segment
+            m.ip = value
+            m.cost += 37
+        }
+        4 => {
+            m.ip = value
+            m.cost += 11
+        }
+        5 => {
+            m.segs[CS] = read16(m, m.ea_seg, m.ea_off + 2)
+            m.ip = value
+            m.cost += 24
+        }
+        _ => {
+            // PUSH SP stores the value after the decrement.
+            if m.modrm == 0xF4 || m.modrm == 0xFC { value = (value - 2) & 0xFFFF }
+            push16(mut m, value)
+            m.cost += 11
+        }
+    }
+}
+
+/// Runs one instruction with its prefixes.
+@overflow(wrap)
+priv fn step(mut m: Machine) {
+    let traced = (m.flags & TF) != 0
+    m.seg_override = NO_OVERRIDE
+    m.repeat = REPEAT_NONE
+    m.inhibit_irq = 0
+    let start = m.ip
+    let op = fetch8(mut m)
+    while true {
+        if (op & 0xE7) == 0x26 {
+            m.seg_override = (op >> 3) & 3
+        } else if op == 0xF2 {
+            m.repeat = REPEAT_NOT_EQUAL
+        } else if op == 0xF3 {
+            m.repeat = REPEAT_EQUAL
+        } else if (op & 0xFE) != 0xF0 {
+            break
+        }
+        op = fetch8(mut m)
+    }
+    m.cost += 3
+    execute(mut m, op)
+    let length = (m.ip - start) & 0xFFFF
+    if length < 16 && m.cost < length * 4 { m.cost = length * 4 }
+    if traced { interrupt(mut m, 1) }
+}
+
+@overflow(wrap)
+priv fn execute(mut m: Machine, op: u32) {
+    let wide = (op & 1) != 0
+    if op < 0x40 && (op & 7) < 6 {
+        let kind = op >> 3
+        match op & 7 {
+            0 | 1 => {
+                decode_modrm(mut m)
+                let a = read_rm(m, wide)
+                let b = read_reg(m, wide, modrm_reg(m))
+                let r = arithmetic(mut m, kind, a, b, wide)
+                if kind != 7 { write_rm(mut m, wide, r) }
+            }
+            2 | 3 => {
+                decode_modrm(mut m)
+                let target = modrm_reg(m)
+                let a = read_reg(m, wide, target)
+                let b = read_rm(m, wide)
+                let r = arithmetic(mut m, kind, a, b, wide)
+                if kind != 7 { write_reg(mut m, wide, target, r) }
+            }
+            _ => {
+                let b = if wide { fetch16(mut m) } else { fetch8(mut m) }
+                let a = read_reg(m, wide, 0)
+                let r = arithmetic(mut m, kind, a, b, wide)
+                if kind != 7 { write_reg(mut m, wide, 0, r) }
+            }
+        }
+        return
+    }
+    match op {
+        0x06 | 0x0E | 0x16 | 0x1E => {
+            let v = m.segs[((op >> 3) & 3).to_u64()]
+            push16(mut m, v)
+            m.cost += 7
+        }
+        0x07 | 0x17 | 0x1F => {
+            let v = pop16(mut m)
+            m.segs[((op >> 3) & 3).to_u64()] = v
+            m.inhibit_irq = 1
+            m.cost += 5
+        }
+        0x0F => {
+            if m.host_calls != 0 && m.segs[CS] == ROM_SEGMENT {
+                let call = fetch8(mut m)
+                host_call(mut m, call)
+            } else {
+                m.segs[CS] = pop16(mut m)
+            }
+        }
+        0x27 => decimal_adjust(mut m, false)
+        0x2F => decimal_adjust(mut m, true)
+        0x37 => ascii_adjust(mut m, false)
+        0x3F => ascii_adjust(mut m, true)
+        0x40 | 0x41 | 0x42 | 0x43 | 0x44 | 0x45 | 0x46 | 0x47 => {
+            let r = increment(mut m, get_reg(m, op), true)
+            set_reg(mut m, op, r)
+        }
+        0x48 | 0x49 | 0x4A | 0x4B | 0x4C | 0x4D | 0x4E | 0x4F => {
+            let r = decrement(mut m, get_reg(m, op), true)
+            set_reg(mut m, op, r)
+        }
+        0x50 | 0x51 | 0x52 | 0x53 | 0x54 | 0x55 | 0x56 | 0x57 => {
+            let v = get_reg(m, op)
+            // PUSH SP stores the value after the decrement.
+            if op == 0x54 { v = (v - 2) & 0xFFFF }
+            push16(mut m, v)
+            m.cost += 8
+        }
+        0x58 | 0x59 | 0x5A | 0x5B | 0x5C | 0x5D | 0x5E | 0x5F => {
+            let v = pop16(mut m)
+            set_reg(mut m, op, v)
+            m.cost += 5
+        }
+        0x60 | 0x61 | 0x62 | 0x63 | 0x64 | 0x65 | 0x66 | 0x67
+        | 0x68 | 0x69 | 0x6A | 0x6B | 0x6C | 0x6D | 0x6E | 0x6F
+        | 0x70 | 0x71 | 0x72 | 0x73 | 0x74 | 0x75 | 0x76 | 0x77
+        | 0x78 | 0x79 | 0x7A | 0x7B | 0x7C | 0x7D | 0x7E | 0x7F => {
+            let taken = condition(m.flags, op & 15)
+            jump_short(mut m, taken)
+        }
+        0x80 | 0x81 | 0x82 | 0x83 => {
+            decode_modrm(mut m)
+            let a = read_rm(m, wide)
+            let b = match op {
+                0x81 => fetch16(mut m)
+                0x83 => fetch8_signed(mut m)
+                _ => fetch8(mut m)
+            }
+            let kind = modrm_reg(m)
+            let r = arithmetic(mut m, kind, a, b, wide)
+            if kind != 7 { write_rm(mut m, wide, r) }
+        }
+        0x84 | 0x85 => {
+            decode_modrm(mut m)
+            let r = read_rm(m, wide) & read_reg(m, wide, modrm_reg(m))
+            let _ = logic(mut m, r, wide)
+        }
+        0x86 | 0x87 => {
+            decode_modrm(mut m)
+            let r = modrm_reg(m)
+            let a = read_rm(m, wide)
+            let b = read_reg(m, wide, r)
+            write_rm(mut m, wide, b)
+            write_reg(mut m, wide, r, a)
+        }
+        0x88 | 0x89 => {
+            decode_modrm(mut m)
+            let v = read_reg(m, wide, modrm_reg(m))
+            write_rm(mut m, wide, v)
+        }
+        0x8A | 0x8B => {
+            decode_modrm(mut m)
+            let v = read_rm(m, wide)
+            let r = modrm_reg(m)
+            write_reg(mut m, wide, r, v)
+        }
+        0x8C => {
+            decode_modrm(mut m)
+            let v = m.segs[(modrm_reg(m) & 3).to_u64()]
+            write_rm16(mut m, v)
+        }
+        0x8D => {
+            decode_modrm(mut m)
+            let r = modrm_reg(m)
+            let v = m.ea_off
+            set_reg(mut m, r, v)
+        }
+        0x8E => {
+            decode_modrm(mut m)
+            let v = read_rm16(m)
+            m.segs[(modrm_reg(m) & 3).to_u64()] = v
+            m.inhibit_irq = 1
+        }
+        0x8F => {
+            decode_modrm(mut m)
+            let v = pop16(mut m)
+            write_rm16(mut m, v)
+            m.cost += 5
+        }
+        0x90 | 0x91 | 0x92 | 0x93 | 0x94 | 0x95 | 0x96 | 0x97 => {
+            let v = get_reg(m, op)
+            let ax = m.regs[AX]
+            set_reg(mut m, op, ax)
+            m.regs[AX] = v
+        }
+        0x98 => {
+            let al = m.regs[AX] & 0xFF
+            m.regs[AX] = ((al ^ 0x80) - 0x80) & 0xFFFF
+        }
+        0x99 => m.regs[DX] = if (m.regs[AX] & 0x8000) != 0 { 0xFFFF } else { 0 }
+        0x9A => {
+            let off = fetch16(mut m)
+            let seg = fetch16(mut m)
+            let cs = m.segs[CS]
+            let back = m.ip
+            push16(mut m, cs)
+            push16(mut m, back)
+            m.segs[CS] = seg
+            m.ip = off
+            m.cost += 25
+        }
+        0x9B => {}
+        0x9C => {
+            let f = (m.flags & FLAGS_USED) | FLAGS_FIXED
+            push16(mut m, f)
+            m.cost += 7
+        }
+        0x9D => {
+            let f = pop16(mut m)
+            m.flags = (f & FLAGS_USED) | FLAGS_FIXED
+            m.cost += 5
+        }
+        0x9E => m.flags = (m.flags & ~0xD5) | ((m.regs[AX] >> 8) & 0xD5)
+        0x9F => {
+            let f = (m.flags & 0xD5) | 2
+            set_reg8(mut m, 4, f)
+        }
+        0xA0 | 0xA1 => {
+            let off = fetch16(mut m)
+            let seg = data_segment(m, DS)
+            let v = if wide { read16(m, seg, off) } else { read8(m, seg, off) }
+            write_reg(mut m, wide, 0, v)
+            m.cost += 7
+        }
+        0xA2 | 0xA3 => {
+            let off = fetch16(mut m)
+            let seg = data_segment(m, DS)
+            let v = m.regs[AX]
+            if wide { write16(mut m, seg, off, v) } else { write8(mut m, seg, off, v) }
+            m.cost += 7
+        }
+        0xA8 | 0xA9 => {
+            let b = if wide { fetch16(mut m) } else { fetch8(mut m) }
+            let r = read_reg(m, wide, 0) & b
+            let _ = logic(mut m, r, wide)
+        }
+        0xA4 | 0xA5 | 0xA6 | 0xA7 | 0xAA | 0xAB | 0xAC | 0xAD | 0xAE | 0xAF => string_op(mut m, op)
+        0xB0 | 0xB1 | 0xB2 | 0xB3 | 0xB4 | 0xB5 | 0xB6 | 0xB7 => {
+            let v = fetch8(mut m)
+            set_reg8(mut m, op, v)
+        }
+        0xB8 | 0xB9 | 0xBA | 0xBB | 0xBC | 0xBD | 0xBE | 0xBF => {
+            let v = fetch16(mut m)
+            set_reg(mut m, op, v)
+        }
+        0xC0 | 0xC2 => {
+            let drop = fetch16(mut m)
+            m.ip = pop16(mut m)
+            m.regs[SP] = (m.regs[SP] + drop) & 0xFFFF
+            m.cost += 17
+        }
+        0xC1 | 0xC3 => {
+            m.ip = pop16(mut m)
+            m.cost += 13
+        }
+        0xC4 | 0xC5 => {
+            decode_modrm(mut m)
+            let r = modrm_reg(m)
+            let off = read16(m, m.ea_seg, m.ea_off)
+            let seg = read16(m, m.ea_seg, m.ea_off + 2)
+            set_reg(mut m, r, off)
+            if op == 0xC4 { m.segs[ES] = seg } else { m.segs[DS] = seg }
+            m.cost += 8
+        }
+        0xC6 | 0xC7 => {
+            decode_modrm(mut m)
+            let v = if wide { fetch16(mut m) } else { fetch8(mut m) }
+            write_rm(mut m, wide, v)
+        }
+        0xC8 | 0xCA => {
+            let drop = fetch16(mut m)
+            m.ip = pop16(mut m)
+            m.segs[CS] = pop16(mut m)
+            m.regs[SP] = (m.regs[SP] + drop) & 0xFFFF
+            m.cost += 22
+        }
+        0xC9 | 0xCB => {
+            m.ip = pop16(mut m)
+            m.segs[CS] = pop16(mut m)
+            m.cost += 23
+        }
+        0xCC => interrupt(mut m, 3)
+        0xCD => {
+            let n = fetch8(mut m)
+            interrupt(mut m, n)
+        }
+        0xCE => if (m.flags & OF) != 0 { interrupt(mut m, 4) }
+        0xCF => {
+            m.ip = pop16(mut m)
+            m.segs[CS] = pop16(mut m)
+            let f = pop16(mut m)
+            m.flags = (f & FLAGS_USED) | FLAGS_FIXED
+            m.cost += 21
+        }
+        0xD0 | 0xD1 | 0xD2 | 0xD3 => {
+            decode_modrm(mut m)
+            let v = read_rm(m, wide)
+            let count: u32 = if op < 0xD2 { 1 } else { m.regs[CX] & 0xFF }
+            m.cost += count * 4
+            let kind = modrm_reg(m)
+            let r = shift(mut m, kind, v, count, wide)
+            write_rm(mut m, wide, r)
+        }
+        0xD4 => {
+            let base = fetch8(mut m)
+            m.cost += 80
+            if base == 0 {
+                m.flags = (m.flags & ~ARITHMETIC) | szp(0, false)
+                interrupt(mut m, 0)
+            } else {
+                let al = m.regs[AX] & 0xFF
+                let low = al % base
+                m.regs[AX] = ((al / base) << 8) | low
+                m.flags = (m.flags & ~ARITHMETIC) | szp(low, false)
+            }
+        }
+        0xD5 => {
+            let base = fetch8(mut m)
+            let al = m.regs[AX] & 0xFF
+            let extra = ((m.regs[AX] >> 8) * base) & 0xFF
+            m.regs[AX] = add_with(mut m, al, extra, 0, false)
+            m.cost += 57
+        }
+        0xD6 => {
+            let v: u32 = if (m.flags & CF) != 0 { 0xFF } else { 0 }
+            set_reg8(mut m, 0, v)
+        }
+        0xD7 => {
+            let v = read8(m, data_segment(m, DS), m.regs[BX] + (m.regs[AX] & 0xFF))
+            set_reg8(mut m, 0, v)
+            m.cost += 8
+        }
+        0xD8 | 0xD9 | 0xDA | 0xDB | 0xDC | 0xDD | 0xDE | 0xDF => decode_modrm(mut m)
+        0xE0 | 0xE1 | 0xE2 => {
+            let cx = (m.regs[CX] - 1) & 0xFFFF
+            m.regs[CX] = cx
+            let zero = (m.flags & ZF) != 0
+            jump_short(mut m, cx != 0 && (op == 0xE2 || zero == (op == 0xE1)))
+        }
+        0xE3 => {
+            let empty = m.regs[CX] == 0
+            jump_short(mut m, empty)
+        }
+        0xE4 | 0xE5 | 0xEC | 0xED => {
+            let port = if op < 0xE8 { fetch8(mut m) } else { m.regs[DX] }
+            let low = port_in(mut m, port)
+            if wide {
+                let high = port_in(mut m, (port + 1) & 0xFFFF)
+                m.regs[AX] = low | (high << 8)
+            } else {
+                set_reg8(mut m, 0, low)
+            }
+            m.cost += 7
+        }
+        0xE6 | 0xE7 | 0xEE | 0xEF => {
+            let port = if op < 0xE8 { fetch8(mut m) } else { m.regs[DX] }
+            let v = m.regs[AX]
+            port_out(mut m, port, v & 0xFF)
+            if wide { port_out(mut m, (port + 1) & 0xFFFF, v >> 8) }
+            m.cost += 7
+        }
+        0xE8 => {
+            let distance = fetch16(mut m)
+            let back = m.ip
+            push16(mut m, back)
+            m.ip = (back + distance) & 0xFFFF
+            m.cost += 16
+        }
+        0xE9 => {
+            let distance = fetch16(mut m)
+            m.ip = (m.ip + distance) & 0xFFFF
+            m.cost += 12
+        }
+        0xEA => {
+            let off = fetch16(mut m)
+            m.segs[CS] = fetch16(mut m)
+            m.ip = off
+            m.cost += 12
+        }
+        0xEB => jump_short(mut m, true)
+        0xF4 => m.halted = 1
+        0xF5 => m.flags = m.flags ^ CF
+        0xF6 | 0xF7 => unary_group(mut m, wide)
+        0xF8 => set_flag(mut m, CF, false)
+        0xF9 => set_flag(mut m, CF, true)
+        0xFA => set_flag(mut m, IF, false)
+        0xFB => {
+            set_flag(mut m, IF, true)
+            m.inhibit_irq = 1
+        }
+        0xFC => set_flag(mut m, DF, false)
+        0xFD => set_flag(mut m, DF, true)
+        0xFE | 0xFF => step_group(mut m, wide)
+        _ => {}
+    }
+}

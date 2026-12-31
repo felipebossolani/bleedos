@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BleeDOS</title>
+<style>
+  body { margin: 0; background: #111; display: grid; place-items: center; min-height: 100vh; }
+  canvas { width: min(100vw, 133vh); aspect-ratio: 4 / 3; }
+</style>
+<canvas id="screen" tabindex="0"></canvas>
+<script type="module">
+  import { keyFor } from "./js/keys.js";
+  import { Pc } from "./js/pc.js";
+  import { Screen } from "./js/screen.js";
+
+  const pc = await Pc.load();
+  const font = new Uint8Array(await (await fetch("font.bin")).arrayBuffer());
+  const screen = new Screen(document.getElementById("screen"), font);
+  pc.listen("frame", ({ cells, cursor }) => screen.show(cells, cursor));
+  addEventListener("keydown", (e) => {
+    const code = keyFor(e.key, { ctrl: e.ctrlKey, shift: e.shiftKey, alt: e.altKey });
+    if (code === null || e.metaKey) return;
+    e.preventDefault();
+    pc.key(code);
+  });
+  pc.insert(0, await pc.build("system"));
+  screen.setPower(true);
+  pc.power(true);
+</script>
+</html>
