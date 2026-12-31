@@ -17,7 +17,7 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 11 | Shift+Tab leaves the PC; Tab goes to DOS | Nobody gets trapped with a keyboard |
 | 12 | At the prompt the memory map draws most of the memory as free | COMMAND.COM borrows all of it while it waits and gives it back to each program |
 | 13 | A shared disk links to `disk/<language>/<label color>/#...`, a page with its own preview | Preview robots do not run JavaScript and never see the fragment. Only the language and the color reach the server; the label text and the message do not |
-| 14 | GitHub Pages serves the `gh-pages` branch, written by `tools/publish.mjs` | Blood does not need to be installed on GitHub |
+| 14 | GitHub Pages serves the `gh-pages` branch, written by `tools/publish.mjs` | The published files stay in git and can be compared or put back |
 | 15 | Stages 2 to 4 were built together and share one token reading | The page, the card and the machine use the same code |
 | 16 | The original code is under the MIT license, chosen by the owner after stage 5 | The Microsoft files keep their own license in `third_party/msdos/` |
 | 17 | The main disk has BLEEDOS.BAT, in the language the page had when it opened | DOS itself tells what the project is |
@@ -28,3 +28,4 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 22 | The console driver gives ESC and scan codes to programs and VT52 codes only to the DOS line editor | It looks at the function of the last INT 21h, because this MS-DOS build wants VT52 codes |
 | 23 | The covers of the catalog are original drawings; the screens are real, taken by `tools/catalog.mjs` | The open licenses cover the programs, not the art of the old boxes |
 | 24 | The folder was rendered alone, over the old pictures of the desk | The rest of the desk did not change, and the area is small enough for a CPU |
+| 25 | A workflow tests every pull request, and publishes `main` when the tests pass | Publishing by hand was easy to forget; Blood is downloaded with a pinned checksum |
