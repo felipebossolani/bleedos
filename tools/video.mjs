@@ -1,4 +1,4 @@
-// Records the demo video with sound: node tools/video.mjs [language] (needs ffmpeg)
+// Records the demo video with sound: node tools/video.mjs [language] [phosphor] (needs ffmpeg)
 // The page runs in real time; the dull parts are sped up or cut afterwards.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -9,6 +9,7 @@ import { Browser, sleep } from "./browser.mjs";
 import { serve } from "./serve.mjs";
 
 const language = process.argv[2] ?? "pt-BR";
+const phosphor = process.argv[3] ?? "green";
 const SCRIPT = {
   "pt-BR": { label: "Me abra!", message: "Oi!\n\nVocê acabou de ligar um PC de 1985.\nIsto é MS-DOS de verdade, no seu navegador.\n\nPode digitar. Ele está vivo." },
   en: { label: "Open me!", message: "Hi!\n\nYou just turned on a PC from 1985.\nThis is real MS-DOS, in your browser.\n\nGo ahead and type. It is alive." },
@@ -75,7 +76,7 @@ await page.send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
   });
 })()` });
 
-await page.go(`http://localhost:${server.address().port}/${diskPath(language, "red")}?lang=${language}#${encodeCard({ ...SCRIPT, color: "red" })}`);
+await page.go(`http://localhost:${server.address().port}/${diskPath(language, "red")}?lang=${language}#${encodeCard({ ...SCRIPT, color: "red", phosphor })}`);
 await page.until("document.documentElement.dataset.ready === 'true'");
 await sleep(500);
 
@@ -221,7 +222,7 @@ const filter = [
   `${parts.map((_, i) => `[a${i}]`).join("")}concat=n=${parts.length}:v=0:a=1,highpass=f=300,volume=12,alimiter=limit=0.4:level=0,afade=t=out:st=${(length - 0.8).toFixed(3)}:d=0.8[a]`,
 ].join(";");
 // The gain is fixed: automatic levels raise the fan (also cut below 300 Hz) until it covers the keys and the drives.
-const video = join(OUT, `bleedos-${language}.mp4`);
+const video = join(OUT, `bleedos-${language}-${phosphor}.mp4`);
 execFileSync("ffmpeg", [
   "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", join(WORK, "list.txt"), "-i", join(WORK, "sound.webm"),
   "-filter_complex", filter, "-map", "[v]", "-map", "[a]", "-t", length.toFixed(3),
