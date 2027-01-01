@@ -218,3 +218,9 @@ test("Should_BuildAProgramThatRuns_When_UsingMasm", async () => {
   start(pc, "HELLO", 2);
   has(pc, "Built with the 1982 Macro Assembler!");
 });
+
+test("Should_AnswerAMove_When_PlayingAwari", async () => {
+  const pc = start(await withDisk("board"), "GWBASIC AWARI", 6);
+  start(pc, "3", 20);
+  has(pc, "MY MOVE IS");
+});
