@@ -250,7 +250,7 @@ async function play(share) {
   await caption("Pick one.");
   await wait(900);
   await type("1\n");
-  await until(`${TEXT}.includes("ARCTURUS") || ${TEXT}.includes("GALACTIC QUADRANT")`, 5);
+  await until(`${TEXT}.includes("ARCTURUS") || ${TEXT}.includes("GALACTIC QUADRANT")`, 16);
   await caption("Command the Enterprise, one line at a time.");
   await wait(900);
   await prompt("COMMAND?", 3);
