@@ -89,11 +89,11 @@ const handlers = {
     dos = files;
     post("ready");
   },
-  build({ id, kind, card, about, files, batch, date }) {
+  build({ id, kind, card, about, help, files, batch, date }) {
     const image = kind === "card" ? buildCardDisk(bench, dos, card, date)
       : kind === "blank" ? buildBlankDisk(bench)
       : kind === "library" ? buildLibraryDisk(bench, files, batch, date)
-      : buildSystemDisk(bench, dos, date, about);
+      : buildSystemDisk(bench, dos, date, about, help);
     post("built", { id, image }, [image.buffer]);
   },
   power({ value, date, fast }) {

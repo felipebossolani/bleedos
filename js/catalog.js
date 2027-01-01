@@ -2,7 +2,9 @@
 // Wide windows show two pages and a leaf turns between them; narrow ones, one.
 import { LABELS, paintDisk } from "./disk-art.js";
 import { t } from "./i18n.js";
-import { shelfPath } from "./library.js";
+import { SECTIONS, countPrograms, shelfPath } from "./library.js";
+
+const PART_COLORS = ["green", "orange", "yellow", "blue"];
 
 const NARROW = matchMedia("(max-width: 820px)");
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,6 +35,9 @@ function link(file, words) {
   return a;
 }
 
+/** The name on the folder, with the number of programs in it. */
+export const folderTitle = (items) => `${t("library.title")} (${countPrograms(items)})`;
+
 export class Catalog {
   /** take(item) puts a disk in the drive. inDrive(item) tells if it is there. */
   constructor(dialog, items, { take, inDrive, rustle }) {
@@ -45,12 +50,13 @@ export class Catalog {
     this.number = $(".turn output");
     this.back = $("[data-turn='-1']");
     this.next = $("[data-turn='1']");
-    this.tabs = items.map((item, i) => {
-      const tab = make("button.tab", item.label);
+    const starts = SECTIONS.map(([, id]) => items.findIndex((item) => item.id === id));
+    this.parts = SECTIONS.map(([name], i) => ({ name, from: starts[i], to: starts[i + 1] ?? items.length }));
+    this.tabs = this.parts.map(({ from }, i) => {
+      const tab = make("button.tab");
       tab.type = "button";
-      tab.dataset.page = item.id;
-      tab.style.setProperty("--c", LABELS[item.color][0]);
-      tab.style.setProperty("--i", i);
+      tab.dataset.page = items[from].id;
+      tab.style.setProperty("--c", LABELS[PART_COLORS[i]][0]);
       return tab;
     });
     $(".tabs").append(...this.tabs);
@@ -59,6 +65,7 @@ export class Catalog {
       if (button?.dataset.turn) this.turn(this.at + Number(button.dataset.turn));
       else if (button?.dataset.page) this.turn(this.items.findIndex((i) => i.id === button.dataset.page) + 1);
       else if (button?.dataset.shelf) this.take(this.items.find((i) => i.id === button.dataset.shelf));
+      else this.#turnByPage(e);
     });
     dialog.addEventListener("keydown", (e) => {
       const to = { ArrowRight: this.at + 1, PageDown: this.at + 1, ArrowLeft: this.at - 1, PageUp: this.at - 1, Home: 0, End: items.length }[e.key];
@@ -85,7 +92,7 @@ export class Catalog {
     if (CALM.matches) return;
     if (NARROW.matches) return this.book.animate([{ translate: "0 40px", opacity: 0 }, {}], { duration: 260, easing: "ease-out" });
     // The cover opens to the left, over an empty desk.
-    const cover = make("div.front", make("b", t("library.title")));
+    const cover = make("div.front", make("b", folderTitle(this.items)));
     const { fresh, release } = this.#hold(this.left, make("div"));
     this.book.classList.add("opening");
     this.#leaf(cover, fresh, 1, () => {
@@ -125,6 +132,13 @@ export class Catalog {
         settle();
       });
     }
+  }
+
+  /** A click on the paper turns the page: the left half goes back, the right half goes on. */
+  #turnByPage({ target, clientX }) {
+    if (!this.pages.contains(target) || target.closest("button, a, img, .crt") || !getSelection().isCollapsed) return;
+    const { left, width } = this.pages.getBoundingClientRect();
+    this.turn(this.at + (clientX < left + width / 2 ? -1 : 1));
   }
 
   /** Puts the old content in a page and gives the new one to a leaf, until release. */
@@ -179,27 +193,31 @@ export class Catalog {
     this.number.textContent = item ? `${item.label} · ${this.at}/${this.items.length}` : t("library.contents");
     this.back.disabled = this.at === 0;
     this.next.disabled = this.at === this.items.length;
+    this.left.classList.toggle("turns", !this.back.disabled);
+    this.right.classList.toggle("turns", !this.next.disabled);
     this.tabs.forEach((tab, i) => {
-      tab.classList.toggle("turned", i + 1 < this.at);
-      if (i + 1 === this.at) tab.setAttribute("aria-current", "page");
+      const { name, from, to } = this.parts[i];
+      tab.textContent = t(name);
+      if (this.at > from && this.at <= to) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     });
     for (const canvas of this.right.querySelectorAll("canvas")) paintDisk(canvas, item);
   }
 
   #welcome() {
-    const stack = make("div.stack", ...[4, 1, 0].map((i) => picture(this.items[i], "svg", "")));
-    return [make("h1", t("library.title")), make("p", t("library.what")), stack, make("p.small.legal", t("library.legal"))];
+    const stack = make("div.stack", ...["zzt", "space", "zork1"].map((id) => picture({ id }, "svg", "")));
+    return [make("h1", folderTitle(this.items)), make("p", t("library.what", { count: this.items.length })), stack, make("p.small.legal", t("library.legal"))];
   }
 
   #index() {
-    const rows = this.items.map((item, i) => {
-      const button = make("button", picture(item, "svg", ""), make("span", make("b", item.label), make("small", t(item.genre))), make("i", String(i + 1)));
+    const entry = (item) => {
+      const button = make("button", picture(item, "svg", ""), item.label);
       button.type = "button";
       button.dataset.page = item.id;
       return make("li", button);
-    });
-    return [make("h2", t("library.contents")), make("ol.index", ...rows)];
+    };
+    const parts = this.parts.flatMap(({ name, from, to }) => [make("h3", t(name)), make("ol", ...this.items.slice(from, to).map(entry))]);
+    return [make("h2", t("library.contents")), make("div.index", ...parts)];
   }
 
   #cover(item) {
@@ -222,7 +240,7 @@ export class Catalog {
       item.title ? make("p.title", item.title) : null,
       make("p.maker", [item.maker, item.year].filter(Boolean).join(" · ")),
       make("p", t(item.text)),
-      make("div.show", make("figure.crt", picture(item, "png", t("library.screen", { program: item.label }))), take),
+      make("div.show", make("figure.crt", make("div.tube", picture(item, "png", t("library.screen", { program: item.label })))), take),
       make("p.type", t("library.type"), ...commands),
       make("ul.small", ...origins),
     ].filter(Boolean);

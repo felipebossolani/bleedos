@@ -1,8 +1,9 @@
 import { decodeCard, CardError } from "./card.js";
-import { Catalog } from "./catalog.js";
+import { Catalog, folderTitle } from "./catalog.js";
 import { EVENT } from "./core.js";
 import { LABELS, paintDisk } from "./disk-art.js";
 import { Editor } from "./editor.js";
+import { fillHelp, helpLines } from "./help.js";
 import { LANGUAGES, initialLanguage, language, loadCopy, setLanguage, store, t } from "./i18n.js";
 import { Keyboard } from "./keyboard.js";
 import { LIBRARY } from "./library.js";
@@ -43,6 +44,7 @@ let phosphor = card?.phosphor ?? "green";
 let mapOpen = false;
 let mapData = null;
 let cardRead = false;
+let helpTold = false;
 let live = { cells: new Uint8Array(4000), cursor: { offset: 0, start: 6, end: 7 } };
 
 // Screen
@@ -193,6 +195,8 @@ const catalog = new Catalog($("library"), shelf, {
   inDrive: (disk) => drives[1] === disk,
   rustle: () => sound.rustle(),
 });
+
+const nameFolder = () => ($("library-open").firstElementChild.textContent = folderTitle(LIBRARY));
 
 $("library-open").addEventListener("click", () => {
   sound.unlock();
@@ -407,9 +411,23 @@ glass.addEventListener("pointermove", (e) => isFull() && e.pointerType === "mous
 
 const focusPc = () => field.focus({ preventScroll: true });
 
+/** What was typed since the last Enter. */
+let typed = "";
+
 const keyboard = new Keyboard(field, $("extra-keys"), {
   active: () => Boolean(pc?.on),
-  send: (code) => pc?.on && pc.key(code),
+  send(code) {
+    if (!pc?.on) return;
+    const letter = code & 0xff;
+    if (letter === 8) typed = typed.slice(0, -1);
+    else if (letter !== 13) typed += letter > 31 ? String.fromCharCode(letter) : "";
+    else {
+      // After a command the hint has done its job. Going to drive B is only half of it.
+      if (typed.trim() && !/^\s*[a-z]:\s*$/i.test(typed)) hint(null);
+      typed = "";
+    }
+    pc.key(code);
+  },
   special(name, { ctrl, alt }) {
     if (name === "Enter" && alt) setFull(!isFull());
     else if (name === "F12") toggleMap();
@@ -502,6 +520,10 @@ for (const button of document.querySelectorAll("[data-language]")) {
   if (!LANGUAGES.includes(button.dataset.language)) throw new Error("unknown language");
   button.addEventListener("click", () => setLanguage(button.dataset.language, { save: true }));
 }
+$("help-open").addEventListener("click", () => {
+  fillHelp($("help-list"));
+  $("help").showModal();
+});
 $("about-open").addEventListener("click", () => $("about").showModal());
 $("about-credits").append(...[...document.querySelector(".credits").children].map((e) => e.cloneNode(true)));
 for (const dialog of document.querySelectorAll("dialog")) {
@@ -511,6 +533,7 @@ for (const dialog of document.querySelectorAll("dialog")) {
 addEventListener("languagechanged", () => {
   drawBox();
   drawNote();
+  nameFolder();
   describe();
   if (badDisk) showBadDisk();
   else if (mapOpen) showLive();
@@ -531,6 +554,7 @@ function showBadDisk() {
 
 setPhosphor(phosphor);
 drawNote();
+nameFolder();
 if (badDisk) showBadDisk();
 
 try {
@@ -546,7 +570,7 @@ try {
     `${t("credits.author")}   @felipebossolani`,
   ];
   for (const disk of plan) {
-    disk.image = await pc.build(disk.kind, { card, about });
+    disk.image = await pc.build(disk.kind, { card, about, help: helpLines() });
     addDisk(disk);
   }
   pc.listen("frame", ({ cells, cursor, waiting }) => {
@@ -554,6 +578,10 @@ try {
     showLive();
     readScreen(waiting);
     if (waiting) tellCommand();
+    if (waiting && !card && !helpTold && !drives[1] && atPrompt()) {
+      helpTold = true;
+      hint("hint.help", 9000);
+    }
     if (card && !cardRead && waiting && drives[0]?.id === "card" && /^A>$/.test(rowsOf(cells).findLast((r) => r) ?? "")) {
       cardRead = true;
       drawNote();
