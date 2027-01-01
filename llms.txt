@@ -11,6 +11,7 @@ A message of up to 400 characters can also be written on a floppy disk and sent 
 ## Lists
 
 - [All programs](https://felipebossolani.github.io/bleedos/programs/)
+- [The same list on GitHub](https://github.com/felipebossolani/bleedos/blob/main/PROGRAMS.md)
 - [Em português](https://felipebossolani.github.io/bleedos/pt-br/)
 - [En español](https://felipebossolani.github.io/bleedos/es/)
 
