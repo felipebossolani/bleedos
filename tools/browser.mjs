@@ -10,13 +10,13 @@ export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export const hasBrowser = () => existsSync(CHROME);
 
 export class Browser {
-  static async launch() {
+  static async launch(options = []) {
     const browser = new Browser();
     browser.profile = mkdtempSync(join(tmpdir(), "bleedos-chrome-"));
     browser.process = spawn(CHROME, [
       "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${browser.profile}`,
       "--no-first-run", "--no-default-browser-check", "--mute-audio", "--hide-scrollbars",
-      "--autoplay-policy=user-gesture-required", "about:blank",
+      "--autoplay-policy=user-gesture-required", ...options, "about:blank",
     ], { stdio: "ignore" });
     const portFile = join(browser.profile, "DevToolsActivePort");
     for (let i = 0; !existsSync(portFile) || !readFileSync(portFile, "utf8").includes("\n"); i++) {
