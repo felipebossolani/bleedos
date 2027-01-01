@@ -12,6 +12,7 @@ import { Pc } from "./pc.js";
 import { findPlay } from "./plays.js";
 import { PHOSPHORS, Screen } from "./screen.js";
 import { Sound } from "./sound.js";
+import { isGraphics } from "./picture.js";
 import { errorPage, memoryMapPage, rowsOf } from "./text-screen.js";
 
 const $ = (id) => document.getElementById(id);
@@ -55,12 +56,13 @@ let live = { cells: new Uint8Array(4000), cursor: { offset: 0, start: 6, end: 7 
 // Screen
 
 function showLive() {
-  const page = mapOpen && mapData ? memoryMapPage(mapData.blocks, mapData.free, live.cells, live.cursor) : live;
+  const page = mapOpen && mapData ? memoryMapPage(mapData.blocks, mapData.free, live) : live;
   let lit = 0;
-  for (let i = 0; i < 4000; i += 2) if (page.cells[i] > 32) lit++;
+  const step = isGraphics(page.card) ? 8 : 2;
+  for (let i = 0; i < page.cells.length; i += step) if (page.cells[i] > (step === 2 ? 32 : 0)) lit++;
   // The more text, the more light in the room.
   scene.style.setProperty("--light", (0.2 + Math.min(0.32, lit / 2600)).toFixed(2));
-  screen.show(page.cells, page.cursor);
+  screen.show(page);
 }
 
 function setPhosphor(name) {
@@ -78,7 +80,7 @@ function readScreen(waiting) {
   clearTimeout(readTimer);
   if (!waiting) return;
   readTimer = setTimeout(() => {
-    const rows = rowsOf(live.cells);
+    const rows = rowsOf(live);
     $("screen-text").textContent = rows.join("\n").trimEnd();
     const last = rows.findLastIndex((r) => r);
     const old = new Set(readBefore);
@@ -180,7 +182,7 @@ function keepSoon(drive) {
 
 // The catalog of programs
 
-const atPrompt = () => /^[A-Z]>$/.test(rowsOf(live.cells).findLast((r) => r) ?? "");
+const atPrompt = () => /^[A-Z]>$/.test(rowsOf(live).findLast((r) => r) ?? "");
 
 /** At the DOS prompt, says once how to start what is in drive B. */
 function tellCommand() {
@@ -591,7 +593,7 @@ function showBadDisk() {
   showLive();
   screen.setPower(true);
   scene.classList.add("on");
-  $("announcer").textContent = rowsOf(page.cells).filter(Boolean).slice(0, 3).join("\n");
+  $("announcer").textContent = rowsOf(page).filter(Boolean).slice(0, 3).join("\n");
 }
 
 /** Turns the PC on with the program of the link, in a hurry until the disk has been read. */
@@ -649,8 +651,8 @@ try {
     disk.image = (!disk.passing && (await kept(disk.id))) || (await pc.build(disk.kind, { card, about, help: helpLines(), command: disk.command }));
     addDisk(disk);
   }
-  pc.listen("frame", ({ cells, cursor, waiting }) => {
-    live = { cells, cursor };
+  pc.listen("frame", ({ cells, card: registers, cursor, waiting }) => {
+    live = { cells, card: registers, cursor };
     showLive();
     readScreen(waiting);
     if (waiting) tellCommand();
@@ -658,7 +660,7 @@ try {
       helpTold = true;
       hint("hint.help", 9000);
     }
-    if (card && !cardRead && waiting && drives[0]?.id === "card" && /^A>$/.test(rowsOf(cells).findLast((r) => r) ?? "")) {
+    if (card && !cardRead && waiting && drives[0]?.id === "card" && /^A>$/.test(rowsOf(live).findLast((r) => r) ?? "")) {
       cardRead = true;
       drawNote();
     }

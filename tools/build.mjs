@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { buildFont } from "./font/build.mjs";
 import { writePages } from "./pages/build.mjs";
+import { buildSmallFont } from "./font/small.mjs";
 import { writeDiskPages } from "./disk-pages.mjs";
 import { sceneCss } from "./scene/layout.mjs";
 
@@ -31,8 +32,8 @@ function assemble(source, output) {
   return readFileSync(output);
 }
 
-/** The emulator embeds the start code as a constant, so the module needs no files. */
-function writeStartCode(bytes) {
+/** The emulator embeds its data as constants, so the module needs no files. */
+function writeConstant(file, name, source, bytes) {
   const lines = [];
   for (let i = 0; i < bytes.length; i += 16) {
     lines.push("    " + [...bytes.subarray(i, i + 16)].join(", "));
@@ -40,19 +41,20 @@ function writeStartCode(bytes) {
   const text = [
     "namespace bleedos",
     "",
-    "// Generated from boot/sysinit.asm by tools/build.mjs. Do not edit.",
-    `const SYSINIT_CODE: [u8; ${bytes.length}] = [`,
+    `// Generated from ${source} by tools/build.mjs. Do not edit.`,
+    `const ${name}: [u8; ${bytes.length}] = [`,
     lines.join(",\n"),
     "]",
     "",
   ].join("\n");
-  const path = join(ROOT, "emulator/sysinit_code.blood");
+  const path = join(ROOT, "emulator", file);
   if (!existsSync(path) || readFileSync(path, "utf8") !== text) writeFileSync(path, text);
 }
 
 export function build() {
   mkdirSync(DIST, { recursive: true });
-  writeStartCode(assemble("boot/sysinit.asm", join(DIST, "sysinit.bin")));
+  writeConstant("sysinit_code.blood", "SYSINIT_CODE", "boot/sysinit.asm", assemble("boot/sysinit.asm", join(DIST, "sysinit.bin")));
+  writeConstant("small_font.blood", "SMALL_FONT", "third_party/font8x8", buildSmallFont());
 
   assemble("boot/card.asm", join(DIST, "CARD.COM"));
 

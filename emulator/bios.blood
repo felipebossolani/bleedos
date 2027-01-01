@@ -12,6 +12,9 @@ const ROM_FAST_OUTPUT: u32 = 0xE110
 const ROM_NO_MOUSE: u32 = 0xE118
 const ROM_DRIVERS: u32 = 0xE120
 const ROM_RESET: u32 = 0xFFF0
+/// Letters of 8 by 8 dots, 00h to 7Fh, where every PC has them, and the rest for INT 1Fh.
+const ROM_LETTERS: u32 = 0xFA6E
+const ROM_MORE_LETTERS: u32 = 0xF000
 
 const VIDEO: u32 = 0xB8000
 const COLUMNS: u32 = 80
@@ -35,6 +38,8 @@ const BDA_PAGE_SIZE: u32 = 0x44C
 const BDA_CURSOR: u32 = 0x450
 const BDA_CURSOR_SHAPE: u32 = 0x460
 const BDA_CRTC: u32 = 0x463
+const BDA_CARD_CONTROL: u32 = 0x465
+const BDA_CARD_COLORS: u32 = 0x466
 const BDA_TICKS: u32 = 0x46C
 const BDA_MIDNIGHT: u32 = 0x470
 
@@ -210,13 +215,53 @@ priv fn keyboard_service(mut m: Machine) {
 
 // Screen
 
+/// What each BIOS mode writes in port 3D8h. Bit 0: 80 columns, 1: graphics, 2: no color, 4: 640 dots.
+const CONTROLS: [u8; 7] = [0x2C, 0x28, 0x2D, 0x29, 0x2A, 0x2E, 0x1E]
+
+priv fn mode_of(m: Machine) -> u32 { std.num.min(peek8(m, BDA_MODE), 6) }
+
+priv fn columns(m: Machine) -> u32 {
+    let mode = mode_of(m)
+    if mode < 2 || mode == 4 || mode == 5 { 40 } else { COLUMNS }
+}
+
+priv fn in_graphics(m: Machine) -> bool { mode_of(m) >= 4 }
+
+/// Mode 7 belongs to another card; whoever asks for it gets the 80 columns of this one.
+@overflow(wrap)
+priv fn set_mode(mut m: Machine, wanted: u32, clear: bool) {
+    let mode = if wanted > 6 { 3 } else { wanted }
+    poke8(mut m, BDA_MODE, mode)
+    let wide = columns(m)
+    poke16(mut m, BDA_COLUMNS, wide)
+    let page: u32 = if mode >= 4 { 0x4000 } else if wide == 40 { 0x800 } else { 0x1000 }
+    poke16(mut m, BDA_PAGE_SIZE, page)
+    m.card_control = CONTROLS[mode.to_u64()].to_u32()
+    m.card_colors = if mode == 6 { 0x3F } else { 0x30 }
+    remember_card(mut m)
+    m.cursor_shape = 0x0607
+    poke16(mut m, BDA_CURSOR_SHAPE, 0x0607)
+    set_cursor(mut m, 0, 0)
+    if !clear { return }
+    let blank: u32 = if mode >= 4 { 0 } else { 0x0720 }
+    for i: u32 in 0..0x2000 { poke16(mut m, VIDEO + i * 2, blank) }
+}
+
+priv fn remember_card(mut m: Machine) {
+    let control = m.card_control
+    let colors = m.card_colors
+    poke8(mut m, BDA_CARD_CONTROL, control)
+    poke8(mut m, BDA_CARD_COLORS, colors)
+}
+
 @overflow(wrap)
 priv fn cursor_offset(m: Machine) -> u32 {
-    peek8(m, BDA_CURSOR + 1) * COLUMNS + peek8(m, BDA_CURSOR)
+    peek8(m, BDA_CURSOR + 1) * columns(m) + peek8(m, BDA_CURSOR)
 }
 
 priv fn set_cursor_offset(mut m: Machine, at: u32) {
-    set_cursor(mut m, (at / COLUMNS) & 0xFF, at % COLUMNS)
+    let wide = columns(m)
+    set_cursor(mut m, (at / wide) & 0xFF, at % wide)
 }
 
 priv fn set_cursor(mut m: Machine, row: u32, column: u32) {
@@ -225,8 +270,83 @@ priv fn set_cursor(mut m: Machine, row: u32, column: u32) {
 }
 
 @overflow(wrap)
-priv fn cell(row: u32, column: u32) -> u32 {
-    VIDEO + (row * COLUMNS + column) * 2
+priv fn cell(m: Machine, row: u32, column: u32) -> u32 {
+    VIDEO + (row * columns(m) + column) * 2
+}
+
+/// Where a line of dots starts. Odd lines live in the second half of the memory.
+@overflow(wrap)
+priv fn dot_line(y: u32) -> u32 {
+    VIDEO + (y & 1) * 0x2000 + (y >> 1) * 80
+}
+
+/// Bytes that one character takes in a line of dots.
+priv fn letter_width(m: Machine) -> u32 { if mode_of(m) == 6 { 1 } else { 2 } }
+
+/// One line of a letter. Programs may bring their own letters from 80h up, in INT 1Fh.
+@overflow(wrap)
+priv fn letter_line(m: Machine, c: u32, line: u32) -> u32 {
+    if c < 128 { return peek8(m, ROM_BASE + ROM_LETTERS + c * 8 + line) }
+    read8(m, peek16(m, 0x1F * 4 + 2), peek16(m, 0x1F * 4) + (c - 128) * 8 + line)
+}
+
+/// Each bit becomes two, as the four color modes want.
+@overflow(wrap)
+priv fn widen(bits: u32) -> u32 {
+    let out: u32 = 0
+    for i: u32 in 0..8 {
+        if (bits & (0x80 >> i)) != 0 { out |= 0xC000 >> (i * 2) }
+    }
+    out
+}
+
+/// Draws a letter with dots. Bit 7 of the color mixes it with what is there.
+@overflow(wrap)
+priv fn draw_letter(mut m: Machine, row: u32, column: u32, c: u32, color: u32) {
+    let narrow = letter_width(m) == 1
+    let mix = (color & 0x80) != 0
+    for line: u32 in 0..8 {
+        let bits = letter_line(m, c, line)
+        let at = dot_line(row * 8 + line)
+        if narrow {
+            let dots = if mix { bits ^ peek8(m, at + column) } else { bits }
+            poke8(mut m, at + column, dots)
+        } else {
+            let wide = widen(bits) & ((color & 3) * 0x5555)
+            for half: u32 in 0..2 {
+                let place = at + column * 2 + half
+                let dots = if half == 0 { wide >> 8 } else { wide & 0xFF }
+                let result = if mix { dots ^ peek8(m, place) } else { dots }
+                poke8(mut m, place, result)
+            }
+        }
+    }
+}
+
+/// Finds which letter was drawn in a place, or 0.
+@overflow(wrap)
+priv fn read_letter(m: Machine, row: u32, column: u32) -> u32 {
+    let narrow = letter_width(m) == 1
+    let seen: u64 = 0
+    for line: u32 in 0..8 {
+        let at = dot_line(row * 8 + line)
+        let bits: u32 = 0
+        if narrow {
+            bits = peek8(m, at + column)
+        } else {
+            let pair = (peek8(m, at + column * 2) << 8) | peek8(m, at + column * 2 + 1)
+            for i: u32 in 0..8 {
+                if (pair & (0xC000 >> (i * 2))) != 0 { bits |= 0x80 >> i }
+            }
+        }
+        seen = (seen << 8) | bits.to_u64()
+    }
+    for c: u32 in 0..256 {
+        let letter: u64 = 0
+        for line: u32 in 0..8 { letter = (letter << 8) | letter_line(m, c, line).to_u64() }
+        if letter == seen { return c }
+    }
+    0
 }
 
 /// Scrolls a window. `lines` zero clears it.
@@ -235,33 +355,48 @@ priv fn scroll(mut m: Machine, up: bool, lines: u32, attribute: u32, corner: u32
     let top = corner >> 8
     let left = corner & 0xFF
     let bottom = std.num.min(end >> 8, ROWS - 1)
-    let right = std.num.min(end & 0xFF, COLUMNS - 1)
+    let right = std.num.min(end & 0xFF, columns(m) - 1)
     if top > bottom || left > right { return }
     let height = bottom - top + 1
     let count = if lines == 0 || lines > height { height } else { lines }
-    let blank = 0x20 | (attribute << 8)
+    let graphics = in_graphics(m)
+    let bytes = if graphics { letter_width(m) } else { 2 }
     for i in 0..height {
         let row = if up { top + i } else { bottom - i }
         let keep = i + count < height
         let from = if up { row + count } else { row - count }
-        for column in left..right + 1 {
-            let value = if keep { peek16(m, cell(from, column)) } else { blank }
-            poke16(mut m, cell(row, column), value)
+        if graphics {
+            for line: u32 in 0..8 {
+                let source = dot_line(from * 8 + line)
+                let target = dot_line(row * 8 + line)
+                for at in left * bytes..(right + 1) * bytes {
+                    let value = if keep { peek8(m, source + at) } else { attribute }
+                    poke8(mut m, target + at, value)
+                }
+            }
+        } else {
+            for column in left..right + 1 {
+                let value = if keep { peek16(m, cell(m, from, column)) } else { 0x20 | (attribute << 8) }
+                let at = cell(m, row, column)
+                poke16(mut m, at, value)
+            }
         }
     }
 }
 
 priv fn clear_screen(mut m: Machine) {
-    scroll(mut m, true, 0, NORMAL, 0, 0x184F)
+    let color = if in_graphics(m) { 0 } else { NORMAL }
+    scroll(mut m, true, 0, color, 0, 0x184F)
     set_cursor(mut m, 0, 0)
 }
 
-/// Prints one character the way a terminal does.
+/// Prints one character the way a terminal does. `color` counts only in graphics.
 @overflow(wrap)
-priv fn teletype(mut m: Machine, c: u32) {
+priv fn teletype_color(mut m: Machine, c: u32, color: u32) {
     m.idle_polls = 0
     let row = peek8(m, BDA_CURSOR + 1)
     let column = peek8(m, BDA_CURSOR)
+    let graphics = in_graphics(m)
     match c {
         7 => {
             emit(mut m, EVENT_BEEP, 1, 0)
@@ -271,16 +406,21 @@ priv fn teletype(mut m: Machine, c: u32) {
         10 => row += 1
         13 => column = 0
         _ => {
-            poke8(mut m, cell(row, column), c)
+            if graphics {
+                draw_letter(mut m, row, column, c, color)
+            } else {
+                let at = cell(m, row, column)
+                poke8(mut m, at, c)
+            }
             column += 1
-            if column >= COLUMNS {
+            if column >= columns(m) {
                 column = 0
                 row += 1
             }
         }
     }
     if row >= ROWS {
-        let attribute = peek8(m, cell(ROWS - 1, 0) + 1)
+        let attribute = if graphics { 0 } else { peek8(m, cell(m, ROWS - 1, 0) + 1) }
         scroll(mut m, true, 1, attribute, 0, 0x184F)
         row = ROWS - 1
     }
@@ -288,8 +428,27 @@ priv fn teletype(mut m: Machine, c: u32) {
     m.cost += 400
 }
 
+priv fn teletype(mut m: Machine, c: u32) { teletype_color(mut m, c, NORMAL) }
+
 priv fn print(mut m: Machine, text: [u8]) {
     for c in text { teletype(mut m, c.to_u32()) }
+}
+
+/// Reads or writes one dot. Answers the color that was there.
+@overflow(wrap)
+priv fn dot(mut m: Machine, x: u32, y: u32, color: u32, write: bool) -> u32 {
+    let narrow = letter_width(m) == 1
+    if y >= 200 || x >= (if narrow { 640 } else { 320 }) { return 0 }
+    let at = dot_line(y) + (if narrow { x >> 3 } else { x >> 2 })
+    let shift = if narrow { 7 - (x & 7) } else { 6 - (x & 3) * 2 }
+    let mask: u32 = if narrow { 1 } else { 3 }
+    let before = peek8(m, at)
+    let old = (before >> shift) & mask
+    if write {
+        let new = if (color & 0x80) != 0 { old ^ (color & mask) } else { color & mask }
+        poke8(mut m, at, (before & ~(mask << shift)) | (new << shift))
+    }
+    old
 }
 
 @overflow(wrap)
@@ -297,9 +456,9 @@ priv fn video_service(mut m: Machine) {
     let al = m.regs[AX] & 0xFF
     let row = peek8(m, BDA_CURSOR + 1)
     let column = peek8(m, BDA_CURSOR)
+    let graphics = in_graphics(m)
     match m.regs[AX] >> 8 {
-        // Every mode request gives the 80x25 text mode, the only one here.
-        0 => clear_screen(mut m)
+        0 => set_mode(mut m, al & 0x7F, (al & 0x80) == 0)
         1 => {
             m.cursor_shape = m.regs[CX]
             let shape = m.regs[CX]
@@ -307,7 +466,8 @@ priv fn video_service(mut m: Machine) {
         }
         2 => {
             let to = m.regs[DX]
-            set_cursor(mut m, std.num.min(to >> 8, ROWS - 1), std.num.min(to & 0xFF, COLUMNS - 1))
+            let last = columns(m) - 1
+            set_cursor(mut m, std.num.min(to >> 8, ROWS - 1), std.num.min(to & 0xFF, last))
         }
         3 => {
             m.regs[DX] = (row << 8) | column
@@ -320,20 +480,51 @@ priv fn video_service(mut m: Machine) {
             let end = m.regs[DX]
             scroll(mut m, up, al, attribute, corner, end)
         }
-        8 => m.regs[AX] = peek16(m, cell(row, column))
+        8 => m.regs[AX] = if graphics { read_letter(m, row, column) } else { peek16(m, cell(m, row, column)) }
         9 | 10 => {
             let with_attribute = (m.regs[AX] >> 8) == 9
             let attribute = m.regs[BX] & 0xFF
-            let at = cell(row, column)
-            let count = std.num.min(m.regs[CX], COLUMNS * ROWS - cursor_offset(m))
-            for i in 0..count {
-                poke8(mut m, at + i * 2, al)
-                if with_attribute { poke8(mut m, at + i * 2 + 1, attribute) }
+            let count = std.num.min(m.regs[CX], columns(m) * ROWS - cursor_offset(m))
+            if graphics {
+                for i in 0..count {
+                    let place = column + i
+                    let wide = columns(m)
+                    draw_letter(mut m, row + place / wide, place % wide, al, attribute)
+                }
+            } else {
+                let at = cell(m, row, column)
+                for i in 0..count {
+                    poke8(mut m, at + i * 2, al)
+                    if with_attribute { poke8(mut m, at + i * 2 + 1, attribute) }
+                }
             }
         }
-        14 => teletype(mut m, al)
+        11 => {
+            let value = m.regs[BX] & 0xFF
+            if (m.regs[BX] >> 8) == 0 {
+                m.card_colors = (m.card_colors & 0xE0) | (value & 0x1F)
+            } else {
+                m.card_colors = (m.card_colors & 0xDF) | ((value & 1) << 5)
+            }
+            remember_card(mut m)
+        }
+        12 => if graphics {
+            let x = m.regs[CX]
+            let y = m.regs[DX]
+            let _ = dot(mut m, x, y, al, true)
+        }
+        13 => if graphics {
+            let x = m.regs[CX]
+            let y = m.regs[DX]
+            let color = dot(mut m, x, y, 0, false)
+            m.regs[AX] = (m.regs[AX] & 0xFF00) | color
+        }
+        14 => {
+            let color = m.regs[BX] & 0xFF
+            teletype_color(mut m, al, color)
+        }
         15 => {
-            m.regs[AX] = (COLUMNS << 8) | 3
+            m.regs[AX] = (columns(m) << 8) | mode_of(m)
             m.regs[BX] = m.regs[BX] & 0x00FF
         }
         _ => {}

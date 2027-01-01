@@ -1,26 +1,21 @@
-// A picture of the 80x25 text screen, as a PNG with 256 shades of green.
+// A picture of the screen, as a PNG with 256 shades of green.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { deflateSync } from "node:zlib";
-import { shades } from "../web/js/screen.js";
+import { HEIGHT, WIDTH, paint } from "../web/js/picture.js";
 import { ROOT } from "./build.mjs";
 
 const font = readFileSync(join(ROOT, "dist/font.bin"));
-const [WIDTH, HEIGHT] = [640, 400];
 const [GLASS, TEXT, BRIGHT] = [[11, 18, 13], [71, 215, 102], [168, 255, 184]];
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 const PALETTE = Buffer.from(Array.from({ length: 256 }, (_, i) => (i < 208 ? mix(GLASS, TEXT, i / 208) : mix(TEXT, BRIGHT, (i - 208) / 47))).flat());
 
 /** From the glass to a full bright dot. */
-export function png(cells) {
+export function png(page) {
+  const pixels = new Uint8Array(WIDTH * HEIGHT);
+  paint(pixels, page, font);
   const rows = Buffer.alloc(HEIGHT * (1 + WIDTH));
-  for (let y = 0; y < HEIGHT; y++) {
-    for (let x = 0; x < WIDTH; x++) {
-      const cell = (((y / 16) | 0) * 80 + ((x / 8) | 0)) * 2;
-      const [ink, paper] = shades(cells[cell + 1]);
-      rows[y * (1 + WIDTH) + 1 + x] = font[cells[cell] * 16 + (y % 16)] & (0x80 >> (x % 8)) ? ink : paper;
-    }
-  }
+  for (let y = 0; y < HEIGHT; y++) rows.set(pixels.subarray(y * WIDTH, (y + 1) * WIDTH), y * (1 + WIDTH) + 1);
   const chunk = (name, data) => {
     const body = Buffer.concat([Buffer.from(name), data]);
     const [size, sum] = [Buffer.alloc(4), Buffer.alloc(4)];

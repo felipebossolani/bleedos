@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { CLOCK, Pc, bootedPc, dosFiles } from "./pc.mjs";
 import { buildBlankDisk } from "../web/js/disks.js";
 import { keyFor } from "../web/js/keys.js";
-import { shades } from "../web/js/screen.js";
+import { shades } from "../web/js/picture.js";
 
 const BOOT_SCREEN = `BleeDOS PC  ROM BIOS 1.0
 

@@ -48,7 +48,7 @@ for (const item of LIBRARY) {
     if (line) pc.core.key(keyFor("Enter"));
     pc.runFor(seconds);
   }
-  const picture = png(pc.core.screen());
+  const picture = png(pc.core.picture());
   writeFileSync(join(ROOT, `web/img/catalog/${item.id}.png`), picture);
   console.log(`${item.id}: ${picture.length} bytes`);
 }

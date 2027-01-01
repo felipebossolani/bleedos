@@ -182,6 +182,8 @@ priv fn port_out(mut m: Machine, port: u32, value: u32) {
             if ((before ^ value) & 3) != 0 { speaker_changed(mut m) }
         }
         0x3D4 => m.crtc_index = value & 31
+        0x3D8 => m.card_control = value
+        0x3D9 => m.card_colors = value
         0x3D5 => {
             let at = cursor_offset(m)
             match m.crtc_index {

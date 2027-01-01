@@ -13,6 +13,7 @@ Package {
             "machine_waiting"
             "machine_key_waits"
             "machine_cursor"
+            "machine_card"
             "machine_time"
             "machine_events"
             "machine_memory_map"

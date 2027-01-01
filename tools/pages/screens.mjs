@@ -59,7 +59,7 @@ for (const { slug, command, disk } of PLAYS) {
     if (typeof step === "string") pc.core.key(keyFor("Enter"));
     pc.runFor(1.5);
   }
-  writeFileSync(join(folder, `${slug}.png`), png(pc.core.screen()));
+  writeFileSync(join(folder, `${slug}.png`), png(pc.core.picture()));
   screens[slug] = pc.screen().split("\n").map((l) => l.trimEnd()).join("\n").replace(/^\n+/, "");
 }
 writeFileSync(join(ROOT, "tools/pages/screens.json"), JSON.stringify(screens, null, 1) + "\n");

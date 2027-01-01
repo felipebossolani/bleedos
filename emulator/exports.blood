@@ -74,6 +74,10 @@ pub fn machine_cursor(m: Machine) -> u32 {
     cursor_offset(m) | (m.cursor_shape << 16)
 }
 
+/// How the color card is set: control in bits 0 to 7, colors in bits 8 to 15.
+@export("machine_card")
+pub fn machine_card(m: Machine) -> u32 { m.card_control | (m.card_colors << 8) }
+
 /// Timer counts since power on, 1193182 per second.
 @export("machine_time")
 pub fn machine_time(m: Machine) -> u32 { m.now }

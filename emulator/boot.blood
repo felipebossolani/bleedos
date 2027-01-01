@@ -73,7 +73,6 @@ priv fn power_on(mut m: Machine) {
     m.regs[SP] = 0x7C00
     m.boot_phase = BOOT_START
     m.boot_step = 0
-    clear_screen(mut m)
 }
 
 @overflow(wrap)
@@ -102,6 +101,10 @@ priv fn write_rom(mut m: Machine) {
         poke8(mut m, ROM_BASE + at + 1, CALL_STRATEGY + n)
     }
     rom_code(mut m, ROM_RESET, b"\x0F\xF0")
+    for i: u32 in 0..1024 {
+        poke8(mut m, ROM_BASE + ROM_LETTERS + i, SMALL_FONT[i.to_u64()].to_u32())
+        poke8(mut m, ROM_BASE + ROM_MORE_LETTERS + i, SMALL_FONT[(i + 1024).to_u64()].to_u32())
+    }
 }
 
 @overflow(wrap)
@@ -114,16 +117,14 @@ priv fn vector(mut m: Machine, n: u32, offset: u32) {
 priv fn write_vectors(mut m: Machine) {
     for n: u32 in 0..32 { vector(mut m, n, ROM_STUBS + n * 4) }
     vector(mut m, 0x08, ROM_TIMER)
+    vector(mut m, 0x1F, ROM_MORE_LETTERS)
     vector(mut m, 0x29, ROM_FAST_OUTPUT)
     vector(mut m, 0x33, ROM_NO_MOUSE)
     poke16(mut m, BDA_EQUIPMENT, EQUIPMENT)
     poke16(mut m, BDA_MEMORY, MEMORY_KB)
     poke16(mut m, BDA_KEY_HEAD, BDA_KEY_START)
     poke16(mut m, BDA_KEY_TAIL, BDA_KEY_START)
-    poke8(mut m, BDA_MODE, 3)
-    poke16(mut m, BDA_COLUMNS, COLUMNS)
-    poke16(mut m, BDA_PAGE_SIZE, 0x1000)
-    poke16(mut m, BDA_CURSOR_SHAPE, 0x0607)
+    set_mode(mut m, 3, true)
     poke16(mut m, BDA_CRTC, 0x3D4)
     let ticks = m.clock_ticks
     set_ticks(mut m, ticks)

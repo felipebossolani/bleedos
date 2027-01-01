@@ -4,8 +4,8 @@ import { join } from "node:path";
 import { ROOT } from "../tools/build.mjs";
 import { Core } from "../web/js/core.js";
 import { CARD_PROGRAM, DOS_FILES, buildCardDisk, buildSystemDisk } from "../web/js/disks.js";
-import { decode850 } from "../web/js/codepage.js";
 import { keyFor } from "../web/js/keys.js";
+import { rowsOf } from "../web/js/text-screen.js";
 
 export const CLOCK = new Date(1985, 6, 13, 12, 0, 0);
 export const ABOUT = ["Até já, coração!", "", "https://example.com/x"];
@@ -77,14 +77,7 @@ export class Pc {
   }
 
   lines() {
-    const cells = this.core.screen();
-    const rows = [];
-    for (let y = 0; y < 25; y++) {
-      const row = [];
-      for (let x = 0; x < 80; x++) row.push(cells[(y * 80 + x) * 2]);
-      rows.push(decode850(row).replace(/\0/g, " ").trimEnd());
-    }
-    return rows;
+    return rowsOf(this.core.picture());
   }
 
   screen() {

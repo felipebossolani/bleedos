@@ -96,6 +96,9 @@ pub struct Machine {
     packet: u32
     crtc_index: u32
     cursor_shape: u32
+    /// The two registers of the color card: 3D8h says how to read the memory, 3D9h which colors to use.
+    card_control: u32
+    card_colors: u32
 
     // Events for the host: kind, value, value, time.
     events: [u32; 1024]
