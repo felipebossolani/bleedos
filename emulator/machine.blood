@@ -59,6 +59,8 @@ pub struct Machine {
     key_head: u32
     key_tail: u32
     key_extra: u32
+    /// The key that the last keyboard interrupt brought, until the BIOS reads it.
+    key_now: u32
     last_scan: u32
     last_poll: u32
     idle_polls: u32

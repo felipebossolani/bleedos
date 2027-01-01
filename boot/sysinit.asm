@@ -7,6 +7,8 @@
 
 DOS_SEGMENT     equ     0100h
 MEMORY_TOP      equ     0A000h          ; 640 KB in paragraphs
+ROM_SEGMENT     equ     0F000h
+ROM_NOBODY      equ     0E118h          ; as in emulator/bios.blood
 
 ; Fields of the DOS variables that the kernel returns in ES:DI.
 VARS_FILES      equ     4
@@ -42,6 +44,16 @@ start:
         mov     word [buffer + 4], 00FFh        ; free, no drive
         mov     word [es:di + VARS_BUFFERS], buffer
         mov     [es:di + VARS_BUFFERS + 2], cs
+
+        ; DOS 2 clears INT 2Fh, and programs made for DOS 3 call it without
+        ; looking. Point it at the IRET that the ROM keeps for that.
+        push    ds
+        mov     dx, ROM_SEGMENT
+        mov     ds, dx
+        mov     dx, ROM_NOBODY
+        mov     ax, 252Fh
+        int     21h
+        pop     ds
 
         mov     bx, [first_program]
         mov     ah, 50h                 ; current program = first program

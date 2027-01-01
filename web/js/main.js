@@ -12,6 +12,7 @@ import { Pc } from "./pc.js";
 import { findPlay } from "./plays.js";
 import { PHOSPHORS, Screen } from "./screen.js";
 import { Sound } from "./sound.js";
+import { RELEASED } from "./keys.js";
 import { isGraphics } from "./picture.js";
 import { errorPage, memoryMapPage, rowsOf } from "./text-screen.js";
 
@@ -454,6 +455,7 @@ const keyboard = new Keyboard(field, $("extra-keys"), {
   send(code) {
     if (!pc?.on) return;
     const letter = code & 0xff;
+    if (code & RELEASED) return pc.key(code);
     if (letter === 8) typed = typed.slice(0, -1);
     else if (letter !== 13) typed += letter > 31 ? String.fromCharCode(letter) : "";
     else {

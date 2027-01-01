@@ -16,6 +16,9 @@ const NAMED = {
   ArrowDown: [0x50, 0],
   ArrowLeft: [0x4b, 0],
   ArrowRight: [0x4d, 0],
+  Control: [0x1d, 0],
+  Shift: [0x2a, 0],
+  Alt: [0x38, 0],
 };
 for (let i = 1; i <= 10; i++) NAMED[`F${i}`] = [0x3a + i, 0];
 
@@ -40,6 +43,9 @@ const CONTROL = 0x04;
 const ALT = 0x08;
 
 const pack = (scan, character, state) => (state << 16) | (scan << 8) | character;
+
+/** Added to a packed key when the finger leaves it. */
+export const RELEASED = 1 << 24;
 
 /** Returns the packed key, or null when a PC of the time had no such key. */
 export function keyFor(name, { ctrl = false, shift = false, alt = false } = {}) {

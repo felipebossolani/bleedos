@@ -46,7 +46,8 @@ pub fn machine_skip_boot(mut m: Machine) {
 }
 
 /// Queues a key: scan code in bits 8 to 15, character in bits 0 to 7, shift
-/// state above. Answers 0 when the queue is full.
+/// state in bits 16 to 23. Bit 24 means that the key was released. Answers 0 when
+/// the queue is full.
 @export("machine_key")
 @overflow(wrap)
 pub fn machine_key(mut m: Machine, key: u32) -> u32 {

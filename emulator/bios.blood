@@ -9,7 +9,7 @@ const ROM_BASE: u32 = 0xF0000
 const ROM_STUBS: u32 = 0xE000
 const ROM_TIMER: u32 = 0xE100
 const ROM_FAST_OUTPUT: u32 = 0xE110
-const ROM_NO_MOUSE: u32 = 0xE118
+const ROM_NOBODY: u32 = 0xE118
 const ROM_DRIVERS: u32 = 0xE120
 const ROM_RESET: u32 = 0xFFF0
 /// Letters of 8 by 8 dots, 00h to 7Fh, where every PC has them, and the rest for INT 1Fh.
@@ -26,6 +26,8 @@ const BDA_EQUIPMENT: u32 = 0x410
 const BDA_MEMORY: u32 = 0x413
 /// Ctrl+C as the page sends it: scan code of C, character 3.
 const KEY_CONTROL_C: u32 = 0x2E03
+
+const KEY_RELEASED: u32 = 0x1000000
 
 const BDA_SHIFT: u32 = 0x417
 const BDA_KEY_HEAD: u32 = 0x41A
@@ -138,26 +140,36 @@ priv fn clock_service(mut m: Machine) {
 
 // Keyboard
 
+/// Ctrl, the two Shifts and Alt: they change other keys and are not characters.
+priv fn is_modifier(key: u32) -> bool {
+    match key & 0xFFFF {
+        0x1D00 | 0x2A00 | 0x3600 | 0x3800 => true
+        _ => false
+    }
+}
+
+@overflow(wrap)
+priv fn store_key(mut m: Machine, key: u32) {
+    let tail = peek16(m, BDA_KEY_TAIL)
+    let next = if tail + 2 >= BDA_KEY_END { BDA_KEY_START } else { tail + 2 }
+    if next == peek16(m, BDA_KEY_HEAD) {
+        emit(mut m, EVENT_BEEP, 0, 0)
+    } else {
+        poke16(mut m, 0x400 + tail, key)
+        poke16(mut m, BDA_KEY_TAIL, next)
+    }
+}
+
 /// Moves one key from the host queue to the BIOS buffer.
 /// Keyboards of today have no Break key, so Ctrl+C is also Ctrl+Break: INT 1Bh.
 @overflow(wrap)
 priv fn keyboard_interrupt(mut m: Machine) {
-    let stop = false
-    if m.key_head != m.key_tail {
-        let key = m.keys[(m.key_tail & 31).to_u64()]
-        m.key_tail = (m.key_tail + 1) & 31
-        m.last_scan = (key >> 8) & 0xFF
-        stop = (key & 0xFFFF) == KEY_CONTROL_C
-        poke8(mut m, BDA_SHIFT, key >> 16)
-        let tail = peek16(m, BDA_KEY_TAIL)
-        let next = if tail + 2 >= BDA_KEY_END { BDA_KEY_START } else { tail + 2 }
-        if next == peek16(m, BDA_KEY_HEAD) {
-            emit(mut m, EVENT_BEEP, 0, 0)
-        } else {
-            poke16(mut m, 0x400 + tail, key & 0xFFFF)
-            poke16(mut m, BDA_KEY_TAIL, next)
-        }
-        if m.key_head != m.key_tail { m.irq_request |= 2 }
+    let key = m.key_now
+    let stop = (key & 0xFFFF) == KEY_CONTROL_C && (key & KEY_RELEASED) == 0
+    if key != 0 {
+        m.key_now = 0
+        poke8(mut m, BDA_SHIFT, (key >> 16) & 0xFF)
+        if (key & KEY_RELEASED) == 0 && !is_modifier(key) { store_key(mut m, key & 0xFFFF) }
     }
     end_of_interrupt(mut m)
     // The handler returns to the IRET that follows this call.

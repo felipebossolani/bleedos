@@ -1,4 +1,4 @@
-// The color card: programs draw through the BIOS, and the dots end where a real card keeps them.
+// Programs that talk to the color card and to the keyboard the way games do.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { HEIGHT, WIDTH, columnsOf, isGraphics, paint } from "../web/js/picture.js";
+import { RELEASED, keyFor } from "../web/js/keys.js";
 import { rowsOf } from "../web/js/text-screen.js";
 import { bootedPc } from "./pc.mjs";
 
@@ -23,14 +24,15 @@ function assemble(source) {
 }
 
 /** Runs a small program from drive B and stops when it waits for a key. */
-async function run(source) {
+async function run(source, waits = true) {
   const pc = await bootedPc({ speed: 4 });
   pc.core.insertDisk(1);
   pc.core.formatDisk(1);
   pc.core.addFile(1, "A.COM", assemble(source));
   for (const c of "B:A") pc.press(c);
-  pc.press("Enter");
-  return pc;
+  if (waits) return pc.press("Enter");
+  pc.core.key(keyFor("Enter"));
+  return pc.runFor(2);
 }
 const bios = (...registers) => registers.map(([r, v]) => `mov ${r},${v}`).join("\n") + "\nint 0x10\n";
 
@@ -75,4 +77,69 @@ test("Should_ComeBackToText_When_TheProgramSetsMode3", async () => {
   assert.equal(pc.screen(), "A");
   pc.press("Enter");
   assert.match(pc.screen(), /A>$/);
+});
+
+test("Should_SeeEachKeyGoDownAndUp_When_AProgramReadsThePort", async () => {
+  // Takes INT 9 from the BIOS and prints the codes of port 60h: letters A to P, two for each code.
+  const pc = await run(`
+    mov ax,0x3509
+    int 0x21
+    mov [old],bx
+    mov [old+2],es
+    mov ax,0x2509
+    mov dx,handler
+    int 0x21
+    wait_: cmp byte [count],4
+    jb wait_
+    push ds
+    lds dx,[old]
+    mov ax,0x2509
+    int 0x21
+    pop ds
+    mov ah,9
+    mov dx,codes
+    int 0x21
+    jmp end
+    handler: push ax
+    push bx
+    push ds
+    push cs
+    pop ds
+    in al,0x60
+    mov bl,[count]
+    xor bh,bh
+    shl bx,1
+    mov ah,al
+    and ah,15
+    mov cl,4
+    shr al,cl
+    add ax,0x4141
+    mov [codes+bx],ax
+    inc byte [count]
+    mov al,0x20
+    out 0x20,al
+    pop ds
+    pop bx
+    pop ax
+    iret
+    old: dd 0
+    count: db 0
+    codes: db "        $"
+    end:`, false);
+  for (const key of ["ArrowLeft", "Shift"]) {
+    pc.core.key(keyFor(key));
+    pc.core.key(keyFor(key) | RELEASED);
+  }
+  pc.runFor(1);
+  // 4Bh, CBh, 2Ah and AAh.
+  assert.match(pc.screen(), /ELMLCKKK/);
+});
+
+test("Should_TypeNothing_When_OnlyShiftGoesDownOrAKeyGoesUp", async () => {
+  const pc = await bootedPc({ speed: 4 });
+  const before = pc.screen();
+  pc.core.key(keyFor("Shift"));
+  pc.core.key(keyFor("a") | RELEASED);
+  pc.runFor(1);
+  assert.equal(pc.screen(), before);
 });

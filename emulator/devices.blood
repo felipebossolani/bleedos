@@ -70,6 +70,18 @@ priv fn irq_waiting(m: Machine) -> u32 {
     request & ~m.irq_mask
 }
 
+/// The keyboard puts one key in port 60h per interrupt. Programs may read it there, before the BIOS.
+@overflow(wrap)
+priv fn next_key(mut m: Machine) {
+    if m.key_head != m.key_tail {
+        let key = m.keys[(m.key_tail & 31).to_u64()]
+        m.key_tail = (m.key_tail + 1) & 31
+        m.key_now = key
+        m.last_scan = ((key >> 8) & 0x7F) | (if (key & KEY_RELEASED) != 0 { 0x80 } else { 0 })
+    }
+    if m.key_head == m.key_tail { m.irq_request &= ~2 }
+}
+
 @overflow(wrap)
 priv fn accept_irq(mut m: Machine) -> bool {
     let waiting = irq_waiting(m)
@@ -81,6 +93,8 @@ priv fn accept_irq(mut m: Machine) -> bool {
             m.irq_service |= bit
             if line == 0 {
                 m.ticks_pending -= 1
+            } else if line == 1 {
+                next_key(mut m)
             } else {
                 m.irq_request &= ~bit
             }
