@@ -1,6 +1,7 @@
 // Text pages that JavaScript draws on the CRT: the memory map and disk errors.
 import { code850, decode850 } from "./codepage.js";
 import { t } from "./i18n.js";
+import { TEXT_CARD, columnsOf, isGraphics } from "./picture.js";
 
 export const COLUMNS = 80;
 const NORMAL = 7;
@@ -51,7 +52,7 @@ const LEFT = 8;
 const TOP = 3;
 
 /** `live` is the DOS screen: its current line is shown at the bottom. */
-export function memoryMapPage(blocks, free, live, cursor) {
+export function memoryMapPage(blocks, free, { cells: live, card = TEXT_CARD, cursor }) {
   const page = new Page();
   page.frame(0, 0, 79, 24);
   const title = ` BleeDOS  ${t("map.title")} `;
@@ -77,11 +78,13 @@ export function memoryMapPage(blocks, free, live, cursor) {
   page.write(LEFT, 19, t("map.largest", { size: Math.floor(free / 1024) }), BRIGHT);
   page.write(LEFT, 20, t("map.close"));
   for (let x = 1; x < 79; x++) page.put(x, 21, 0xc4);
-  const row = Math.min(24, Math.floor(cursor.offset / COLUMNS));
-  for (let x = 0; x < 76; x++) {
-    page.put(2 + x, 22, live[(row * COLUMNS + x) * 2] || 32, live[(row * COLUMNS + x) * 2 + 1] || NORMAL);
+  const wide = columnsOf(card);
+  const row = Math.min(24, Math.floor(cursor.offset / wide));
+  // The line being typed, if there is text to show.
+  for (let x = 0; x < Math.min(76, wide) && !isGraphics(card); x++) {
+    page.put(2 + x, 22, live[(row * wide + x) * 2] || 32, live[(row * wide + x) * 2 + 1] || NORMAL);
   }
-  const column = Math.min(75, cursor.offset % COLUMNS);
+  const column = Math.min(75, cursor.offset % wide);
   return { cells: page.cells, cursor: { offset: 22 * COLUMNS + 2 + column, start: 6, end: 7 } };
 }
 
@@ -95,11 +98,14 @@ export function errorPage(reason) {
   return { cells: page.cells, cursor: { offset: 7 * COLUMNS + 2, start: 6, end: 7 } };
 }
 
-export function rowsOf(cells) {
+/** The text on the screen. In graphics there is none. */
+export function rowsOf({ cells, card = TEXT_CARD }) {
+  if (isGraphics(card)) return Array(25).fill("");
+  const wide = columnsOf(card);
   const rows = [];
   for (let y = 0; y < 25; y++) {
     const codes = [];
-    for (let x = 0; x < COLUMNS; x++) codes.push(cells[(y * COLUMNS + x) * 2] || 32);
+    for (let x = 0; x < wide; x++) codes.push(cells[(y * wide + x) * 2] || 32);
     rows.push(decode850(codes).trimEnd());
   }
   return rows;

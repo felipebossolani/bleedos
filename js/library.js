@@ -5,6 +5,7 @@
 import { BASIC_DISKS, basicMenu } from "./basic-games.js";
 
 const FROTZ = "frotz/FROTZ.EXE";
+const FROTZ_PROGRAM = { name: "Frotz", license: "GPL-2.0", text: "frotz/LICENSE", source: "frotz/SOURCES.ZIP" };
 const SHELF = "library";
 
 const zork = (number, title, year, text) => ({
@@ -21,7 +22,7 @@ const zork = (number, title, year, text) => ({
   commands: [`ZORK${number}`],
   programs: [
     { name: "Zork", license: "MIT", text: "zork/LICENSE", source: `https://github.com/historicalsource/zork${number}` },
-    { name: "Frotz", license: "GPL-2.0", text: "frotz/LICENSE", source: "frotz/SOURCES.ZIP" },
+    FROTZ_PROGRAM,
   ],
 });
 
@@ -85,10 +86,45 @@ const HELLO = [
   'text:   db "Hello from 1985!",13,10,"$"',
 ];
 
+/** Something to edit, search and pack. */
+const FOX = ["The quick brown fox", "jumps over", "the lazy dog.", "", "Written on a floppy in 1985."];
+
 export const LIBRARY = [
   zork(1, "The Great Underground Empire", "1980", "library.zork_i"),
   zork(2, "The Wizard of Frobozz", "1981", "library.zork_ii"),
   zork(3, "The Dungeon Master", "1982", "library.zork_iii"),
+  {
+    id: "tales",
+    label: "Short Tales",
+    title: "Haunted House, Madman, The Tic Tac Story",
+    maker: "C. Schweda, F. Ramsberg, schef",
+    year: "2021-2026",
+    genre: "library.adventure",
+    color: "cream",
+    text: "library.tales",
+    files: [FROTZ, "haunted/HAUNTED.Z5", "madman/MADMAN.Z3", "tictac/TICTAC.Z3"],
+    batch: { "HAUNTED.BAT": ["FROTZ HAUNTED.Z5"], "MADMAN.BAT": ["FROTZ MADMAN.Z3"], "TICTAC.BAT": ["FROTZ TICTAC.Z3"] },
+    commands: ["HAUNTED", "MADMAN", "TICTAC"],
+    programs: [
+      { name: "Haunted House", license: "MIT", text: "haunted/LICENSE", source: "https://github.com/cschweda/i6-haunted-house" },
+      { name: "Madman", license: "MIT", text: "madman/LICENSE", source: "https://github.com/fredrikr/madman" },
+      { name: "The Tic Tac Story", license: "Unlicense", text: "tictac/LICENSE", source: "https://github.com/schef/if_a_tic_tac_story" },
+      FROTZ_PROGRAM,
+    ],
+  },
+  {
+    id: "trono",
+    label: "El Trono",
+    title: "El Trono de Inglaterra",
+    maker: "Baltasar García Perez-Schofield",
+    genre: "library.spanish",
+    color: "red",
+    text: "library.trono",
+    files: [FROTZ, "trono/TRONO.Z5"],
+    batch: { "TRONO.BAT": ["FROTZ TRONO.Z5"] },
+    commands: ["TRONO"],
+    programs: [{ name: "El Trono de Inglaterra", license: "MIT", text: "trono/LICENSE", source: "https://github.com/Baltasarq/Trono" }, FROTZ_PROGRAM],
+  },
   {
     id: "kroz",
     label: "Kroz",
@@ -101,6 +137,19 @@ export const LIBRARY = [
     files: ["CAVERNS", "DUNGEONS", "KINGDOM"].flatMap((name) => ["COM", "000", "DAT"].map((e) => `kroz/${name}.${e}`)),
     commands: ["KINGDOM", "CAVERNS", "DUNGEONS"],
     programs: [{ name: "Kroz", license: "GPL", text: "kroz/LICENSE", source: "kroz/SOURCES.ZIP" }],
+  },
+  {
+    id: "tanks",
+    label: "Tanks",
+    title: "XT Battle City",
+    maker: "BurimBasic",
+    year: "2026",
+    genre: "library.cga",
+    color: "green",
+    text: "library.tanks",
+    files: ["tanks/TANKS.COM"],
+    commands: ["TANKS"],
+    programs: [{ name: "XT Battle City", license: "MIT", text: "tanks/LICENSE", source: "https://github.com/BurimBasic/xt-battle-city" }],
   },
   {
     id: "zzt",
@@ -162,6 +211,19 @@ export const LIBRARY = [
     commands: ["SOKOBAN", "SPACEJOC", "GOMOKU", "PIPE", "FLOOD", "HANOIS", "PATIENCE", "BOWLING", "CYATHZEE", "PEGLEAP", "LIFE"],
     programs: [{ name: "7iles", license: "MIT", text: "7iles/LICENSE", source: "https://github.com/gladir/7iles" }],
   },
+  {
+    id: "arcade",
+    label: "7iles Arcade",
+    title: "Sept jeux de plus",
+    maker: "Sylvain Maltais, Goupil Brother",
+    year: "2021",
+    genre: "library.french",
+    color: "yellow",
+    text: "library.arcade",
+    files: ["FROGGER", "BREAKOUT", "CENTIPED", "TILT", "DRAIN", "TTT", "ANAGRAM"].map((f) => `7iles/${f}.EXE`),
+    commands: ["FROGGER", "BREAKOUT", "CENTIPED", "TILT", "DRAIN", "TTT", "ANAGRAM"],
+    programs: [{ name: "7iles", license: "MIT", text: "7iles/LICENSE", source: "https://github.com/gladir/7iles" }],
+  },
   book("space", "Space & War", "blue"),
   book("casino", "Casino", "red"),
   book("sports", "Sports", "green"),
@@ -179,6 +241,22 @@ export const LIBRARY = [
     files: ["gwbasic/GWBASIC.EXE"],
     commands: ["GWBASIC"],
     programs: [GWBASIC],
+  },
+  {
+    id: "languages",
+    label: "Forth & Tiny",
+    title: "volksFORTH, bootBASIC, bootLogo",
+    maker: "Forth Gesellschaft, Oscar Toledo G.",
+    genre: "library.language",
+    color: "orange",
+    text: "library.languages",
+    files: ["volksforth/V4TH.COM", "boottiny/BOOTBAS.COM", "boottiny/BOOTLOGO.COM"],
+    commands: ["V4TH", "BOOTBAS", "BOOTLOGO"],
+    programs: [
+      { name: "volksFORTH", license: "BSD-2-Clause", text: "volksforth/LICENSE", source: "https://github.com/forth-ev/VolksForth" },
+      { name: "bootBASIC", license: "BSD-2-Clause", text: "boottiny/LICENSE", source: "https://github.com/nanochess/bootBASIC" },
+      { name: "bootLogo", license: "BSD-2-Clause", text: "boottiny/BOOTLOGO.TXT", source: "https://github.com/nanochess/bootLogo" },
+    ],
   },
   {
     id: "masm",
@@ -210,6 +288,44 @@ export const LIBRARY = [
       { name: "TinyASM", license: "BSD-2-Clause", text: "tinyasm/LICENSE", source: "https://github.com/nanochess/tinyasm" },
       { name: "uHex", license: "BSD-2-Clause", text: "uhex/LICENSE", source: "https://uhex.sourceforge.net" },
       { name: "rcal", license: "MIT", text: "rcal/LICENSE", source: "https://rcal.sourceforge.net" },
+    ],
+  },
+  {
+    id: "files",
+    label: "Files",
+    title: "EDIT, HEXED, ARJ, GZIP",
+    maker: "Shaun Raven, C. R. Evans, ARJ Software, J. Gailly",
+    genre: "library.workshop",
+    color: "blue",
+    text: "library.files",
+    files: ["edit/EDIT.EXE", "hexed/HEXED.EXE", "arj/ARJ.EXE", "gzip/GZIP.EXE"],
+    batch: { "FOX.TXT": FOX },
+    commands: ["EDIT", "HEXED", "ARJ", "GZIP"],
+    programs: [
+      { name: "FreeDOS Edit", license: "GPL-2.0", text: "edit/LICENSE", source: "edit/SOURCES.ZIP" },
+      { name: "HEXED", license: "GPL-3.0", text: "hexed/LICENSE", source: "hexed/SOURCES.ZIP" },
+      { name: "ARJ", license: "GPL-2.0", text: "arj/LICENSE", source: "arj/SOURCES.ZIP" },
+      { name: "gzip", license: "GPL-2.0", text: "gzip/LICENSE", source: "gzip/SOURCES.ZIP" },
+    ],
+  },
+  {
+    id: "unix",
+    label: "Unix Corner",
+    title: "GREP, XGREP, LESS, TREE, DU, FC",
+    maker: "GNU, R. Nordier, M. Nudelman, D. Dunfield",
+    genre: "library.workshop",
+    color: "red",
+    text: "library.unix",
+    files: ["grep/GREP.EXE", "xgrep/XGREP.COM", "less/LESS.EXE", "tree/TREE.COM", "du/DU.EXE", "fc/FC.EXE"],
+    batch: { "FOX.TXT": FOX },
+    commands: ["GREP", "XGREP", "LESS", "TREE", "DU", "FC"],
+    programs: [
+      { name: "grep", license: "GPL-2.0", text: "grep/LICENSE", source: "grep/SOURCES.ZIP" },
+      { name: "xgrep", license: "BSD", text: "xgrep/XGREP.S", source: "xgrep/XGREP.S" },
+      { name: "less", license: "BSD-2-Clause", text: "less/LICENSE", source: "less/SOURCES.ZIP" },
+      { name: "Tree", license: "GPL-2.0", text: "tree/LICENSE", source: "tree/SOURCES.ZIP" },
+      { name: "du", license: "GPL-2.0", text: "du/LICENSE", source: "du/SOURCES.ZIP" },
+      { name: "FC", license: "GPL-2.0", text: "fc/LICENSE", source: "fc/SOURCES.ZIP" },
     ],
   },
 ];

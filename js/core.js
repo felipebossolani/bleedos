@@ -1,9 +1,11 @@
 // A thin wrapper around the emulator module. It runs in the worker and in the tests.
+import { isGraphics } from "./picture.js";
 
 export const DISK_SIZE = 368640;
 const RAM_SIZE = 1048576;
 const VIDEO = 0xb8000;
 const SCREEN_BYTES = 80 * 25 * 2;
+const CARD_BYTES = 16384;
 const MISSING = 0xffffffff;
 
 export const ATTRIBUTE_HIDDEN = 0x02;
@@ -47,6 +49,12 @@ export class Core {
 
   screen() {
     return new Uint8Array(this.x.memory.buffer, this.m + VIDEO, SCREEN_BYTES);
+  }
+
+  /** What the color card shows: its registers and as much of its memory as they use. */
+  picture() {
+    const card = this.x.machine_card(this.m) >>> 0;
+    return { card, cells: new Uint8Array(this.x.memory.buffer, this.m + VIDEO, isGraphics(card) ? CARD_BYTES : SCREEN_BYTES) };
   }
 
   disk(drive) {

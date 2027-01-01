@@ -1,26 +1,13 @@
-// Draws the 80x25 text screen as a CRT: glow, scanlines, curved glass and a
+// Draws the screen as a CRT: glow, scanlines, curved glass and a
 // phosphor trail. The text itself is always sampled sharp.
 
-const WIDTH = 640;
-const HEIGHT = 400;
+import { HEIGHT, WIDTH, paint } from "./picture.js";
 
 export const PHOSPHORS = {
   green: [0.3, 1.0, 0.42],
   amber: [1.0, 0.66, 0.16],
   blood: [1.0, 0.16, 0.13],
 };
-
-/** How bright each of the 16 colors of the card looks on a screen of one color. */
-const INK = [0, 120, 170, 185, 140, 155, 175, 208, 110, 190, 225, 235, 205, 215, 245, 255];
-const PAPER = [0, 34, 72, 86, 46, 58, 80, 208];
-
-/** The light of the text and of what is behind it, for one attribute of the card. */
-export function shades(attribute) {
-  const [ink, paper] = [INK[attribute & 15], PAPER[(attribute >> 4) & 7]];
-  // Two colors can look the same here: the text must still be read, unless it hides on purpose.
-  if (Math.abs(ink - paper) >= 60 || (attribute & 7) === ((attribute >> 4) & 7)) return [ink, paper];
-  return [paper > 100 ? 40 : paper + 110, paper];
-}
 
 const VERTEX = `#version 300 es
 in vec2 p; out vec2 uv;
@@ -99,8 +86,7 @@ export class Screen {
     this.canvas = canvas;
     this.font = font;
     this.pixels = new Uint8Array(WIDTH * HEIGHT);
-    this.cells = new Uint8Array(4000);
-    this.cursor = { offset: 0, start: 6, end: 7 };
+    this.page = { cells: new Uint8Array(4000), cursor: { offset: 0, start: 6, end: 7 } };
     this.phosphor = "green";
     this.powered = false;
     this.power = 0;
@@ -201,9 +187,8 @@ export class Screen {
     this.#change();
   }
 
-  show(cells, cursor) {
-    this.cells.set(cells);
-    this.cursor = cursor;
+  show(page) {
+    this.page = page;
     this.#change();
   }
 
@@ -217,28 +202,6 @@ export class Screen {
     this.#change();
   }
 
-  #paint(blink) {
-    const { pixels, cells, font } = this;
-    for (let cell = 0; cell < 2000; cell++) {
-      const code = cells[cell * 2] * 16;
-      const attribute = cells[cell * 2 + 1];
-      const [ink, paper] = shades(attribute);
-      const at = ((cell / 80) | 0) * 16 * WIDTH + (cell % 80) * 8;
-      const underCursor = blink && cell === this.cursor.offset && this.cursor.start < 32;
-      for (let y = 0; y < 16; y++) {
-        let row = font[code + y];
-        let light = ink;
-        // The cursor shape counts 8 lines per character.
-        if (underCursor && y >= this.cursor.start * 2 && y <= this.cursor.end * 2 + 1) {
-          row = 0xff;
-          light = Math.max(ink, 208);
-        }
-        const from = at + y * WIDTH;
-        for (let x = 0; x < 8; x++) pixels[from + x] = row & (0x80 >> x) ? light : paper;
-      }
-    }
-  }
-
   #frame(now) {
     this.asked = 0;
     const calm = this.quiet.matches;
@@ -249,7 +212,7 @@ export class Screen {
     this.power += Math.max(-speed, Math.min(speed, goal - this.power));
     if (this.dirty) {
       this.dirty = false;
-      this.#paint(this.blink);
+      paint(this.pixels, this.page, this.font, this.blink && this.page.cursor);
       this.fresh = true;
     }
     if (this.gl) this.#draw(calm, frames);

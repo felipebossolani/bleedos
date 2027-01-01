@@ -19,25 +19,27 @@ let last = 0;
 let timer = 0;
 let mapOpen = false;
 let mapAt = 0;
-let sent = new Uint8Array(4000);
+let sent = new Uint8Array(0);
+let sentCard = -1;
 let sentCursor = -1;
 let sentWaiting = false;
 
 const post = (type, data = {}, transfer = []) => self.postMessage({ type, ...data }, transfer);
 
 function sendFrame() {
-  const cells = core.screen();
+  const { cells, card } = core.picture();
   const cursor = core.cursor();
   const cursorKey = cursor.offset | (cursor.start << 16) | (cursor.end << 24);
   const waiting = core.waiting();
-  let changed = cursorKey !== sentCursor || waiting !== sentWaiting;
-  for (let i = 0; !changed && i < 4000; i++) changed = cells[i] !== sent[i];
+  let changed = cursorKey !== sentCursor || waiting !== sentWaiting || card !== sentCard;
+  for (let i = 0; !changed && i < cells.length; i++) changed = cells[i] !== sent[i];
   if (!changed) return;
-  sent.set(cells);
+  sent = cells.slice();
+  sentCard = card;
   sentCursor = cursorKey;
   sentWaiting = waiting;
   const copy = cells.slice();
-  post("frame", { cells: copy, cursor, waiting }, [copy.buffer]);
+  post("frame", { cells: copy, card, cursor, waiting }, [copy.buffer]);
 }
 
 /** Turbo goes as fast as this computer allows, with room to spare. */
