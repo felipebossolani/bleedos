@@ -38,8 +38,9 @@ const book = (id, label, color) => ({
   color,
   text: `library.${id}`,
   files: ["gwbasic/GWBASIC.EXE", ...BASIC_DISKS[id].map(([file]) => `basicgames/${file}.BAS`)],
-  batch: { "MENU.BAT": ["GWBASIC MENU"], "MENU.BAS": basicMenu(label, BASIC_DISKS[id]) },
-  commands: ["MENU"],
+  batch: { "MENU.BAS": basicMenu(label, BASIC_DISKS[id]) },
+  // Not a batch file: DOS would ask for this disk again after a swap.
+  commands: ["GWBASIC MENU"],
   programs: [
     { name: "BASIC Computer Games", license: "Unlicense", text: "basicgames/LICENSE", source: "https://github.com/coding-horror/basic-computer-games" },
     GWBASIC,
@@ -191,6 +192,7 @@ export const LIBRARY = [
     files: ["masm/MASM.EXE", "masm/LINK.EXE", "masm/EXE2BIN.EXE"],
     batch: { "BUILD.BAT": MASM_BUILD, "HELLO.ASM": MASM_HELLO },
     commands: ["BUILD HELLO", "HELLO"],
+    count: 3,
     programs: [{ name: "MASM, LINK, EXE2BIN", license: "MIT", text: "masm/LICENSE", source: "https://github.com/microsoft/MS-DOS" }],
   },
   {
@@ -211,6 +213,9 @@ export const LIBRARY = [
     ],
   },
 ];
+
+/** How many programs are on these disks. A disk may have commands that are not one program each. */
+export const countPrograms = (items) => items.reduce((sum, { id, count, commands }) => sum + (count ?? BASIC_DISKS[id]?.length ?? commands.length), 0);
 
 /** The parts of the catalog, in the order of its pages: name and first disk. */
 export const SECTIONS = [

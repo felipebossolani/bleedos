@@ -1,5 +1,5 @@
 import { decodeCard, CardError } from "./card.js";
-import { Catalog } from "./catalog.js";
+import { Catalog, folderTitle } from "./catalog.js";
 import { EVENT } from "./core.js";
 import { LABELS, paintDisk } from "./disk-art.js";
 import { Editor } from "./editor.js";
@@ -195,6 +195,8 @@ const catalog = new Catalog($("library"), shelf, {
   inDrive: (disk) => drives[1] === disk,
   rustle: () => sound.rustle(),
 });
+
+const nameFolder = () => ($("library-open").firstElementChild.textContent = folderTitle(LIBRARY));
 
 $("library-open").addEventListener("click", () => {
   sound.unlock();
@@ -409,9 +411,23 @@ glass.addEventListener("pointermove", (e) => isFull() && e.pointerType === "mous
 
 const focusPc = () => field.focus({ preventScroll: true });
 
+/** What was typed since the last Enter. */
+let typed = "";
+
 const keyboard = new Keyboard(field, $("extra-keys"), {
   active: () => Boolean(pc?.on),
-  send: (code) => pc?.on && pc.key(code),
+  send(code) {
+    if (!pc?.on) return;
+    const letter = code & 0xff;
+    if (letter === 8) typed = typed.slice(0, -1);
+    else if (letter !== 13) typed += letter > 31 ? String.fromCharCode(letter) : "";
+    else {
+      // After a command the hint has done its job. Going to drive B is only half of it.
+      if (typed.trim() && !/^\s*[a-z]:\s*$/i.test(typed)) hint(null);
+      typed = "";
+    }
+    pc.key(code);
+  },
   special(name, { ctrl, alt }) {
     if (name === "Enter" && alt) setFull(!isFull());
     else if (name === "F12") toggleMap();
@@ -517,6 +533,7 @@ for (const dialog of document.querySelectorAll("dialog")) {
 addEventListener("languagechanged", () => {
   drawBox();
   drawNote();
+  nameFolder();
   describe();
   if (badDisk) showBadDisk();
   else if (mapOpen) showLive();
@@ -537,6 +554,7 @@ function showBadDisk() {
 
 setPhosphor(phosphor);
 drawNote();
+nameFolder();
 if (badDisk) showBadDisk();
 
 try {

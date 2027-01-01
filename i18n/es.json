@@ -34,7 +34,6 @@
   "disks.blank": "Mis archivos",
   "disks.untitled": "Un mensaje",
   "disks.insert": "Insertar el disquete {disk}",
-  "library.open": "Programas y juegos",
   "library.title": "Programas y juegos",
   "library.what": "Programas de código abierto para DOS, en {count} disquetes. Hojea, toma un disquete y entra en la unidad B. Las partidas guardadas duran hasta que cierres la página.",
   "library.contents": "Índice",

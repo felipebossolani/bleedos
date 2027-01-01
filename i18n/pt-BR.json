@@ -34,7 +34,6 @@
   "disks.blank": "Meus arquivos",
   "disks.untitled": "Um recado",
   "disks.insert": "Inserir o disquete {disk}",
-  "library.open": "Programas e jogos",
   "library.title": "Programas e jogos",
   "library.what": "Programas de código aberto para DOS, em {count} disquetes. Folheie, pegue um disquete e ele entra no drive B. Jogos salvos duram até você fechar a página.",
   "library.contents": "Índice",

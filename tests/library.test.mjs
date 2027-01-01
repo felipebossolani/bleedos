@@ -158,7 +158,7 @@ for (const [id, games] of Object.entries(BASIC_DISKS)) {
       const pc = await withDisk(id);
       pc.core.setSpeed(20);
       pc.speed = 20;
-      start(pc, "MENU", 6);
+      start(pc, "GWBASIC MENU", 6);
       has(pc, name);
       start(pc, String(i + 1), 6);
       const screen = pc.screen();

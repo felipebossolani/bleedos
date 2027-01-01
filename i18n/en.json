@@ -34,7 +34,6 @@
   "disks.blank": "My files",
   "disks.untitled": "A message",
   "disks.insert": "Insert the disk {disk}",
-  "library.open": "Programs and games",
   "library.title": "Programs and games",
   "library.what": "Open source software for DOS, on {count} disks. Leaf through, take a disk and it goes into drive B. Saved games last until you close the page.",
   "library.contents": "Contents",

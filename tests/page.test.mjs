@@ -4,7 +4,7 @@ import { after, before, describe, test } from "node:test";
 import { Browser, hasBrowser, sleep } from "../tools/browser.mjs";
 import { serve } from "../tools/serve.mjs";
 import { LABEL_NAMES, diskPath, encodeCard } from "../web/js/card.js";
-import { LIBRARY } from "../web/js/library.js";
+import { LIBRARY, countPrograms } from "../web/js/library.js";
 
 const LANGUAGES = ["en-US", "pt-BR", "es-MX"];
 const TEXT = "document.getElementById('screen-text').textContent";
@@ -185,6 +185,7 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     await page.until(`${hint}.includes("GWBASIC")`, 10000);
     await page.type("B:\nGWBASIC\n");
     await page.until(`${TEXT}.includes("Bytes free")`, 40000);
+    assert.equal(await page.run(hint), "");
     await page.type('10 PRINT 6*7\nSAVE"T\nSYSTEM\n');
     await page.until(`${TEXT}.trimEnd().endsWith("B>")`, 40000);
     // Another disk takes its place, and the first one comes back as it was.
@@ -260,6 +261,34 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       await finish(page);
     });
   }
+
+  test("Should_TurnThePage_When_ClickingThePaper", async () => {
+    const page = await open();
+    const title = `Programs and games (${countPrograms(LIBRARY)})`;
+    assert.equal(await page.run("document.getElementById('library-open').textContent"), title);
+    await page.click("#library-open");
+    await page.until(STILL);
+    assert.equal(await page.run("document.querySelector('.left h1').textContent"), title);
+    /** Clicks a page near its outer edge, where there is only paper. */
+    const paper = async (side) => {
+      const at = await page.run(`(() => { const r = document.querySelector(".page.${side}").getBoundingClientRect(); return { x: ${side === "left" ? "r.left + 12" : "r.right - 12"}, y: r.bottom - 12 }; })()`);
+      for (const type of ["mousePressed", "mouseReleased"]) await page.send("Input.dispatchMouseEvent", { type, ...at, button: "left", clickCount: 1 });
+      await page.until(STILL);
+      return page.run("document.querySelector('.right h2').textContent");
+    };
+    assert.equal(await paper("left"), "Contents");
+    assert.equal(await paper("right"), "Zork I");
+    assert.equal(await paper("right"), "Zork II");
+    assert.equal(await paper("left"), "Zork I");
+    // Pictures come closer, they do not turn the page.
+    await page.click(".crt");
+    assert.equal(await page.run("!document.querySelector('.leaf') && document.querySelector('.right h2').textContent"), "Zork I");
+    await page.until("getComputedStyle(document.querySelector('.tube')).scale === '1.62'");
+    // The disk beside the enlarged screen is still in reach.
+    await page.click("[data-shelf='zork1']");
+    await page.until("!document.getElementById('library').open");
+    await finish(page);
+  });
 
   test("Should_ShowTheCommands_When_OpeningTheHelp", async () => {
     const page = await open();

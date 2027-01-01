@@ -2,7 +2,7 @@
 // Wide windows show two pages and a leaf turns between them; narrow ones, one.
 import { LABELS, paintDisk } from "./disk-art.js";
 import { t } from "./i18n.js";
-import { SECTIONS, shelfPath } from "./library.js";
+import { SECTIONS, countPrograms, shelfPath } from "./library.js";
 
 const PART_COLORS = ["green", "orange", "yellow", "blue"];
 
@@ -35,6 +35,9 @@ function link(file, words) {
   return a;
 }
 
+/** The name on the folder, with the number of programs in it. */
+export const folderTitle = (items) => `${t("library.title")} (${countPrograms(items)})`;
+
 export class Catalog {
   /** take(item) puts a disk in the drive. inDrive(item) tells if it is there. */
   constructor(dialog, items, { take, inDrive, rustle }) {
@@ -62,6 +65,7 @@ export class Catalog {
       if (button?.dataset.turn) this.turn(this.at + Number(button.dataset.turn));
       else if (button?.dataset.page) this.turn(this.items.findIndex((i) => i.id === button.dataset.page) + 1);
       else if (button?.dataset.shelf) this.take(this.items.find((i) => i.id === button.dataset.shelf));
+      else this.#turnByPage(e);
     });
     dialog.addEventListener("keydown", (e) => {
       const to = { ArrowRight: this.at + 1, PageDown: this.at + 1, ArrowLeft: this.at - 1, PageUp: this.at - 1, Home: 0, End: items.length }[e.key];
@@ -88,7 +92,7 @@ export class Catalog {
     if (CALM.matches) return;
     if (NARROW.matches) return this.book.animate([{ translate: "0 40px", opacity: 0 }, {}], { duration: 260, easing: "ease-out" });
     // The cover opens to the left, over an empty desk.
-    const cover = make("div.front", make("b", t("library.title")));
+    const cover = make("div.front", make("b", folderTitle(this.items)));
     const { fresh, release } = this.#hold(this.left, make("div"));
     this.book.classList.add("opening");
     this.#leaf(cover, fresh, 1, () => {
@@ -128,6 +132,13 @@ export class Catalog {
         settle();
       });
     }
+  }
+
+  /** A click on the paper turns the page: the left half goes back, the right half goes on. */
+  #turnByPage({ target, clientX }) {
+    if (!this.pages.contains(target) || target.closest("button, a, img, .crt") || !getSelection().isCollapsed) return;
+    const { left, width } = this.pages.getBoundingClientRect();
+    this.turn(this.at + (clientX < left + width / 2 ? -1 : 1));
   }
 
   /** Puts the old content in a page and gives the new one to a leaf, until release. */
@@ -182,6 +193,8 @@ export class Catalog {
     this.number.textContent = item ? `${item.label} · ${this.at}/${this.items.length}` : t("library.contents");
     this.back.disabled = this.at === 0;
     this.next.disabled = this.at === this.items.length;
+    this.left.classList.toggle("turns", !this.back.disabled);
+    this.right.classList.toggle("turns", !this.next.disabled);
     this.tabs.forEach((tab, i) => {
       const { name, from, to } = this.parts[i];
       tab.textContent = t(name);
@@ -193,7 +206,7 @@ export class Catalog {
 
   #welcome() {
     const stack = make("div.stack", ...["zzt", "space", "zork1"].map((id) => picture({ id }, "svg", "")));
-    return [make("h1", t("library.title")), make("p", t("library.what", { count: this.items.length })), stack, make("p.small.legal", t("library.legal"))];
+    return [make("h1", folderTitle(this.items)), make("p", t("library.what", { count: this.items.length })), stack, make("p.small.legal", t("library.legal"))];
   }
 
   #index() {
@@ -227,7 +240,7 @@ export class Catalog {
       item.title ? make("p.title", item.title) : null,
       make("p.maker", [item.maker, item.year].filter(Boolean).join(" · ")),
       make("p", t(item.text)),
-      make("div.show", make("figure.crt", picture(item, "png", t("library.screen", { program: item.label }))), take),
+      make("div.show", make("figure.crt", make("div.tube", picture(item, "png", t("library.screen", { program: item.label })))), take),
       make("p.type", t("library.type"), ...commands),
       make("ul.small", ...origins),
     ].filter(Boolean);
