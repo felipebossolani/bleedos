@@ -242,10 +242,10 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
       assert.equal(await turn(() => page.click("#library-open")), "Contents");
       assert.equal(await turn(() => page.click("[data-turn='1']")), "Zork I");
       assert.equal(await turn(() => page.press("ArrowRight")), "Zork II");
-      assert.equal(await turn(() => page.press("End")), "Tools");
+      assert.equal(await turn(() => page.press("End")), "Unix Corner");
       // The button that was used is now off: the keys still work.
-      assert.equal(await turn(() => page.press("ArrowRight")), "Tools");
-      assert.equal(await turn(() => page.press("ArrowLeft")), "MASM");
+      assert.equal(await turn(() => page.press("ArrowRight")), "Unix Corner");
+      assert.equal(await turn(() => page.press("ArrowLeft")), "Files");
       // A tab opens the first disk of its part.
       assert.equal(await turn(() => page.click(".tab:nth-child(3)")), "Space & War");
       assert.equal(await page.run("document.querySelector('.tab[aria-current]').textContent"), "The 1978 book");

@@ -9,6 +9,7 @@ import { BASIC_DISKS } from "../web/js/basic-games.js";
 import { LIBRARY, SECTIONS } from "../web/js/library.js";
 import { Core } from "../web/js/core.js";
 import { keyFor } from "../web/js/keys.js";
+import { isGraphics } from "../web/js/picture.js";
 import { CLOCK, bootedPc } from "./pc.mjs";
 
 const SHELF = join(ROOT, "third_party/library");
@@ -223,4 +224,70 @@ test("Should_AnswerAMove_When_PlayingAwari", async () => {
   const pc = start(await withDisk("board"), "GWBASIC AWARI", 6);
   start(pc, "3", 20);
   has(pc, "MY MOVE IS");
+});
+
+test("Should_StartTheGame_When_PlayingTanks", async () => {
+  const pc = start(await withDisk("tanks"), "TANKS", 4);
+  const card = pc.core.picture();
+  assert.ok(isGraphics(card.card));
+  const title = Buffer.from(card.cells);
+  tap(pc, ["Enter"], 3);
+  assert.notDeepEqual(Buffer.from(pc.core.picture().cells), title);
+  tap(pc, ["Escape"], 2);
+  assert.ok(!isGraphics(pc.core.picture().card));
+  has(pc, "B>");
+});
+
+test("Should_CrossTheRoad_When_PlayingFrogger", async () => {
+  const pc = start(await withDisk("arcade"), "FROGGER", 8);
+  assert.ok(isGraphics(pc.core.picture().card));
+});
+
+for (const [name, answer] of [["HAUNTED", "Outside the house"], ["MADMAN", "Bedroom"], ["TICTAC", "round room"]]) {
+  test(`Should_ObeyAndSave_When_Playing_${name}`, async () => {
+    const pc = start(await withDisk("tales"), name, 15);
+    has(pc, answer);
+    tap(pc, ["Enter"], 2);
+    start(pc, "save", 3);
+    tap(pc, ["Enter"], 5);
+    assert.ok(pc.core.readFile(1, `${name}.SAV`), pc.screen());
+  });
+}
+
+test("Should_SpeakSpanish_When_PlayingElTrono", async () => {
+  const pc = start(await withDisk("trono"), "TRONO", 30);
+  tap(pc, ["Enter", "Enter", "Enter"], 4);
+  has(pc, "Mi señor Ulfius");
+});
+
+test("Should_RunPrograms_When_UsingTheTinyLanguages", async () => {
+  const pc = start(await withDisk("languages"), "V4TH", 3);
+  start(pc, "2 3 + .", 1);
+  has(pc, "5  ok");
+  start(pc, "BYE", 2);
+  start(pc, "BOOTBAS", 2);
+  start(pc, "10 print 6*7", 1);
+  start(pc, "run", 1);
+  has(pc, "\n42");
+});
+
+test("Should_BringTheFileBack_When_PackingIt", async () => {
+  const pc = start(await withDisk("files"), "ARJ A FOX FOX.TXT", 10);
+  has(pc, "1 file(s)");
+  const text = Buffer.from(pc.core.readFile(1, "FOX.TXT"));
+  start(pc, "DEL FOX.TXT", 3);
+  start(pc, "ARJ E FOX", 10);
+  assert.deepEqual(Buffer.from(pc.core.readFile(1, "FOX.TXT")), text);
+  start(pc, "GZIP -v FOX.TXT", 6);
+  assert.ok(pc.core.readFile(1, "FOX.TXZ"), pc.screen());
+});
+
+test("Should_FindTheLine_When_UsingTheUnixCorner", async () => {
+  const pc = start(await withDisk("unix"), "GREP -n lazy FOX.TXT", 5);
+  has(pc, "3:the lazy dog.");
+  start(pc, "XGREP -c the FOX.TXT", 3);
+  start(pc, "TREE /F", 4);
+  has(pc, "XGREP.COM");
+  start(pc, "FC FOX.TXT FOX.TXT", 4);
+  has(pc, "No differences");
 });

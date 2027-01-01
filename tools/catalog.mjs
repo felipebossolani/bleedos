@@ -1,4 +1,4 @@
-// Takes the screenshots of the catalog: node tools/catalog.mjs
+// Takes the screenshots of the catalog: node tools/catalog.mjs [disk...]
 // Each program runs on the real DOS in the emulator. The pictures are in git.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,6 +16,13 @@ const SCRIPTS = {
   zork2: [["ZORK2", 15], ["take lamp", 3], ["turn on lamp", 3], ["south", 3]],
   zork3: [["ZORK3", 15], ["take lamp", 3], ["turn on lamp", 3], ["south", 3]],
   kroz: [["KINGDOM", 5], [["c", "f", "n", "n", " ", " ", " ", " "], 4]],
+  tales: [["HAUNTED", 15], [["Enter"], 3], ["take paper", 3], ["read paper", 3]],
+  trono: [["TRONO", 18], [["Enter", "Enter", "Enter"], 4]],
+  tanks: [["TANKS", 4], [["Enter"], 5], [["Tab", "ArrowUp", " "], 1]],
+  arcade: [["FROGGER", 8]],
+  languages: [["BOOTLOGO", 2], ["repeat 18 [repeat 4 [fd 40 rt 90] rt 20]", 20]],
+  files: [["EDIT FOX.TXT", 10]],
+  unix: [["TREE /F", 5], ["GREP -n o FOX.TXT", 5], ["DU", 5]],
   zzt: [["ZZT", 10], [["k", "c", "Escape"], 4], [["p", " "], 4]],
   rogue: [["ELIZA", 4], ["Hello", 3], ["I am stuck in 1985", 3], ["My computer has no mouse", 3]],
   small: [["2048", 6], [["Enter", ..."awsdawdawsaswaadswasawdswasdwasawsdwasda"], 1]],
@@ -34,7 +41,8 @@ const SCRIPTS = {
 const wasm = readFileSync(join(ROOT, "dist/bleedos.wasm"));
 
 mkdirSync(join(ROOT, "web/img/catalog"), { recursive: true });
-for (const item of LIBRARY) {
+const only = process.argv.slice(2);
+for (const item of LIBRARY.filter(({ id }) => !only.length || only.includes(id))) {
   const files = Object.fromEntries(item.files.map((f) => [f.split("/").pop(), new Uint8Array(readFileSync(join(ROOT, "third_party/library", f)))]));
   const pc = await bootedPc({ speed: 4 });
   pc.core.insertDisk(1, buildLibraryDisk(await Core.create(wasm), files, item.batch, CLOCK));

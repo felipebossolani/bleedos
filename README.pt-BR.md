@@ -18,7 +18,7 @@ original, sem modificações, e permite mandar para alguém um disquete com um r
   e um disquete. O PC dá boot de verdade e um pequeno programa DOS, o [CARD.COM](boot/card.asm), digita o recado.
 - O recado fica dentro do link, depois do `#`, e por isso nunca chega a um servidor. Quem tiver o link consegue ler.
 - **Programas e jogos**: uma pasta na mesa com um catálogo para folhear. Cada disquete de código aberto tem capa,
-  descrição e uma tela, e entra no drive B: 17 disquetes ao todo, com Zork I a III, Kroz, ZZT, 99 jogos do
+  descrição e uma tela, e entra no drive B: 24 disquetes ao todo, com Zork I a III, Kroz, ZZT, 99 jogos do
   livro BASIC Computer Games, de 1978, GW-BASIC e o montador da própria Microsoft. Licenças e fontes em [third_party/library](third_party/library/README.md).
 - O **?** no alto da página, ou HELP no DOS, lista os comandos e atalhos.
 - Cada programa tem uma página e um link direto, como `?play=zork-i`. O que você salva no disquete fica no seu navegador.

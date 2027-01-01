@@ -226,7 +226,7 @@ async function play(share) {
   await wait(850);
   await click("#library-open", 700);
   await settled();
-  await caption("17 disks. 130 programs.");
+  await caption("24 disks. 155 programs.");
   await wait(1500);
   await turnTo(".index [data-page='zork1']", 600, 500);
   for (const rest of [120, 120, 350, 350]) await turnTo("[data-turn='1']", rest === 120 ? 420 : 60, rest);

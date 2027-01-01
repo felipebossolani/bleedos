@@ -39,3 +39,6 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 33 | `?play=<address>` turns the PC on by itself, with an AUTOEXEC.BAT made for the program, and runs fast until the disk has been read | One click from a search result to the game |
 | 34 | Disks that were written on are kept in IndexedDB, in the browser | Saved games survive without accounts or servers |
 | 35 | Publishing tells IndexNow which pages changed | Bing and the agents that use it learn in minutes; Google reads the sitemap |
+| 36 | The card is a CGA: text in 40 or 80 columns and dots in 320x200 or 640x200, on a screen of one color | It fits a PC of 1985; games for VGA stay out |
+| 37 | INT 2Fh points to an IRET once DOS has started, as INT 33h does | DOS 2 leaves it empty, and programs made for later versions call it without looking |
+| 38 | Port 60h brings each key going down and up, one per interrupt | Action games read it there and ignore the BIOS |

@@ -1,4 +1,4 @@
-// Takes one real screen of each program: node tools/pages/screens.mjs
+// Takes one real screen of each program: node tools/pages/screens.mjs [address...]
 // Writes web/img/play/<address>.png and the text of each screen in tools/pages/screens.json. Both are in git.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -28,15 +28,24 @@ const STEPS = {
   bounce: [".1", "30", ".8"], kinema: ["4"], "math-dice": ["5"], synonym: ["ALIKE"], "literature-quiz": ["3"], chemist: ["14"], poker: ["5"],
   banner: ["2", "3", "", "*", "PC"], weekday: ["7,4,1985", "7,20,1969"], slalom: ["10"], "gw-basic": ["10 FOR I=1 TO 12", '20 PRINT TAB(20+15*SIN(I/2));"BLEEDOS"', "30 NEXT", "LIST", "RUN"],
   "microsoft-macro-assembler": ["HELLO"], tinyasm: ["TINYASM -f bin HELLO.ASM -o HELLO.COM", "HELLO"], rcal: [[..."1985+42"]], gomoku: [], "7iles-bowling": ["1"],
-  lights: [["ArrowUp"]], mastermind: ["6", "4", "3"], pizza: ["ADA", "NO"], battle: ["3,3"], gunner: ["40"], "3-d-tic-tac-toe": ["YES"], golf: ["10", "5"],
+  lights: [["ArrowUp"]], "haunted-house": [["Enter"], "take paper", "read paper"], madman: [], "the-tic-tac-story": [["Enter"], "examine panel"], "el-trono-de-inglaterra": [8, ["Enter"], 2, ["Enter"], 2, ["Enter"], 2],
+  "xt-battle-city": [["Enter"], 4, ["Tab", "ArrowUp", " "], 1], "brick-wall": [["ArrowRight"]], "mille-pattes": [[" ", "ArrowRight", " "]], drain: ["1"], tilt: ["1"], "7iles-tic-tac-toe": ["5"],
+  volksforth: ["2 3 + .", ": STAR 42 EMIT ;", ": STARS 0 DO STAR LOOP ;", "20 STARS"], bootbasic: ["10 a=1", "20 print a", "30 a=a+a", "40 if a-1024 goto 20", "run"],
+  bootlogo: ["repeat 18 [repeat 4 [fd 40 rt 90] rt 20]", 2], less: [], gzip: [], tree: [], mastermind: ["6", "4", "3"], pizza: ["ADA", "NO"], battle: ["3,3"], gunner: ["40"], "3-d-tic-tac-toe": ["YES"], golf: ["10", "5"],
 };
 const ASKS = /(INSTRUCTIONS|RULES|DIRECTIONS)[^\n]*$/;
 
 const wasm = readFileSync(join(ROOT, "dist/bleedos.wasm"));
 const folder = join(ROOT, "web/img/play");
 mkdirSync(folder, { recursive: true });
+const only = process.argv.slice(2);
+const before = JSON.parse(readFileSync(join(ROOT, "tools/pages/screens.json"), "utf8"));
 const screens = {};
 for (const { slug, command, disk } of PLAYS) {
+  if (only.length && !only.includes(slug)) {
+    screens[slug] = before[slug];
+    continue;
+  }
   const { files, batch } = LIBRARY.find((i) => i.id === disk);
   const data = Object.fromEntries(files.map((f) => [f.split("/").pop(), new Uint8Array(readFileSync(join(ROOT, "third_party/library", f)))]));
   const pc = await Pc.create();

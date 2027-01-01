@@ -192,7 +192,7 @@ function agents(copy) {
 
 ${copy["about.what"]} It is free, needs no account and sends nothing to any server. The source code is on https://github.com/felipebossolani/bleedos under the MIT license.
 
-To open a program directly, use ${SITE}?play=ADDRESS, where ADDRESS is the last part of its page, as in ${SITE}?play=zork-i. The PC turns on by itself and starts the program. Text mode only: there are no graphics and no mouse.
+To open a program directly, use ${SITE}?play=ADDRESS, where ADDRESS is the last part of its page, as in ${SITE}?play=zork-i. The PC turns on by itself and starts the program. It has text and CGA graphics, in the one color of the monitor, and no mouse.
 
 A message of up to 400 characters can also be written on a floppy disk and sent as a link. The message is inside the link.
 
