@@ -3,6 +3,10 @@
 Versions follow [semantic versioning](https://semver.org). To release one, change `version` in `package.json` and add its
 part here: when it reaches `main` and the tests pass, the tag and the release are made automatically.
 
+## 0.4.1 - 2027-01-01
+
+- The words at the foot of the page are on a dark label, so they can be read over the keyboard.
+
 ## 0.4.0 - 2027-01-01
 
 - Color card with graphics: 320x200 and 640x200, and text in 40 columns, in shades of the one color of the monitor.

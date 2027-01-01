@@ -170,7 +170,8 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
 .source:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .source svg { width: 18px; height: 18px; fill: currentColor; }
 #help-open span { display: grid; place-items: center; width: 22px; height: 22px; margin: auto; border: 1.8px solid currentColor; border-radius: 50%; font-size: 13px; line-height: 1; }
-.credits { position: fixed; z-index: 5; left: max(16px, env(safe-area-inset-left)); bottom: max(2px, env(safe-area-inset-bottom)); display: flex; align-items: center; font-size: 13px; color: #fbeeda; }
+/* It lies over the keyboard, which is as light as the words, so it brings its own dark. */
+.credits { position: fixed; z-index: 5; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); display: flex; align-items: center; padding: 0 14px; border-radius: 6px; background: rgba(28,20,13,.84); font-size: 14px; font-weight: 600; color: #fbeeda; }
 .credits a { flex: none; display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
 .credits .words { width: auto; margin-left: 8px; text-underline-offset: 3px; }
 .credits svg { width: 18px; height: 18px; fill: currentColor; }
@@ -232,7 +233,7 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .source span { display: none; }
   .bar::before { content: ""; position: absolute; z-index: -1; inset: 0 -4px -10px; background: linear-gradient(var(--wall) 65%, transparent); }
   .sound input { width: 64px; }
-  .credits { position: static; justify-content: center; flex-wrap: wrap; }
+  .credits { position: static; justify-content: center; flex-wrap: wrap; width: fit-content; max-width: calc(100vw - 16px); margin: 0 auto 8px; }
   .hint { top: 50px; font-size: 13px; }
   body { background: linear-gradient(var(--wall) 0 40%, var(--desk) 40%); }
 }
@@ -249,7 +250,7 @@ html:not(.full) .glass:has(textarea:focus-visible)::after {
   .stage { height: calc(var(--w) / var(--ratio) - 7vh); }
   .scene { top: -7vh; }
   .on .extra-keys button { height: 38px; }
-  .credits { position: static; padding-left: 16px; }
+  .credits { position: static; width: fit-content; margin-left: 16px; }
   .on ~ .note { z-index: 3; }
   body { padding-bottom: 40px; }
   /* Only the spine side of the folder is in the window. */
