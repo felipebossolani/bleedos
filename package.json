@@ -12,6 +12,7 @@
     "start": "node tools/serve.mjs",
     "test": "node --test tests/*.test.mjs",
     "bench": "node tools/bench.mjs",
+    "tell-search": "node tools/pages/tell.mjs",
     "publish-page": "node tools/publish.mjs"
   }
 }

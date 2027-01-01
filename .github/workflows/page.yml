@@ -58,3 +58,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      # Search engines are a courtesy: if this fails, the page is already published.
+      - name: Tell search engines
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: npm run tell-search

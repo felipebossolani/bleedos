@@ -89,11 +89,11 @@ const handlers = {
     dos = files;
     post("ready");
   },
-  build({ id, kind, card, about, help, files, batch, date }) {
+  build({ id, kind, card, about, help, command, files, batch, date }) {
     const image = kind === "card" ? buildCardDisk(bench, dos, card, date)
       : kind === "blank" ? buildBlankDisk(bench)
       : kind === "library" ? buildLibraryDisk(bench, files, batch, date)
-      : buildSystemDisk(bench, dos, date, about, help);
+      : buildSystemDisk(bench, dos, date, about, help, command);
     post("built", { id, image }, [image.buffer]);
   },
   power({ value, date, fast }) {
@@ -122,6 +122,10 @@ const handlers = {
   eject({ id, drive }) {
     const image = core.ejectDisk(drive);
     post("ejected", { id, drive, image }, [image.buffer]);
+  },
+  copy({ id, drive }) {
+    const image = core.disk(drive).slice();
+    post("copied", { id, image }, [image.buffer]);
   },
   turbo({ value }) {
     turbo = value;

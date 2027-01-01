@@ -262,6 +262,41 @@ describe("page", { skip: hasBrowser() ? false : "Chrome is not installed", concu
     });
   }
 
+  test("Should_OpenTheProgram_When_TheAddressNamesOne", async () => {
+    const page = await open("?play=hammurabi");
+    await page.until(`${TEXT}.includes("ANCIENT SUMERIA")`, 20000);
+    await page.until("document.getElementById('hint').textContent === ''");
+    assert.equal(await page.run("document.querySelector('[data-drive=\"1\"]').title.includes('Empires')"), true);
+    await finish(page);
+  });
+
+  test("Should_KeepWhatWasSaved_Until_ItIsErased", async () => {
+    const page = await open("?play=gw-basic");
+    const address = await page.run("location.href");
+    const again = async () => {
+      await page.go(address);
+      await page.until(READY);
+      await page.until(`${TEXT}.includes("Bytes free")`, 20000);
+    };
+    await page.until(`${TEXT}.includes("Bytes free")`, 20000);
+    await page.type('10 PRINT 6*7\nSAVE"KEPT\n');
+    await page.until("import('/js/keep.js').then((k) => k.isKept('gwbasic'))", 20000);
+    await again();
+    await page.type('RUN"KEPT\n');
+    await page.until(`/^ ?42/m.test(${TEXT})`, 20000);
+    // The catalog gives the original disk back.
+    await page.click("#library-open");
+    await page.until(STILL);
+    await page.click(".index [data-page='gwbasic']");
+    await page.until(STILL);
+    await page.click("[data-restore='gwbasic']");
+    await page.until("!document.querySelector('[data-restore]')");
+    await again();
+    await page.type('RUN"KEPT\n');
+    await page.until(`${TEXT}.includes("File not found")`, 20000);
+    await finish(page);
+  });
+
   test("Should_TurnThePage_When_ClickingThePaper", async () => {
     const page = await open();
     const title = `Programs and games (${countPrograms(LIBRARY)})`;

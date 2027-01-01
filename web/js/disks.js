@@ -57,12 +57,14 @@ function systemFiles(dos, names) {
   return names.map((name) => ({ name, data: dos[name], options: name === "MSDOS.SYS" ? HIDDEN : undefined }));
 }
 
-export function buildSystemDisk(core, dos, date, about, help) {
+/** With `command`, DOS goes straight to a program on drive B, without asking for date and time. */
+export function buildSystemDisk(core, dos, date, about, help, command) {
   return writeDisk(core, 0, [
     ...systemFiles(dos, DOS_FILES),
     { name: "CREDITS.TXT", data: text(CREDITS), options: { date } },
     { name: "BLEEDOS.BAT", data: batchFile(about), options: { date } },
     { name: "HELP.BAT", data: sayFile(help), options: { date } },
+    ...(command ? [{ name: "AUTOEXEC.BAT", data: new TextEncoder().encode(["ECHO OFF", "CLS", "B:", command].join("\r\n")), options: { date } }] : []),
   ]);
 }
 

@@ -1,6 +1,6 @@
 // Builds the page and sends dist/ to the gh-pages branch: node tools/publish.mjs
 import { execFileSync } from "node:child_process";
-import { rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ROOT, build } from "./build.mjs";
 
@@ -25,4 +25,8 @@ if (last) git(["fetch", "--quiet", "origin", "gh-pages"]);
 const source = git(["rev-parse", "--short", "HEAD"]);
 const commit = git(["commit-tree", tree, ...(last ? ["-p", last] : []), "-m", `chore: publish ${source}`]);
 git(["push", "--quiet", "origin", `${commit}:refs/heads/gh-pages`]);
+// The pages that changed, for tools/pages/tell.mjs.
+const changed = last ? git(["diff", "--name-only", "--diff-filter=AM", last, commit]).split("\n") : [];
+mkdirSync(join(ROOT, "out"), { recursive: true });
+writeFileSync(join(ROOT, "out/changed.json"), JSON.stringify(changed));
 console.log(`published ${source}`);

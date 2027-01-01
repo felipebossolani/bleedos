@@ -21,6 +21,7 @@ original, sem modificações, e permite mandar para alguém um disquete com um r
   descrição e uma tela, e entra no drive B: 17 disquetes ao todo, com Zork I a III, Kroz, ZZT, 99 jogos do
   livro BASIC Computer Games, de 1978, GW-BASIC e o montador da própria Microsoft. Licenças e fontes em [third_party/library](third_party/library/README.md).
 - O **?** no alto da página, ou HELP no DOS, lista os comandos e atalhos.
+- Cada programa tem uma página e um link direto, como `?play=zork-i`. O que você salva no disquete fica no seu navegador.
 - F12 abre um mapa da memória ao vivo. Alt+Enter, ou dois cliques no vidro, enche a tela com o monitor.
 - Inglês, português e espanhol. O DOS continua em inglês.
 

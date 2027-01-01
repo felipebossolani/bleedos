@@ -17,6 +17,7 @@ export function diskPage(html, copy, language, color) {
   const keys = { "meta.title": "meta.disk_title", "meta.description": "meta.disk_description" };
   return html
     .replace('<html lang="en">', `<html lang="${language}">`)
+    .replace(/<!--[\w-]+-->\n/g, "")
     // The address would lose the disk, which is after "#".
     .replace(/<link rel="canonical".*\n/, '<meta name="robots" content="noindex">\n')
     .replace(/<meta property="og:url".*\n/, "")

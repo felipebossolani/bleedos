@@ -34,3 +34,8 @@ Decisions made without waiting for the owner. Each one is easy to reverse.
 | 28 | The catalog is split in four parts, with one tab each | Seventeen tabs do not fit |
 | 29 | Each disk of the 1978 book has a menu in BASIC, written by us | DOS 2.0 file names say little, and F1 brings the list back after a game |
 | 30 | The help is in two quiet places: the ? at the top and HELP.BAT on the main disk | People type HELP, and MS-DOS 2.0 has none |
+| 31 | Each program has a page in plain HTML, `play/<address>/`, with a real screen, its text and, for the 1978 book, the listing | Search engines and AI agents read text, and most agents do not run JavaScript |
+| 32 | The pages of single programs are only in English; Portuguese and Spanish have one page each with every disk | 128 translated pages with little of their own would look like spam |
+| 33 | `?play=<address>` turns the PC on by itself, with an AUTOEXEC.BAT made for the program, and runs fast until the disk has been read | One click from a search result to the game |
+| 34 | Disks that were written on are kept in IndexedDB, in the browser | Saved games survive without accounts or servers |
+| 35 | Publishing tells IndexNow which pages changed | Bing and the agents that use it learn in minutes; Google reads the sitemap |

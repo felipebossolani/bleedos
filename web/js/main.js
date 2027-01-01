@@ -5,9 +5,11 @@ import { LABELS, paintDisk } from "./disk-art.js";
 import { Editor } from "./editor.js";
 import { fillHelp, helpLines } from "./help.js";
 import { LANGUAGES, initialLanguage, language, loadCopy, setLanguage, store, t } from "./i18n.js";
+import { forget, forgetAll, isKept, keep, kept, openKept } from "./keep.js";
 import { Keyboard } from "./keyboard.js";
 import { LIBRARY } from "./library.js";
 import { Pc } from "./pc.js";
+import { findPlay } from "./plays.js";
 import { PHOSPHORS, Screen } from "./screen.js";
 import { Sound } from "./sound.js";
 import { errorPage, memoryMapPage, rowsOf } from "./text-screen.js";
@@ -29,6 +31,9 @@ try {
   if (!(error instanceof CardError)) throw error;
   badDisk = error.reason;
 }
+
+/** ?play=zork-i opens the PC with that program running. */
+const play = card || badDisk ? undefined : findPlay(new URLSearchParams(location.search).get("play"));
 
 await loadCopy();
 setLanguage(initialLanguage());
@@ -149,10 +154,28 @@ async function eject(drive) {
   if (!disk || disk.leaving) return;
   disk.leaving = true;
   sound.latch();
+  const unsaved = writing[drive];
+  clearTimeout(unsaved);
+  writing[drive] = 0;
   disk.image = await pc.eject(drive);
+  if (unsaved) await keep(disk.id, disk.image);
   disk.leaving = false;
   drives[drive] = null;
   drawBox();
+}
+
+/** Keeps a disk a moment after the last write, when the file system is whole again. */
+const writing = [0, 0];
+const KEEPS = (disk) => disk && disk.kind !== "card" && !disk.passing;
+function keepSoon(drive) {
+  const disk = drives[drive];
+  if (!KEEPS(disk)) return;
+  clearTimeout(writing[drive]);
+  writing[drive] = setTimeout(async () => {
+    writing[drive] = 0;
+    const image = await pc.copy(drive);
+    if (drives[drive] === disk) await keep(disk.id, image);
+  }, 700);
 }
 
 // The catalog of programs
@@ -173,8 +196,7 @@ async function takeFromShelf(disk) {
   if (!pc) return;
   $("library-status").textContent = "";
   try {
-    // The image stays with the disk, so saved games last until the page closes.
-    disk.image ??= await pc.buildLibrary(disk);
+    disk.image ??= (await kept(disk.id)) ?? (await pc.buildLibrary(disk));
   } catch (error) {
     console.error(error);
     $("library-status").textContent = t("library.failed");
@@ -194,9 +216,20 @@ const catalog = new Catalog($("library"), shelf, {
   take: takeFromShelf,
   inDrive: (disk) => drives[1] === disk,
   rustle: () => sound.rustle(),
+  isKept: (disk) => isKept(disk.id),
+  async restore(disk) {
+    if (drives[1] === disk) await eject(1);
+    disk.image = undefined;
+    await forget(disk.id);
+    $("library-status").textContent = t("library.restored");
+  },
 });
 
-const nameFolder = () => ($("library-open").firstElementChild.textContent = folderTitle(LIBRARY));
+const LISTS = { en: "programs/", "pt-BR": "pt-br/", es: "es/" };
+function nameFolder() {
+  $("library-open").firstElementChild.textContent = folderTitle(LIBRARY);
+  for (const link of document.querySelectorAll(".words")) link.href = new URL(`../${LISTS[language()]}`, import.meta.url);
+}
 
 $("library-open").addEventListener("click", () => {
   sound.unlock();
@@ -268,19 +301,19 @@ async function fly(disk) {
 
 // The PC
 
-function power(value) {
+function power(value, { fast = false } = {}) {
   sound.unlock();
   sound.click();
   sound.fan(value);
   closeMap();
-  booting = value;
+  booting = value && !fast;
   scene.classList.toggle("on", value);
-  pc.power(value);
+  pc.power(value, { fast });
   screen.setPower(value);
   readBefore = [];
   if (value) {
     badDisk = null;
-    hint(coarse.matches ? "hint.skip_touch" : "hint.skip", 0);
+    if (!fast) hint(coarse.matches ? "hint.skip_touch" : "hint.skip", 0);
     // On a phone, focus would open the keyboard over the PC.
     if (coarse.matches) root.classList.add("reading");
     else focusPc();
@@ -524,6 +557,17 @@ $("help-open").addEventListener("click", () => {
   fillHelp($("help-list"));
   $("help").showModal();
 });
+let erasing = 0;
+$("erase").addEventListener("click", async () => {
+  clearTimeout(erasing);
+  if ($("erase").dataset.t === "help.erase") {
+    $("erase").textContent = t(($("erase").dataset.t = "help.erase_sure"));
+    erasing = setTimeout(() => ($("erase").textContent = t(($("erase").dataset.t = "help.erase"))), 5000);
+    return;
+  }
+  await forgetAll();
+  location.reload();
+});
 $("about-open").addEventListener("click", () => $("about").showModal());
 $("about-credits").append(...[...document.querySelector(".credits").children].map((e) => e.cloneNode(true)));
 for (const dialog of document.querySelectorAll("dialog")) {
@@ -550,6 +594,36 @@ function showBadDisk() {
   $("announcer").textContent = rowsOf(page.cells).filter(Boolean).slice(0, 3).join("\n");
 }
 
+/** Turns the PC on with the program of the link, in a hurry until the disk has been read. */
+let loading = 0;
+async function startPlay() {
+  const disk = shelf.find((item) => item.id === play.disk);
+  disk.image = (await kept(disk.id)) ?? (await pc.buildLibrary(disk));
+  disk.told = true;
+  helpTold = true;
+  drives[1] = disk;
+  pc.insert(1, disk.image);
+  document.title = `${play.name} · BleeDOS`;
+  loading = performance.now();
+  pc.turbo(true);
+  power(true, { fast: true });
+  hint("hint.play", 0, { program: play.name });
+  const watch = setInterval(() => {
+    if (performance.now() - loading < 900) return;
+    clearInterval(watch);
+    loading = 0;
+    pc.turbo(turbo);
+    hint(null);
+  }, 100);
+  // The browser gives sound only after a key or a click.
+  const wake = () => {
+    sound.unlock();
+    if (pc.on) sound.fan(true);
+  };
+  addEventListener("pointerdown", wake, { once: true });
+  addEventListener("keydown", wake, { once: true });
+}
+
 // Start
 
 setPhosphor(phosphor);
@@ -558,7 +632,7 @@ nameFolder();
 if (badDisk) showBadDisk();
 
 try {
-  pc = await Pc.load();
+  [pc] = await Promise.all([Pc.load(), openKept()]);
   const plan = [
     { id: "system", key: "disks.system", color: "cream", printed: true, kind: "system" },
     { id: "blank", key: "disks.blank", color: "blue", kind: "blank" },
@@ -570,7 +644,9 @@ try {
     `${t("credits.author")}   @felipebossolani`,
   ];
   for (const disk of plan) {
-    disk.image = await pc.build(disk.kind, { card, about, help: helpLines() });
+    // With a program in the link, DOS starts it: that disk is made for the occasion.
+    if (play && disk.kind === "system") Object.assign(disk, { passing: true, command: play.command });
+    disk.image = (!disk.passing && (await kept(disk.id))) || (await pc.build(disk.kind, { card, about, help: helpLines(), command: disk.command }));
     addDisk(disk);
   }
   pc.listen("frame", ({ cells, cursor, waiting }) => {
@@ -594,7 +670,11 @@ try {
   pc.listen("events", ({ events, now }) => {
     sound.play(events, now);
     for (const { kind, a, b } of events) {
-      if (kind === EVENT.DISK) lightDrive(a & 1, b);
+      if (kind === EVENT.DISK) {
+        lightDrive(a & 1, b);
+        if (a & 0x100) keepSoon(a & 1);
+        if (loading) loading = performance.now();
+      }
       if (kind === EVENT.BOOT && a === 3 && booting) {
         booting = false;
         hint(null);
@@ -604,8 +684,9 @@ try {
   if (!card) {
     drives[0] = disks[0];
     pc.insert(0, disks[0].image);
-    if (!badDisk) hint("hint.power", 0);
+    if (!badDisk && !play) hint("hint.power", 0);
   }
+  if (play) await startPlay();
   drawBox();
   drawNote();
   describe();
