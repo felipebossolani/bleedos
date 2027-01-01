@@ -30,7 +30,8 @@ export function diskPage(html, copy, language, color) {
 }
 
 export function writeDiskPages(root, dist) {
-  const html = readFileSync(join(root, "web/index.html"), "utf8");
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const html = readFileSync(join(root, "web/index.html"), "utf8").replace("<!--version-->", `v${version}`);
   for (const language of LANGUAGES) {
     const copy = JSON.parse(readFileSync(join(root, `i18n/${language}.json`), "utf8"));
     for (const color of LABEL_NAMES) {

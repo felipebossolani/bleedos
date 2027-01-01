@@ -19,7 +19,7 @@ original, sem modificações, e permite mandar para alguém um disquete com um r
 - O recado fica dentro do link, depois do `#`, e por isso nunca chega a um servidor. Quem tiver o link consegue ler.
 - **Programas e jogos**: uma pasta na mesa com um catálogo para folhear. Cada disquete de código aberto tem capa,
   descrição e uma tela, e entra no drive B: 24 disquetes ao todo, com Zork I a III, Kroz, ZZT, 99 jogos do
-  livro BASIC Computer Games, de 1978, GW-BASIC e o montador da própria Microsoft. Licenças e fontes em [third_party/library](third_party/library/README.md).
+  livro BASIC Computer Games, de 1978, GW-BASIC e o montador da própria Microsoft. Veja a [lista completa de programas](PROGRAMS.md). Licenças e fontes em [third_party/library](third_party/library/README.md).
 - O **?** no alto da página, ou HELP no DOS, lista os comandos e atalhos.
 - Cada programa tem uma página e um link direto, como `?play=zork-i`. O que você salva no disquete fica no seu navegador.
 - F12 abre um mapa da memória ao vivo. Alt+Enter, ou dois cliques no vidro, enche a tela com o monitor.
@@ -39,7 +39,7 @@ build procura o Blood em `.toolchain/blood/`, depois na variável `BLOOD` e depo
 | `node tools/video.mjs pt-BR` | Grava o vídeo de demonstração em `out/` (precisa do ffmpeg) |
 | `node tools/scene/render.mjs` | Renderiza a mesa de novo. Precisa de GPU; `--folder` renderiza só a área da pasta |
 
-Não há dependências do npm.
+Não há dependências do npm. As versões estão no [CHANGELOG.md](CHANGELOG.md).
 
 ## Números
 

@@ -42,6 +42,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C .toolchain/blood
       - run: npm run fetch
       - run: npm run build
+      - name: Check that the list of programs is up to date
+        run: git diff --exit-code PROGRAMS.md
       - run: npm test
         timeout-minutes: 5
       - name: Publish
@@ -58,6 +60,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      # A new version in package.json becomes a tag and a release, with its part of CHANGELOG.md.
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          if gh release view "v$VERSION" > /dev/null 2>&1; then exit 0; fi
+          awk -v start="## $VERSION " 'index($0, start) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "BleeDOS $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
       # Search engines are a courtesy: if this fails, the page is already published.
       - name: Tell search engines
         if: github.ref == 'refs/heads/main'

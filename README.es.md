@@ -21,7 +21,7 @@ original, sin modificaciones, y permite enviar a alguien un disquete con un mens
   leerlo.
 - **Programas y juegos**: una carpeta en el escritorio con un catálogo para hojear. Cada disquete de código abierto tiene
   portada, descripción y una pantalla, y entra en la unidad B: 24 disquetes en total, con Zork I a III, Kroz, ZZT, 99 juegos
-  del libro BASIC Computer Games, de 1978, GW-BASIC y el ensamblador de la propia Microsoft. Licencias y fuentes en [third_party/library](third_party/library/README.md).
+  del libro BASIC Computer Games, de 1978, GW-BASIC y el ensamblador de la propia Microsoft. Mira la [lista completa de programas](PROGRAMS.md). Licencias y fuentes en [third_party/library](third_party/library/README.md).
 - El **?** de arriba, o HELP en DOS, lista los comandos y atajos.
 - Cada programa tiene una página y un enlace directo, como `?play=zork-i`. Lo que guardas en el disquete se queda en tu navegador.
 - F12 abre un mapa de memoria en vivo. Alt+Enter, o un doble clic en el cristal, llena la pantalla con el monitor.
@@ -41,7 +41,7 @@ compilación busca Blood en `.toolchain/blood/`, luego en la variable `BLOOD` y 
 | `node tools/video.mjs es` | Graba el video de demostración en `out/` (necesita ffmpeg) |
 | `node tools/scene/render.mjs` | Vuelve a renderizar el escritorio. Necesita GPU; `--folder` renderiza solo la zona de la carpeta |
 
-No hay dependencias de npm.
+No hay dependencias de npm. Las versiones están en [CHANGELOG.md](CHANGELOG.md).
 
 ## Números
 

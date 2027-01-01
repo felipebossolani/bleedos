@@ -19,7 +19,7 @@ unmodified MS-DOS 2.0 and lets you send somebody a floppy disk with a message.
 - The message is inside the link, after the `#`, so it never reaches a server. Anyone with the link can read it.
 - **Programs and games**: a folder on the desk with a catalog to leaf through. Each open source disk has a cover, a
   description and a screenshot, and goes into drive B: 24 disks in all, with Zork I to III, Kroz, ZZT, 99 games
-  of the 1978 book BASIC Computer Games, GW-BASIC and Microsoft's own assembler. Licenses and sources are in [third_party/library](third_party/library/README.md).
+  of the 1978 book BASIC Computer Games, GW-BASIC and Microsoft's own assembler. See the [full list of programs](PROGRAMS.md). Licenses and sources are in [third_party/library](third_party/library/README.md).
 - The **?** at the top, or HELP in DOS, lists the commands and shortcuts.
 - Every program has a page and a direct link, like `?play=zork-i`. What you save on a disk stays in your browser.
 - F12 opens a live memory map. Alt+Enter, or a double click on the glass, fills the screen with the monitor.
@@ -39,7 +39,7 @@ Blood in `.toolchain/blood/`, then in the `BLOOD` variable, then in the path.
 | `node tools/video.mjs en` | Records the demo video in `out/` (needs ffmpeg) |
 | `node tools/scene/render.mjs` | Renders the desk again. Needs a GPU; `--folder` renders only the area of the folder |
 
-There are no npm dependencies.
+There are no npm dependencies. Versions are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Numbers
 

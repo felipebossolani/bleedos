@@ -60,3 +60,9 @@ test("Should_LeadSomewhere_When_FollowingEveryLinkOfThePages", () => {
   }
   assert.ok(seen.size > PLAYS.length * 2);
 });
+
+test("Should_TellTheSameVersion_When_ReadingThePageAndTheChangelog", () => {
+  const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  assert.ok(read("index.html").includes(`>v${version}</a>`));
+  assert.match(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), new RegExp(`^## ${version.replaceAll(".", "\\.")} - \\d{4}-\\d\\d-\\d\\d$`, "m"));
+});
