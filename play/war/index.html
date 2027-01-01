@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play War online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="The card game where the higher card wins, with every card dealt by the computer. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/war/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/war/">
+<meta property="og:title" content="Play War online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="The card game where the higher card wins, with every card dealt by the computer. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/war.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"War","description":"The card game where the higher card wins, with every card dealt by the computer.","url":"https://felipebossolani.github.io/bleedos/play/war/","image":"https://felipebossolani.github.io/bleedos/img/play/war.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"War","item":"https://felipebossolani.github.io/bleedos/play/war/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play War online</h1>
+<div class="intro">
+<div>
+<p class="lead">The card game where the higher card wins, with every card dealt by the computer.</p>
+<a class="play" href="../../?play=war">Play War</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/war.png" width="640" height="400" alt="Screen of War on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#casino">Casino</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                WAR
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+THIS IS THE CARD GAME OF WAR.  EACH CARD IS GIVEN BY SUIT-#
+AS S-7 FOR SPADE 7.  DO YOU WANT DIRECTIONS? YES
+THE COMPUTER GIVES YOU AND IT A 'CARD'.  THE HIGHER CARD
+(NUMERICALLY) WINS.  THE GAME ENDS WHEN YOU CHOOSE NOT TO
+CONTINUE OR WHEN YOU HAVE FINISHED THE PACK.</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>68 lines of WAR.BAS</summary><pre>10 PRINT TAB(33);&#34;WAR&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT: PRINT: PRINT
+100 PRINT &#34;THIS IS THE CARD GAME OF WAR.  EACH CARD IS GIVEN BY SUIT-#&#34;
+110 PRINT &#34;AS S-7 FOR SPADE 7.  &#34;;
+120 PRINT &#34;DO YOU WANT DIRECTIONS&#34;;
+130 INPUT B$
+140 IF B$=&#34;NO&#34; THEN 210
+150 IF B$=&#34;YES&#34; THEN 180
+160 PRINT &#34;YES OR NO, PLEASE.  &#34;;
+170 GOTO 120
+180 PRINT &#34;THE COMPUTER GIVES YOU AND IT A 'CARD'.  THE HIGHER CARD&#34;
+190 PRINT &#34;(NUMERICALLY) WINS.  THE GAME ENDS WHEN YOU CHOOSE NOT TO&#34;
+200 PRINT &#34;CONTINUE OR WHEN YOU HAVE FINISHED THE PACK.&#34;
+210 PRINT
+220 PRINT
+230 DIM A$(52),L(54)
+240 FOR I=1 TO 52
+250 READ A$(I)
+260 NEXT I
+270 REM
+280 FOR J=1 TO 52
+290 LET L(J)=INT(52*RND(1))+1
+295 IF J=1 THEN 350
+300 FOR K=1 TO J-1
+310 IF L(K)&#60;&#62;L(J) THEN 340
+320 REM
+330 GOTO 290
+340 NEXT K
+350 NEXT J
+360 P=P+1
+370 M1=L(P)
+380 P=P+1
+390 M2=L(P)
+400 PRINT
+420 PRINT &#34;YOU: &#34;;A$(M1),&#34;COMPUTER: &#34;;A$(M2)
+430 N1=INT((M1-.5)/4)
+440 N2=INT((M2-.5)/4)
+450 IF N1&#62;=N2 THEN 490
+460 A1=A1+1
+470 PRINT &#34;THE COMPUTER WINS!!! YOU HAVE&#34;;B1;&#34;AND THE COMPUTER HAS&#34;;A1
+480 GOTO 540
+490 IF N1=N2 THEN 530
+500 B1=B1+1
+510 PRINT &#34;YOU WIN. YOU HAVE&#34;;B1;&#34;AND THE COMPUTER HAS&#34;;A1
+520 GOTO 540
+530 PRINT &#34;TIE.  NO SCORE CHANGE.&#34;
+540 IF L(P+1)=0 THEN 610
+550 PRINT &#34;DO YOU WANT TO CONTINUE&#34;;
+560 INPUT V$
+570 IF V$=&#34;YES&#34; THEN 360
+580 IF V$=&#34;NO&#34; THEN 650
+590 PRINT &#34;YES OR NO, PLEASE.  &#34;;
+600 GOTO 540
+610 PRINT
+620 PRINT
+630 PRINT &#34;WE HAVE RUN OUT OF CARDS.  FINAL SCORE:  YOU: &#34;;B1;
+640 PRINT &#34;  THE COMPUTER: &#34;;A1:PRINT
+650 PRINT &#34;THANKS FOR PLAYING.  IT WAS FUN.&#34;
+655 PRINT
+660 DATA &#34;S-2&#34;,&#34;H-2&#34;,&#34;C-2&#34;,&#34;D-2&#34;,&#34;S-3&#34;,&#34;H-3&#34;,&#34;C-3&#34;,&#34;D-3&#34;
+670 DATA &#34;S-4&#34;,&#34;H-4&#34;,&#34;C-4&#34;,&#34;D-4&#34;,&#34;S-5&#34;,&#34;H-5&#34;,&#34;C-5&#34;,&#34;D-5&#34;
+680 DATA &#34;S-6&#34;,&#34;H-6&#34;,&#34;C-6&#34;,&#34;D-6&#34;,&#34;S-7&#34;,&#34;H-7&#34;,&#34;C-7&#34;,&#34;D-7&#34;
+690 DATA &#34;S-8&#34;,&#34;H-8&#34;,&#34;C-8&#34;,&#34;D-8&#34;,&#34;S-9&#34;,&#34;H-9&#34;,&#34;C-9&#34;,&#34;D-9&#34;
+700 DATA &#34;S-10&#34;,&#34;H-10&#34;,&#34;C-10&#34;,&#34;D-10&#34;,&#34;S-J&#34;,&#34;H-J&#34;,&#34;C-J&#34;,&#34;D-J&#34;
+710 DATA &#34;S-Q&#34;,&#34;H-Q&#34;,&#34;C-Q&#34;,&#34;D-Q&#34;,&#34;S-K&#34;,&#34;H-K&#34;,&#34;C-K&#34;,&#34;D-K&#34;
+720 DATA &#34;S-A&#34;,&#34;H-A&#34;,&#34;C-A&#34;,&#34;D-A&#34;
+999 END</pre></details>
+<h2>More on the disk Casino</h2>
+<ul class="names"><li><a href="../../play/blackjack/">Blackjack</a></li><li><a href="../../play/poker/">Poker</a></li><li><a href="../../play/roulette/">Roulette</a></li><li><a href="../../play/craps/">Craps</a></li><li><a href="../../play/slots/">Slots</a></li><li><a href="../../play/acey-ducey/">Acey ducey</a></li><li><a href="../../play/horse-race/">Horse race</a></li><li><a href="../../play/dice/">Dice</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+# BleeDOS
+
+> A 1985 PC that runs the real MS-DOS 2.0 in your browser. Play Zork, ZZT, Kroz, Super Star Trek and more than 120 other programs, free and with nothing to install.
+
+An 80s PC that boots the original MS-DOS 2.0 in your browser. The processor, the BIOS and the floppy drives are emulated in Blood. It is free, needs no account and sends nothing to any server. The source code is on https://github.com/felipebossolani/bleedos under the MIT license.
+
+To open a program directly, use https://felipebossolani.github.io/bleedos/?play=ADDRESS, where ADDRESS is the last part of its page, as in https://felipebossolani.github.io/bleedos/?play=zork-i. The PC turns on by itself and starts the program. Text mode only: there are no graphics and no mouse.
+
+A message of up to 400 characters can also be written on a floppy disk and sent as a link. The message is inside the link.
+
+## Lists
+
+- [All programs](https://felipebossolani.github.io/bleedos/programs/)
+- [Em português](https://felipebossolani.github.io/bleedos/pt-br/)
+- [En español](https://felipebossolani.github.io/bleedos/es/)
+
+## Adventures
+
+- [Zork I](https://felipebossolani.github.io/bleedos/play/zork-i/): You stand west of a white house, and under it lies the Great Underground Empire. Zork I is the text adventure that made Infocom famous: no pictures, only what you read and what you type.
+- [Zork II](https://felipebossolani.github.io/bleedos/play/zork-ii/): The second part of the Zork trilogy. The Wizard of Frobozz is old and forgetful, but his spells still arrive when you least expect them.
+- [Zork III](https://felipebossolani.github.io/bleedos/play/zork-iii/): The quiet end of the Zork trilogy. Treasure is no longer the point: the Dungeon Master is watching how you behave on the way down.
+
+## Games
+
+- [Kingdom of Kroz](https://felipebossolani.github.io/bleedos/play/kingdom-of-kroz/): The maze game by Scott Miller that started the Kroz series at Apogee. Collect gems, use the whip and the teleport, and keep away from creatures that never stop coming.
+- [Caverns of Kroz](https://felipebossolani.github.io/bleedos/play/caverns-of-kroz/): More mazes from the Kroz series by Scott Miller: gems, keys, traps and creatures, all drawn with text characters.
+- [Dungeons of Kroz](https://felipebossolani.github.io/bleedos/play/dungeons-of-kroz/): Another set of Kroz mazes by Scott Miller, for those who already know how to count their whips and teleports.
+- [ZZT](https://felipebossolani.github.io/bleedos/play/zzt/): Tim Sweeney's 1991 adventure with its own world editor, the game behind the company that became Epic Games. This is Adrian Siekierka's reconstruction of the source code.
+- [bootRogue](https://felipebossolani.github.io/bleedos/play/bootrogue/): A dungeon crawler by Oscar Toledo G. in little more than 500 bytes. Go down, find the Amulet of Yendor and come back alive.
+- [ELIZA](https://felipebossolani.github.io/bleedos/play/eliza/): Talk to the therapist who answers every sentence with a question. This DOS version by Michael Day follows the program Joseph Weizenbaum wrote at MIT in the 1960s.
+- [2048](https://felipebossolani.github.io/bleedos/play/2048/): The sliding number puzzle, in text mode on an 8086. Join equal tiles until you reach 2048, using W, A, S and D.
+- [Zmiy](https://felipebossolani.github.io/bleedos/play/zmiy/): A snake game by Mateusz Viste. Eat, grow and do not hit the walls or yourself. It uses the arrow keys.
+- [Lights](https://felipebossolani.github.io/bleedos/play/lights/): A memory game by Oscar Toledo G. that fits in a boot sector. Watch the sequence of lights and repeat it with the keys 1 to 4.
+- [Senet](https://felipebossolani.github.io/bleedos/play/senet/): A board game from ancient Egypt, with rules simplified by James Hall. Throw the sticks, move your pieces and bear them off before your opponent does.
+- [Sokoban](https://felipebossolani.github.io/bleedos/play/sokoban/): Push every box to its place, in a warehouse with 85 floors. You can push but never pull, so one wrong move may be the last. The texts are in French.
+- [Space Jockey](https://felipebossolani.github.io/bleedos/play/space-jockey/): Defend the houses from what comes down from the sky. An arcade game in text mode, with texts in French.
+- [Gomoku](https://felipebossolani.github.io/bleedos/play/gomoku/): Five in a row on a 19 by 19 board, against the computer. The texts are in French.
+- [Pipe](https://felipebossolani.github.io/bleedos/play/pipe/): Turn the pieces until the water has a way through, in 50 levels.
+- [Flood](https://felipebossolani.github.io/bleedos/play/flood/): Fill the whole board with one color in as few moves as you can, in 99 levels.
+- [Towers of Hanoi](https://felipebossolani.github.io/bleedos/play/towers-of-hanoi/): Move the tower to another peg, one disk at a time, and never put a larger disk on a smaller one. The texts are in French.
+- [Patience](https://felipebossolani.github.io/bleedos/play/patience/): Solitaire with cards drawn in text characters. The texts are in French.
+- [7iles Bowling](https://felipebossolani.github.io/bleedos/play/7iles-bowling/): Ten-pin bowling for one to four players, with texts in French.
+- [Cyathzee](https://felipebossolani.github.io/bleedos/play/cyathzee/): Five dice, thirteen boxes to fill and one chance at each. A dice game in the style of Yahtzee, with texts in French.
+- [Peg Leap](https://felipebossolani.github.io/bleedos/play/peg-leap/): Jump pegs over each other until only one is left. The texts are in French.
+- [7iles Life](https://felipebossolani.github.io/bleedos/play/7iles-life/): Conway's Game of Life with an editor: draw cells with the arrows and the space bar, then watch them live and die. The texts are in French.
+
+## The 1978 book
+
+- [Super Star Trek](https://felipebossolani.github.io/bleedos/play/super-star-trek/): You command the Enterprise with three-letter orders, and the galaxy is a grid of numbers. Find and destroy every Klingon ship before the time runs out. One of the best known computer games of the 1970s.
+- [Star Trek: instructions](https://felipebossolani.github.io/bleedos/play/star-trek-instructions/): The manual of Super Star Trek, as a program of its own: every command of the Enterprise, from warp engines to the library computer.
+- [Lunar lander](https://felipebossolani.github.io/bleedos/play/lunar-lander/): The computer of your Apollo capsule has failed, so you land it by hand. Every ten seconds you choose how much fuel to burn, and gravity does the rest.
+- [Lunar lander: rocket](https://felipebossolani.github.io/bleedos/play/lunar-lander-rocket/): A second version of the Moon landing, with a small plot of your altitude as you come down. Choose the burn each second and touch the ground gently.
+- [Lunar lander: module](https://felipebossolani.github.io/bleedos/play/lunar-lander-module/): The most complete of the three Moon landings of the book: you control the thrust and the angle of the lunar module, in metric or English units.
+- [Orbit](https://felipebossolani.github.io/bleedos/play/orbit/): A Romulan ship circles your planet, unseen. Choose an angle and a distance for each bomb, and work out its orbit from how close you get.
+- [Splat](https://felipebossolani.github.io/bleedos/play/splat/): Jump from a plane and open the parachute at the last possible moment. Too early is boring, too late is the name of the game.
+- [Target](https://felipebossolani.github.io/bleedos/play/target/): You are the weapons officer of the Enterprise. Work out the angles and the distance of a target in three dimensions and fire.
+- [Bombardment](https://felipebossolani.github.io/bleedos/play/bombardment/): Four hidden platoons on each side and 25 outposts. Fire at one each turn and hope the computer misses yours.
+- [Bombs away](https://felipebossolani.github.io/bleedos/play/bombs-away/): Fly a World War II bomber for one of four sides, choose the mission and see if you come home.
+- [Civil war](https://felipebossolani.github.io/bleedos/play/civil-war/): Fourteen battles of the American Civil War. You spend on food, salaries and ammunition, choose a strategy, and compare your losses with history.
+- [Combat](https://felipebossolani.github.io/bleedos/play/combat/): You and the computer have 72,000 soldiers each. Split them between army, navy and air force, and attack.
+- [Depth charge](https://felipebossolani.github.io/bleedos/play/depth-charge/): A submarine hides in a cube of sea. Each depth charge tells you which way to try next, and you have only a few.
+- [Gunner](https://felipebossolani.github.io/bleedos/play/gunner/): Give the elevation of a gun and hit a target you cannot see. Each shot tells how far you were.
+- [Salvo](https://felipebossolani.github.io/bleedos/play/salvo/): Battleship against the computer, where the ships you still have decide how many shots you fire each turn.
+- [Battle](https://felipebossolani.github.io/bleedos/play/battle/): The positions of the enemy fleet were captured, but in code. Break the code, or just fire and learn from what you hit.
+- [Blackjack](https://felipebossolani.github.io/bleedos/play/blackjack/): Twenty-one with the rules of the casino: split, double down and insurance, for up to seven players against the dealer.
+- [Poker](https://felipebossolani.github.io/bleedos/play/poker/): Five-card draw against the computer, 200 dollars each. It bluffs.
+- [Roulette](https://felipebossolani.github.io/bleedos/play/roulette/): An American roulette table with all its bets, from a single number to red or black. If you leave with money, the bank writes you a check.
+- [Craps](https://felipebossolani.github.io/bleedos/play/craps/): The dice game of the casinos: 7 and 11 win on the first roll, 2, 3 and 12 lose, and any other number becomes your point.
+- [Slots](https://felipebossolani.github.io/bleedos/play/slots/): A one-armed bandit that takes from 1 to 100 dollars at a time.
+- [Acey ducey](https://felipebossolani.github.io/bleedos/play/acey-ducey/): The dealer shows two cards. Bet on whether the next one will fall between them.
+- [War](https://felipebossolani.github.io/bleedos/play/war/): The card game where the higher card wins, with every card dealt by the computer.
+- [Horse race](https://felipebossolani.github.io/bleedos/play/horse-race/): Place your bets, for up to ten people, and watch the horses cross the screen line by line.
+- [Dice](https://felipebossolani.github.io/bleedos/play/dice/): Rolls a pair of dice as many times as you like and counts the results. Probability, seen instead of explained.
+- [Basketball](https://felipebossolani.github.io/bleedos/play/basketball/): You are captain and playmaker of Dartmouth College. Choose each shot and the defense, and the program tells the game as it happens.
+- [Football](https://felipebossolani.github.io/bleedos/play/football/): American football for two players, with plays chosen by number.
+- [Football: Dartmouth](https://felipebossolani.github.io/bleedos/play/football-dartmouth/): Dartmouth championship football: you are the quarterback, with seven plays to choose from, against a college of your choice.
+- [Golf](https://felipebossolani.github.io/bleedos/play/golf/): Eighteen holes with a full bag of clubs. Tell the game your handicap and your worst weakness, and it will remember.
+- [Hockey](https://felipebossolani.github.io/bleedos/play/hockey/): Ice hockey between two teams that you name, player by player. Choose who passes, who shoots and where.
+- [Boxing](https://felipebossolani.github.io/bleedos/play/boxing/): Three rounds of Olympic boxing. You name both fighters and choose the best punch and the weak spot of yours.
+- [Bowling](https://felipebossolani.github.io/bleedos/play/bowling/): Bowling for a group of friends: the program rolls, draws the pins and keeps the score.
+- [Bullfight](https://felipebossolani.github.io/bleedos/play/bullfight/): You are in the ring with a bull whose quality is drawn by luck. Choose the passes of the cape, and decide how brave you want to be.
+- [Bullseye](https://felipebossolani.github.io/bleedos/play/bullseye/): Darts for up to twenty players. Three kinds of throw, each with its own odds, and the first to 200 points wins.
+- [Slalom](https://felipebossolani.github.io/bleedos/play/slalom/): Ski down a course of up to 25 gates, choosing when to speed up, when to brake and when to cheat.
+- [Checkers](https://felipebossolani.github.io/bleedos/play/checkers/): Checkers against the computer, typing the coordinates of each move.
+- [3-D tic-tac-toe](https://felipebossolani.github.io/bleedos/play/3-d-tic-tac-toe/): Tic-tac-toe in a cube of four by four by four. Four in a row wins, in any direction, and the computer, which plays as Qubic, rarely misses one.
+- [Tic-tac-toe 1](https://felipebossolani.github.io/bleedos/play/tic-tac-toe-1/): Tic-tac-toe where the computer always opens in the center.
+- [Tic-tac-toe 2](https://felipebossolani.github.io/bleedos/play/tic-tac-toe-2/): Tic-tac-toe with a drawn board, and you choose X or O.
+- [Gomoko](https://felipebossolani.github.io/bleedos/play/gomoko/): Five in a row on a board of the size you choose. The book warns that the computer does not keep track of wins, so you must watch.
+- [Awari](https://felipebossolani.github.io/bleedos/play/awari/): An African game of seeds and holes, from the family of mancala. The computer remembers the games it lost.
+- [Hexapawn](https://felipebossolani.github.io/bleedos/play/hexapawn/): Three pawns against three, on a board of nine squares. The computer starts knowing nothing and learns from every defeat, an idea by Martin Gardner.
+- [Nim](https://felipebossolani.github.io/bleedos/play/nim/): Take objects from any pile, and plan who takes the last one. You choose the piles and the rule that wins.
+- [Queen](https://felipebossolani.github.io/bleedos/play/queen/): One chess queen on one board. Each player moves it down, left or diagonally, and the first to reach the corner wins.
+- [Tower](https://felipebossolani.github.io/bleedos/play/tower/): The Towers of Hanoi with up to seven disks, moved by typing numbers.
+- [Chomp](https://felipebossolani.github.io/bleedos/play/chomp/): Eat a cookie from the corner, piece by piece, and leave the poisoned square to somebody else. From Scientific American, January 1973.
+- [Cube](https://felipebossolani.github.io/bleedos/play/cube/): Walk from one corner of a cube to the opposite one, and do not step on the five hidden mines. You may bet on it.
+- [Reverse](https://felipebossolani.github.io/bleedos/play/reverse/): A list of numbers out of order, and only one move: reverse the first few. Put the list in order with as few moves as you can.
+- [High I-Q](https://felipebossolani.github.io/bleedos/play/high-i-q/): The peg solitaire board in the shape of a cross. Jump until only one peg is left.
+- [One check](https://felipebossolani.github.io/bleedos/play/one-check/): Forty-eight checkers on the border of the board. Jump diagonally and remove as many as you can.
+- [Flip flop](https://felipebossolani.github.io/bleedos/play/flip-flop/): Change a row of ten X into ten O. Each number flips one or two letters, and you have to find out which.
+- [Even wins](https://felipebossolani.github.io/bleedos/play/even-wins/): Take from one to four marbles in turns. Whoever ends with an even number of them wins.
+- [Batnum](https://felipebossolani.github.io/bleedos/play/batnum/): The battle of numbers: take objects from one pile, with the limits and the goal that you set.
+- [23 matches](https://felipebossolani.github.io/bleedos/play/23-matches/): Take one, two or three matches, and do not take the last one.
+- [Life for two](https://felipebossolani.github.io/bleedos/play/life-for-two/): Conway's Game of Life turned into a duel: two players add cells to the same board, and the survivor wins.
+- [Hammurabi](https://felipebossolani.github.io/bleedos/play/hammurabi/): Govern ancient Sumeria for ten years. Buy land, feed the people, plant the fields and survive the rats and the plague. One of the first management games.
+- [King](https://felipebossolani.github.io/bleedos/play/king/): Rule a small island country: sell land to industry, feed the workers and keep the waters clean enough for the tourists.
+- [Fur trader](https://felipebossolani.github.io/bleedos/play/fur-trader/): In 1776 you lead a fur expedition from Lake Ontario. Choose what to carry and which of three forts to trust with it.
+- [Stock market](https://felipebossolani.github.io/bleedos/play/stock-market/): Ten thousand dollars and five stocks. Buy, sell and watch the prices move, day after day.
+- [Pizza](https://felipebossolani.github.io/bleedos/play/pizza/): You deliver pizzas in Hyattsville, and the map has only letters and numbers. Read it well, or the wrong house calls.
+- [Animal](https://felipebossolani.github.io/bleedos/play/animal/): Think of an animal and the computer tries to guess it. When it fails, it asks you for a question and learns the animal.
+- [Bug](https://felipebossolani.github.io/bleedos/play/bug/): Roll a die to draw a bug, part by part, before the computer finishes its own.
+- [Mastermind](https://felipebossolani.github.io/bleedos/play/mastermind/): Break a code of colors, then let the computer break yours. You choose how many colors and positions.
+- [Hangman](https://felipebossolani.github.io/bleedos/play/hangman/): Guess the word letter by letter before the drawing is complete.
+- [Bagels](https://felipebossolani.github.io/bleedos/play/bagels/): Find a three-digit number with three clues: PICO, FERMI and BAGELS.
+- [Mugwump](https://felipebossolani.github.io/bleedos/play/mugwump/): Four Mugwumps hide on a grid of ten by ten. Each guess tells how far you are from every one of them.
+- [Hurkle](https://felipebossolani.github.io/bleedos/play/hurkle/): A Hurkle hides on a grid of ten by ten. After each guess the computer says which way to go.
+- [Guess](https://felipebossolani.github.io/bleedos/play/guess/): Guess a number up to the limit you choose. The program knows how many tries you should need.
+- [Hi-lo](https://felipebossolani.github.io/bleedos/play/hi-lo/): Six tries to guess a jackpot between 1 and 100 dollars. Get it and you play for more.
+- [Letter](https://felipebossolani.github.io/bleedos/play/letter/): The computer thinks of a letter and tells you higher or lower. A first guessing game for children.
+- [Number](https://felipebossolani.github.io/bleedos/play/number/): Start with 100 points and guess from 1 to 5. Each guess wins or loses points, until you have 500.
+- [Stars](https://felipebossolani.github.io/bleedos/play/stars/): Guess a number from 1 to 100. The more stars, the closer you are.
+- [Trap](https://felipebossolani.github.io/bleedos/play/trap/): Trap a hidden number between two of yours, and close the trap until nothing else fits.
+- [Word](https://felipebossolani.github.io/bleedos/play/word/): Guess a five-letter word, with clues about the letters you got right. Decades before it was a daily habit.
+- [Digits](https://felipebossolani.github.io/bleedos/play/digits/): You write thirty digits, only 0, 1 and 2, and the computer tries to guess each one before you type it. It looks for your patterns, and it usually finds them.
+- [Chief](https://felipebossolani.github.io/bleedos/play/chief/): A short trick with arithmetic. The text is from the 1970s and makes a caricature of Native Americans, which we keep as a historical record and do not endorse.
+- [Nicomachus](https://felipebossolani.github.io/bleedos/play/nicomachus/): Think of a number, give three remainders, and the computer tells you which it was. The puzzle is from the year 90.
+- [Amazing: mazes](https://felipebossolani.github.io/bleedos/play/amazing-mazes/): Prints a maze of any size, different each time and always with one way through. The listing became famous for how hard it is to understand.
+- [Life](https://felipebossolani.github.io/bleedos/play/life/): Conway's Game of Life, in BASIC. Draw a pattern with characters, type DONE and watch the generations.
+- [Love](https://felipebossolani.github.io/bleedos/play/love/): A picture of the word LOVE, after the artist Robert Indiana, filled with a message of yours.
+- [Poetry](https://felipebossolani.github.io/bleedos/play/poetry/): Writes random poetry from the phrases of The Raven, by Edgar Allan Poe. It never ends by itself.
+- [Banner](https://felipebossolani.github.io/bleedos/play/banner/): Prints your text in enormous letters, made to run down the paper of a printer.
+- [Bunny](https://felipebossolani.github.io/bleedos/play/bunny/): Draws a rabbit out of the word BUNNY. That is all it does.
+- [Buzzword](https://felipebossolani.github.io/bleedos/play/buzzword/): Invents phrases that sound important and mean nothing, in the language of educators.
+- [Calendar](https://felipebossolani.github.io/bleedos/play/calendar/): Prints a calendar for a whole year. You say on which day it starts by editing the listing.
+- [Weekday](https://felipebossolani.github.io/bleedos/play/weekday/): Give today's date and your birthday: it tells the day of the week you were born, and how much of your life went in sleeping, eating and working.
+- [3-D plot](https://felipebossolani.github.io/bleedos/play/3-d-plot/): Draws a surface in three dimensions with nothing but asterisks. Change one line of the listing to see another function.
+- [Bounce](https://felipebossolani.github.io/bleedos/play/bounce/): Throw a ball and see it bounce, drawn on its side with one character for each instant.
+- [Change](https://felipebossolani.github.io/bleedos/play/change/): Give a price and a payment, and it counts the change in bills and coins.
+- [Chemist](https://felipebossolani.github.io/bleedos/play/chemist/): Dilute an acid that does not exist, in the right proportion, or lose one of your nine lives.
+- [Diamond](https://felipebossolani.github.io/bleedos/play/diamond/): Fills the screen with diamonds of the size you choose.
+- [Hello](https://felipebossolani.github.io/bleedos/play/hello/): A computer that asks about your problems and always has advice, usually before asking for its fee.
+- [Kinema](https://felipebossolani.github.io/bleedos/play/kinema/): Three physics questions about a ball thrown upwards, with numbers that change each time.
+- [Literature quiz](https://felipebossolani.github.io/bleedos/play/literature-quiz/): Four questions about children's books.
+- [Math dice](https://felipebossolani.github.io/bleedos/play/math-dice/): Adds two dice with a child, and draws them too.
+- [Name](https://felipebossolani.github.io/bleedos/play/name/): Writes your name backwards, and in alphabetical order.
+- [Rock, scissors, paper](https://felipebossolani.github.io/bleedos/play/rock-scissors-paper/): Rock, scissors, paper against the computer, for as many games as you can take.
+- [Synonym](https://felipebossolani.github.io/bleedos/play/synonym/): A small vocabulary drill: it gives a word and you answer with a synonym.
+- [Train](https://felipebossolani.github.io/bleedos/play/train/): The classic school problem about a car and a train, with new numbers each time.
+
+## Programming
+
+- [GW-BASIC](https://felipebossolani.github.io/bleedos/play/gw-basic/): The BASIC that came with so many PCs. Type a line with a number and it becomes part of the program, RUN runs it, SAVE keeps it. Microsoft opened the source code in 2020.
+- [Microsoft Macro Assembler](https://felipebossolani.github.io/bleedos/play/microsoft-macro-assembler/): MASM and LINK from 1982, opened by Microsoft together with MS-DOS 2.0. The disk builds a small .COM program in front of you, and you can write your own with EDLIN.
+- [TinyASM](https://felipebossolani.github.io/bleedos/play/tinyasm/): A small assembler for the 8086 by Oscar Toledo G. It turns a text file into a program that DOS can run, and the disk has one to start with.
+- [uHex](https://felipebossolani.github.io/bleedos/play/uhex/): A hexadecimal editor by Mateusz Viste. See and change every byte of a file.
+- [rcal](https://felipebossolani.github.io/bleedos/play/rcal/): A calculator for the DOS prompt by Mateusz Viste.

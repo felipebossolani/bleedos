@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Reverse online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="A list of numbers out of order, and only one move: reverse the first few. Put the list in order with as few moves as you can. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/reverse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/reverse/">
+<meta property="og:title" content="Play Reverse online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="A list of numbers out of order, and only one move: reverse the first few. Put the list in order with as few moves as you can. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/reverse.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Reverse","description":"A list of numbers out of order, and only one move: reverse the first few. Put the list in order with as few moves as you can.","url":"https://felipebossolani.github.io/bleedos/play/reverse/","image":"https://felipebossolani.github.io/bleedos/img/play/reverse.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Reverse","item":"https://felipebossolani.github.io/bleedos/play/reverse/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Reverse online</h1>
+<div class="intro">
+<div>
+<p class="lead">A list of numbers out of order, and only one move: reverse the first few. Put the list in order with as few moves as you can.</p>
+<a class="play" href="../../?play=reverse">Play Reverse</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/reverse.png" width="640" height="400" alt="Screen of Reverse on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>TO DO IS ARRANGE A LIST OF NUMBERS (1 THROUGH 9 )
+IN NUMERICAL ORDER FROM LEFT TO RIGHT.  TO MOVE, YOU
+TELL ME HOW MANY NUMBERS (COUNTING FROM THE LEFT) TO
+REVERSE.  FOR EXAMPLE, IF THE CURRENT LIST IS:
+
+2 3 4 5 1 6 7 8 9
+
+AND YOU REVERSE 4, THE RESULT WILL BE:
+
+5 4 3 2 1 6 7 8 9
+
+NOW IF YOU REVERSE 5, YOU WIN!
+
+1 2 3 4 5 6 7 8 9
+
+NO DOUBT YOU WILL LIKE THIS GAME, BUT
+IF YOU WANT TO QUIT, REVERSE 0 (ZERO).
+
+
+HERE WE GO ... THE LIST IS:
+
+ 2  6  8  7  1  5  9  3  4
+
+HOW MANY SHALL I REVERSE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>62 lines of REVERSE.BAS</summary><pre>10 PRINT TAB(32);&#34;REVERSE&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+100 PRINT &#34;REVERSE -- A GAME OF SKILL&#34;: PRINT
+130 DIM A(20)
+140 REM *** N=NUMBER OF NUMBERS
+150 N=9
+160 PRINT &#34;DO YOU WANT THE RULES&#34;;
+170 INPUT A$
+180 IF A$=&#34;NO&#34; THEN 210
+190 GOSUB 710
+200 REM *** MAKE A RANDOM LIST A(1) TO A(N)
+210 A(1)=INT((N-1)*RND(1)+2)
+220 FOR K=2 TO N
+230 A(K)=INT(N*RND(1)+1)
+240 FOR J=1 TO K-1
+250 IF A(K)=A(J) THEN 230
+260 NEXT J:NEXT K
+280 REM *** PRINT ORIGINAL LIST AND START GAME
+290 PRINT: PRINT &#34;HERE WE GO ... THE LIST IS:&#34;
+310 T=0
+320 GOSUB 610
+330 PRINT &#34;HOW MANY SHALL I REVERSE&#34;;
+340 INPUT R
+350 IF R=0 THEN 520
+360 IF R&#60;=N THEN 390
+370 PRINT &#34;OOPS! TOO MANY! I CAN REVERSE AT MOST&#34;;N:GOTO 330
+390 T=T+1
+400 REM *** REVERSE R NUMBERS AND PRINT NEW LIST
+410 FOR K=1 TO INT(R/2)
+420 Z=A(K)
+430 A(K)=A(R-K+1)
+440 A(R-K+1)=Z
+450 NEXT K
+460 GOSUB 610
+470 REM *** CHECK FOR A WIN
+480 FOR K=1 TO N
+490 IF A(K)&#60;&#62;K THEN 330
+500 NEXT K
+510 PRINT &#34;YOU WON IT IN&#34;;T;&#34;MOVES!!!&#34;:PRINT
+520 PRINT
+530 PRINT &#34;TRY AGAIN (YES OR NO)&#34;;
+540 INPUT A$
+550 IF A$=&#34;YES&#34; THEN 210
+560 PRINT: PRINT &#34;O.K. HOPE YOU HAD FUN!!&#34;:GOTO 999
+600 REM *** SUBROUTINE TO PRINT LIST
+610 PRINT:FOR K=1 TO N:PRINT A(K);:NEXT K
+650 PRINT:PRINT:RETURN
+700 REM *** SUBROUTINE TO PRINT THE RULES
+710 PRINT:PRINT &#34;THIS IS THE GAME OF 'REVERSE'.  TO WIN, ALL YOU HAVE&#34;
+720 PRINT &#34;TO DO IS ARRANGE A LIST OF NUMBERS (1 THROUGH&#34;;N;&#34;)&#34;
+730 PRINT &#34;IN NUMERICAL ORDER FROM LEFT TO RIGHT.  TO MOVE, YOU&#34;
+740 PRINT &#34;TELL ME HOW MANY NUMBERS (COUNTING FROM THE LEFT) TO&#34;
+750 PRINT &#34;REVERSE.  FOR EXAMPLE, IF THE CURRENT LIST IS:&#34;
+760 PRINT:PRINT &#34;2 3 4 5 1 6 7 8 9&#34;
+770 PRINT:PRINT &#34;AND YOU REVERSE 4, THE RESULT WILL BE:&#34;
+780 PRINT:PRINT &#34;5 4 3 2 1 6 7 8 9&#34;
+790 PRINT:PRINT &#34;NOW IF YOU REVERSE 5, YOU WIN!&#34;
+800 PRINT:PRINT &#34;1 2 3 4 5 6 7 8 9&#34;:PRINT
+810 PRINT &#34;NO DOUBT YOU WILL LIKE THIS GAME, BUT&#34;
+820 PRINT &#34;IF YOU WANT TO QUIT, REVERSE 0 (ZERO).&#34;:PRINT: RETURN
+999 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

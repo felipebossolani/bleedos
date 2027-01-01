@@ -23,8 +23,9 @@ is in [web/js/library.js](../../web/js/library.js).
 | `7iles/` | MIT, Sylvain Maltais | [7iles](https://github.com/gladir/7iles) at `ead70a7`, `BIN16/` | Same repository |
 | `masm/` | MIT, Microsoft | [microsoft/MS-DOS](https://github.com/microsoft/MS-DOS), `v2.0/bin/` | Microsoft released these three as programs |
 
-The BASIC games have short names and DOS line ends. Two of them needed changes to run on GW-BASIC: spaces around the
-words TO, AND and STEP in ten lines of `STARTREK.BAS`, and two semicolons in line 658 of `STOCKS.BAS`. Sine Wave does
+The BASIC games have short names and DOS line ends. Three of them needed changes to run on GW-BASIC: spaces around the
+words TO, AND and STEP in ten lines of `STARTREK.BAS`, two semicolons in line 658 of `STOCKS.BAS`,
+and line 235 of `AWARI.BAS`, because GW-BASIC wants a NEXT after each FOR. Sine Wave does
 not run on GW-BASIC and Russian Roulette was left out because of its subject. `MENU.BAS`, on the same disks, is ours and
 is written by [web/js/basic-games.js](../../web/js/basic-games.js).
 

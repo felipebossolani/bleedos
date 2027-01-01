@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bombardment online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Four hidden platoons on each side and 25 outposts. Fire at one each turn and hope the computer misses yours. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bombardment/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bombardment/">
+<meta property="og:title" content="Play Bombardment online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Four hidden platoons on each side and 25 outposts. Fire at one each turn and hope the computer misses yours. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bombardment.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bombardment","description":"Four hidden platoons on each side and 25 outposts. Fire at one each turn and hope the computer misses yours.","url":"https://felipebossolani.github.io/bleedos/play/bombardment/","image":"https://felipebossolani.github.io/bleedos/img/play/bombardment.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bombardment","item":"https://felipebossolani.github.io/bleedos/play/bombardment/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bombardment online</h1>
+<div class="intro">
+<div>
+<p class="lead">Four hidden platoons on each side and 25 outposts. Fire at one each turn and hope the computer misses yours.</p>
+<a class="play" href="../../?play=bombardment">Play Bombardment</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bombardment.png" width="640" height="400" alt="Screen of Bombardment on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>GOOD LUCK... AND TELL US WHERE YOU WANT THE BODIES SENT!
+
+TEAR OFF MATRIX AND USE IT TO CHECK OFF THE NUMBERS.
+
+
+
+
+
+ 1             2             3             4             5
+ 6             7             8             9             10
+ 11            12            13            14            15
+ 16            17            18            19            20
+ 21            22            23            24            25
+
+
+
+
+
+
+
+
+
+
+WHAT ARE YOUR FOUR POSITIONS?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>93 lines of BOMBARD.BAS</summary><pre>10 PRINT TAB(33);&#34;BOMBARDMENT&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+100 PRINT &#34;YOU ARE ON A BATTLEFIELD WITH 4 PLATOONS AND YOU&#34;
+110 PRINT &#34;HAVE 25 OUTPOSTS AVAILABLE WHERE THEY MAY BE PLACED.&#34;
+120 PRINT &#34;YOU CAN ONLY PLACE ONE PLATOON AT ANY ONE OUTPOST.&#34;
+130 PRINT &#34;THE COMPUTER DOES THE SAME WITH ITS FOUR PLATOONS.&#34;
+135 PRINT
+140 PRINT &#34;THE OBJECT OF THE GAME IS TO FIRE MISSLES AT THE&#34;
+150 PRINT &#34;OUTPOSTS OF THE COMPUTER.  IT WILL DO THE SAME TO YOU.&#34;
+160 PRINT &#34;THE ONE WHO DESTROYS ALL FOUR OF THE ENEMY'S PLATOONS&#34;
+170 PRINT &#34;FIRST IS THE WINNER.&#34;
+180 PRINT
+190 PRINT &#34;GOOD LUCK... AND TELL US WHERE YOU WANT THE BODIES SENT!&#34;
+200 PRINT
+210 PRINT &#34;TEAR OFF MATRIX AND USE IT TO CHECK OFF THE NUMBERS.&#34;
+220 FOR R=1 TO 5: PRINT: NEXT R
+260 DIM M(100)
+270 FOR R=1 TO 5
+280 I=(R-1)*5+1
+290 PRINT I,I+1,I+2,I+3,I+4
+300 NEXT R
+350 FOR R=1 TO 10: PRINT: NEXT R
+380 C=INT(RND(1)*25)+1
+390 D=INT(RND(1)*25)+1
+400 E=INT(RND(1)*25)+1
+410 F=INT(RND(1)*25)+1
+420 IF C=D THEN 390
+430 IF C=E THEN 400
+440 IF C=F THEN 410
+450 IF D=E THEN 400
+460 IF D=F THEN 410
+470 IF E=F THEN 410
+480 PRINT &#34;WHAT ARE YOUR FOUR POSITIONS&#34;;
+490 INPUT G,H,K,L
+495 PRINT
+500 PRINT &#34;WHERE DO YOU WISH TO FIRE YOUR MISSLE&#34;;
+510 INPUT Y
+520 IF Y=C THEN 710
+530 IF Y=D THEN 710
+540 IF Y=E THEN 710
+550 IF Y=F THEN 710
+560 GOTO 630
+570 M=INT(RND(1)*25)+1
+575 GOTO 1160
+580 IF X=G THEN 920
+590 IF X=H THEN 920
+600 IF X=L THEN 920
+610 IF X=K THEN 920
+620 GOTO 670
+630 PRINT &#34;HA, HA YOU MISSED. MY TURN NOW:&#34;
+640 PRINT: PRINT: GOTO 570
+670 PRINT &#34;I MISSED YOU, YOU DIRTY RAT. I PICKED&#34;;M&#34;. YOUR TURN:&#34;
+680 PRINT: PRINT: GOTO 500
+710 Q=Q+1
+720 IF Q=4 THEN 890
+730 PRINT &#34;YOU GOT ONE OF MY OUTPOSTS!&#34;
+740 IF Q=1 THEN 770
+750 IF Q=2 THEN 810
+760 IF Q=3 THEN 850
+770 PRINT &#34;ONE DOWN, THREE TO GO.&#34;
+780 PRINT: PRINT: GOTO 570
+810 PRINT &#34;TWO DOWN, TWO TO GO.&#34;
+820 PRINT: PRINT: GOTO 570
+850 PRINT &#34;THREE DOWN, ONE TO GO.&#34;
+860 PRINT: PRINT: GOTO 570
+890 PRINT &#34;YOU GOT ME, I'M GOING FAST. BUT I'LL GET YOU WHEN&#34;
+900 PRINT &#34;MY TRANSISTO&#38;S RECUP%RA*E!&#34;
+910 GOTO 1235
+920 Z=Z+1
+930 IF Z=4 THEN 1110
+940 PRINT &#34;I GOT YOU. IT WON'T BE LONG NOW. POST&#34;;X;&#34;WAS HIT.&#34;
+950 IF Z=1 THEN 990
+960 IF Z=2 THEN 1030
+970 IF Z=3 THEN 1070
+990 PRINT &#34;YOU HAVE ONLY THREE OUTPOSTS LEFT.&#34;
+1000 PRINT: PRINT: GOTO 500
+1030 PRINT &#34;YOU HAVE ONLY TWO OUTPOSTS LEFT.&#34;
+1040 PRINT: PRINT: GOTO 500
+1070 PRINT &#34;YOU HAVE ONLY ONE OUTPOST LEFT.&#34;
+1080 PRINT: PRINT: GOTO 500
+1110 PRINT &#34;YOU'RE DEAD. YOUR LAST OUTPOST WAS AT&#34;;X;&#34;. HA, HA, HA.&#34;
+1120 PRINT &#34;BETTER LUCK NEXT TIME.&#34;
+1150 GOTO 1235
+1160 P=P+1
+1170 N=P-1
+1180 FOR T=1 TO N
+1190 IF M=M(T) THEN 570
+1200 NEXT T
+1210 X=M
+1220 M(P)=M
+1230 GOTO 580
+1235 END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

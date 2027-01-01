@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Literature quiz online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Four questions about children's books. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/literature-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/literature-quiz/">
+<meta property="og:title" content="Play Literature quiz online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Four questions about children's books. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/literature-quiz.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Literature quiz","description":"Four questions about children's books.","url":"https://felipebossolani.github.io/bleedos/play/literature-quiz/","image":"https://felipebossolani.github.io/bleedos/img/play/literature-quiz.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Literature quiz","item":"https://felipebossolani.github.io/bleedos/play/literature-quiz/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Literature quiz online</h1>
+<div class="intro">
+<div>
+<p class="lead">Four questions about children's books.</p>
+<a class="play" href="../../?play=literature-quiz">Play Literature quiz</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/literature-quiz.png" width="640" height="400" alt="Screen of Literature quiz on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                        LITERATURE QUIZ
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+TEST YOUR KNOWLEDGE OF CHILDREN'S LITERATURE.
+
+THIS IS A MULTIPLE-CHOICE QUIZ.
+TYPE A 1, 2, 3, OR 4 AFTER THE QUESTION MARK.
+
+GOOD LUCK!
+
+
+IN PINOCCHIO, WHAT WAS THE NAME OF THE CAT
+1)TIGGER, 2)CICERO, 3)FIGARO, 4)GUIPETTO? 3
+VERY GOOD!  HERE'S ANOTHER.
+
+
+FROM WHOSE GARDEN DID BUGS BUNNY STEAL THE CARROTS?
+1)MR. NIXON'S, 2)ELMER FUDD'S, 3)CLEM JUDD'S, 4)STROMBOLI'S?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>49 lines of LITQUIZ.BAS</summary><pre>1 PRINT TAB(25);&#34;LITERATURE QUIZ&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+5 R=0
+10 PRINT &#34;TEST YOUR KNOWLEDGE OF CHILDREN'S LITERATURE.&#34;
+12 PRINT: PRINT &#34;THIS IS A MULTIPLE-CHOICE QUIZ.&#34;
+13 PRINT &#34;TYPE A 1, 2, 3, OR 4 AFTER THE QUESTION MARK.&#34;
+15 PRINT: PRINT &#34;GOOD LUCK!&#34;: PRINT: PRINT
+40 PRINT &#34;IN PINOCCHIO, WHAT WAS THE NAME OF THE CAT&#34;
+42 PRINT &#34;1)TIGGER, 2)CICERO, 3)FIGARO, 4)GUIPETTO&#34;;
+43 INPUT A: IF A=3 THEN 46
+44 PRINT &#34;SORRY...FIGARO WAS HIS NAME.&#34;: GOTO 50
+46 PRINT &#34;VERY GOOD!  HERE'S ANOTHER.&#34;
+47 R=R+1
+50 PRINT: PRINT
+51 PRINT &#34;FROM WHOSE GARDEN DID BUGS BUNNY STEAL THE CARROTS?&#34;
+52 PRINT &#34;1)MR. NIXON'S, 2)ELMER FUDD'S, 3)CLEM JUDD'S, 4)STROMBOLI'S&#34;;
+53 INPUT A: IF A=2 THEN 56
+54 PRINT &#34;TOO BAD...IT WAS ELMER FUDD'S GARDEN.&#34;: GOTO 60
+56 PRINT &#34;PRETTY GOOD!&#34;
+57 R=R+1
+60 PRINT: PRINT
+61 PRINT &#34;IN THE WIZARD OF OS, DOROTHY'S DOG WAS NAMED&#34;
+62 PRINT &#34;1)CICERO, 2)TRIXIA, 3)KING, 4)TOTO&#34;;
+63 INPUT A: IF A=4 THEN 66
+64 PRINT &#34;BACK TO THE BOOKS,...TOTO WAS HIS NAME.&#34;: GOTO 70
+66 PRINT &#34;YEA!  YOU'RE A REAL LITERATURE GIANT.&#34;
+67 R=R+1
+70 PRINT:PRINT
+71 PRINT &#34;WHO WAS THE FAIR MAIDEN WHO ATE THE POISON APPLE&#34;
+72 PRINT &#34;1)SLEEPING BEAUTY, 2)CINDERELLA, 3)SNOW WHITE, 4)WENDY&#34;;
+73 INPUT A: IF A=3 THEN 76
+74 PRINT &#34;OH, COME ON NOW...IT WAS SNOW WHITE.&#34;
+75 GOTO 80
+76 PRINT &#34;GOOD MEMORY!&#34;
+77 R=R+1
+80 PRINT:PRINT
+85 IF R=4 THEN 100
+90 IF R&#60;2 THEN 200
+92 PRINT &#34;NOT BAD, BUT YOU MIGHT SPEND A LITTLE MORE TIME&#34;
+94 PRINT &#34;READING THE NURSERY GREATS.&#34;
+96 STOP
+100 PRINT &#34;WOW!  THAT'S SUPER!  YOU REALLY KNOW YOUR NURSERY&#34;
+110 PRINT &#34;YOUR NEXT QUIZ WILL BE ON 2ND CENTURY CHINESE&#34;
+120 PRINT &#34;LITERATURE (HA, HA, HA)&#34;
+130 STOP
+200 PRINT &#34;UGH.  THAT WAS DEFINITELY NOT TOO SWIFT.  BACK TO&#34;
+205 PRINT &#34;NURSERY SCHOOL FOR YOU, MY FRIEND.&#34;
+999 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

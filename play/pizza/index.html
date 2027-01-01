@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Pizza online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="You deliver pizzas in Hyattsville, and the map has only letters and numbers. Read it well, or the wrong house calls. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/pizza/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/pizza/">
+<meta property="og:title" content="Play Pizza online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="You deliver pizzas in Hyattsville, and the map has only letters and numbers. Read it well, or the wrong house calls. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/pizza.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Pizza","description":"You deliver pizzas in Hyattsville, and the map has only letters and numbers. Read it well, or the wrong house calls.","url":"https://felipebossolani.github.io/bleedos/play/pizza/","image":"https://felipebossolani.github.io/bleedos/img/play/pizza.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Pizza","item":"https://felipebossolani.github.io/bleedos/play/pizza/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Pizza online</h1>
+<div class="intro">
+<div>
+<p class="lead">You deliver pizzas in Hyattsville, and the map has only letters and numbers. Read it well, or the wrong house calls.</p>
+<a class="play" href="../../?play=pizza">Play Pizza</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/pizza.png" width="640" height="400" alt="Screen of Pizza on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>-
+2     E     F     G     H     2
+-
+-
+-
+-
+1     A     B     C     D     1
+-
+-
+-
+-
+ -----1-----2-----3-----4-----
+
+THE OUTPUT IS A MAP OF THE HOMES WHERE
+YOU ARE TO SEND PIZZAS.
+
+YOUR JOB IS TO GIVE A TRUCK DRIVER
+THE LOCATION OR COORDINATES OF THE
+HOME ORDERING THE PIZZA.
+
+DO YOU NEED MORE DIRECTIONS? NO
+
+HELLO ADA'S PIZZA.  THIS IS B.  PLEASE SEND A PIZZA.
+  DRIVER TO ADA:  WHERE DOES B LIVE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>68 lines of PIZZA.BAS</summary><pre>5 PRINT TAB(33);&#34;PIZZA&#34;
+10 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+15 PRINT: PRINT: PRINT
+20 DIM S$(16),M$(4)
+30 PRINT &#34;PIZZA DELIVERY GAME&#34;: PRINT
+50 INPUT &#34;WHAT IS YOUR FIRST NAME&#34;;N$: PRINT
+80 PRINT &#34;HI, &#34;;N$;&#34;.  IN THIS GAME YOU ARE TO TAKE ORDERS&#34;
+90 PRINT &#34;FOR PIZZAS.  THEN YOU ARE TO TELL A DELIVERY BOY&#34;
+100 PRINT &#34;WHERE TO DELIVER THE ORDERED PIZZAS.&#34;: PRINT: PRINT
+140 FOR I=1 TO 16
+150 READ S$(I)
+160 NEXT I
+170 FOR I=1 TO 4
+180 READ M$(I)
+190 NEXT I
+200 DATA &#34;A&#34;,&#34;B&#34;,&#34;C&#34;,&#34;D&#34;,&#34;E&#34;,&#34;F&#34;,&#34;G&#34;,&#34;H&#34;,&#34;I&#34;,&#34;J&#34;,&#34;K&#34;,&#34;L&#34;,&#34;M&#34;,&#34;N&#34;,&#34;O&#34;
+210 DATA &#34;P&#34;,&#34;1&#34;,&#34;2&#34;,&#34;3&#34;,&#34;4&#34;
+230 PRINT &#34;MAP OF THE CITY OF HYATTSVILLE&#34;: PRINT
+250 PRINT &#34; -----1-----2-----3-----4-----&#34;
+260 K=4
+270 FOR I=1 TO 4
+280 PRINT &#34;-&#34;: PRINT &#34;-&#34;: PRINT&#34;-&#34;: PRINT &#34;-&#34;
+320 PRINT M$(K);
+330 S1=16-4*I+1
+340 PRINT &#34;     &#34;;S$(S1);&#34;     &#34;;S$(S1+1);&#34;     &#34;;S$(S1+2);&#34;     &#34;;
+350 PRINT S$(S1+3);&#34;     &#34;;M$(K)
+380 K=K-1
+390 NEXT I
+400 PRINT &#34;-&#34;: PRINT &#34;-&#34;: PRINT &#34;-&#34;: PRINT &#34;-&#34;
+440 PRINT &#34; -----1-----2-----3-----4-----&#34;: PRINT
+460 PRINT &#34;THE OUTPUT IS A MAP OF THE HOMES WHERE&#34;
+470 PRINT &#34;YOU ARE TO SEND PIZZAS.&#34;: PRINT
+490 PRINT &#34;YOUR JOB IS TO GIVE A TRUCK DRIVER&#34;
+500 PRINT &#34;THE LOCATION OR COORDINATES OF THE&#34;
+510 PRINT &#34;HOME ORDERING THE PIZZA.&#34;: PRINT
+520 INPUT &#34;DO YOU NEED MORE DIRECTIONS&#34;;A$
+530 IF A$=&#34;YES&#34; THEN 590
+540 IF A$=&#34;NO&#34; THEN 750
+550 PRINT &#34;'YES' OR 'NO' PLEASE, NOW THEN,&#34;: GOTO 520
+590 PRINT: PRINT &#34;SOMEBODY WILL ASK FOR A PIZZA TO BE&#34;
+600 PRINT &#34;DELIVERED.  THEN A DELIVERY BOY WILL&#34;
+610 PRINT &#34;ASK YOU FOR THE LOCATION.&#34;:PRINT &#34;     EXAMPLE:&#34;
+620 PRINT &#34;THIS IS J.  PLEASE SEND A PIZZA.&#34;
+640 PRINT &#34;DRIVER TO &#34;;N$;&#34;.  WHERE DOES J LIVE?&#34;
+650 PRINT &#34;YOUR ANSWER WOULD BE 2,3&#34;: PRINT
+660 INPUT &#34;UNDERSTAND&#34;;A$
+670 IF A$=&#34;YES&#34; THEN 690
+680 PRINT &#34;THIS JOB IS DEFINITELY TOO DIFFICULT FOR YOU. THANKS ANYWAY&#34;
+685 GOTO 999
+690 PRINT &#34;GOOD.  YOU ARE NOW READY TO START TAKING ORDERS.&#34;: PRINT
+700 PRINT &#34;GOOD LUCK!!&#34;: PRINT
+750 FOR I=1 TO 5
+760 S=INT(RND(1)*16+1): PRINT
+770 PRINT &#34;HELLO &#34;;N$;&#34;'S PIZZA.  THIS IS &#34;;S$(S);&#34;.&#34;;
+775 PRINT &#34;  PLEASE SEND A PIZZA.&#34;
+780 PRINT &#34;  DRIVER TO &#34;;N$;&#34;:  WHERE DOES &#34;;S$(S);&#34; LIVE&#34;;
+790 INPUT A(1),A(2)
+870 T=A(1)+(A(2)-1)*4
+880 IF T=S THEN 920
+890 PRINT &#34;THIS IS &#34;;S$(T);&#34;.  I DID NOT ORDER A PIZZA.&#34;
+900 PRINT &#34;I LIVE AT &#34;;A(1);&#34;,&#34;;A(2)
+910 GOTO 780
+920 PRINT &#34;HELLO &#34;N$;&#34;.  THIS IS &#34;;S$(S);&#34;, THANKS FOR THE PIZZA.&#34;
+930 NEXT I
+940 PRINT: INPUT &#34;DO YOU WANT TO DELIVER MORE PIZZAS&#34;;A$
+960 IF A$=&#34;YES&#34; THEN 750
+970 PRINT: PRINT &#34;O.K. &#34;;N$;&#34;, SEE YOU LATER!&#34;:PRINT
+999 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

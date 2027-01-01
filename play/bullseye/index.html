@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bullseye online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Darts for up to twenty players. Three kinds of throw, each with its own odds, and the first to 200 points wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bullseye/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bullseye/">
+<meta property="og:title" content="Play Bullseye online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Darts for up to twenty players. Three kinds of throw, each with its own odds, and the first to 200 points wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bullseye.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bullseye","description":"Darts for up to twenty players. Three kinds of throw, each with its own odds, and the first to 200 points wins.","url":"https://felipebossolani.github.io/bleedos/play/bullseye/","image":"https://felipebossolani.github.io/bleedos/img/play/bullseye.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bullseye","item":"https://felipebossolani.github.io/bleedos/play/bullseye/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bullseye online</h1>
+<div class="intro">
+<div>
+<p class="lead">Darts for up to twenty players. Three kinds of throw, each with its own odds, and the first to 200 points wins.</p>
+<a class="play" href="../../?play=bullseye">Play Bullseye</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bullseye.png" width="640" height="400" alt="Screen of Bullseye on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#sports">Sports</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>IN THIS GAME, UP TO 20 PLAYERS THROW DARTS AT A TARGET
+WITH 10, 20, 30, AND 40 POINT ZONES.  THE OBJECTIVE IS
+TO GET 200 POINTS.
+
+THROW              DESCRIPTION              PROBABLE SCORE
+ 1                 FAST OVERARM             BULLSEYE OR COMPLETE MISS
+ 2                 CONTROLLED OVERARM       10, 20 OR 30 POINTS
+ 3                 UNDERARM                 ANYTHING
+
+HOW MANY PLAYERS? 1
+
+NAME OF PLAYER # 1 ? ADA
+
+ROUND 1
+---------
+
+ADA'S THROW? 1
+MISSED THE TARGET!  TOO BAD.
+TOTAL SCORE = 0
+
+ROUND 2
+---------
+
+ADA'S THROW?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>37 lines of BULLSEYE.BAS</summary><pre>5 PRINT TAB(32);&#34;BULLSEYE&#34;
+10 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+20 PRINT:PRINT:PRINT
+30 PRINT &#34;IN THIS GAME, UP TO 20 PLAYERS THROW DARTS AT A TARGET&#34;
+40 PRINT &#34;WITH 10, 20, 30, AND 40 POINT ZONES.  THE OBJECTIVE IS&#34;
+50 PRINT &#34;TO GET 200 POINTS.&#34;: PRINT
+60 PRINT &#34;THROW&#34;,TAB(20);&#34;DESCRIPTION&#34;;TAB(45);&#34;PROBABLE SCORE&#34;
+70 PRINT&#34; 1&#34;;TAB(20);&#34;FAST OVERARM&#34;;TAB(45);&#34;BULLSEYE OR COMPLETE MISS&#34;
+80 PRINT&#34; 2&#34;;TAB(20);&#34;CONTROLLED OVERARM&#34;;TAB(45);&#34;10, 20 OR 30 POINTS&#34;
+90 PRINT&#34; 3&#34;;TAB(20);&#34;UNDERARM&#34;;TAB(45);&#34;ANYTHING&#34;:PRINT
+100 DIM A$(20),S(20),W(10): M=0: R=0: FOR I=1 TO 20: S(I)=0: NEXT I
+110 INPUT &#34;HOW MANY PLAYERS&#34;;N: PRINT
+120 FOR I=1 TO N
+130 PRINT &#34;NAME OF PLAYER #&#34;;I;:INPUT A$(I)
+140 NEXT I
+150 R=R+1: PRINT: PRINT &#34;ROUND&#34;;R:PRINT &#34;---------&#34;
+160 FOR I=1 TO N
+170 PRINT: PRINT A$(I)&#34;'S THROW&#34;;: INPUT T
+180 IF T&#60;1 OR T&#62;3 THEN PRINT &#34;INPUT 1, 2, OR 3!&#34;: GOTO 170
+190 ON T GOTO 200, 210, 200
+200 P1=.65: P2=.55: P3=.5: P4=.5: GOTO 230
+210 P1=.99: P2=.77: P3=.43: P4=.01: GOTO 230
+220 P1=.95: P2=.75: P3=.45: P4=.05
+230 U=RND(1)
+240 IF U&#62;=P1 THEN PRINT &#34;BULLSEYE!!  40 POINTS!&#34;:B=40: GOTO 290
+250 IF U&#62;=P2 THEN PRINT &#34;30-POINT ZONE!&#34;:B=30: GOTO 290
+260 IF U&#62;=P3 THEN PRINT &#34;20-POINT ZONE&#34;:B=20: GOTO 290
+270 IF U&#62;=P4 THEN PRINT &#34;WHEW!  10 POINTS.&#34;:B=10: GOTO 290
+280 PRINT &#34;MISSED THE TARGET!  TOO BAD.&#34;: B=0
+290 S(I)=S(I)+B: PRINT &#34;TOTAL SCORE =&#34;;S(I): NEXT I
+300 FOR I=1 TO N
+310 IF S(I)&#62;=200 THEN M=M+1: W(M)=I
+320 NEXT I
+330 IF M=0 THEN 150
+340 PRINT: PRINT &#34;WE HAVE A WINNER!!&#34;: PRINT
+350 FOR I=1 TO M: PRINT A$(W(I));&#34; SCORED&#34;;S(W(I));&#34;POINTS.&#34;: NEXT I
+360 PRINT: PRINT &#34;THANKS FOR THE GAME.&#34;: END</pre></details>
+<h2>More on the disk Sports</h2>
+<ul class="names"><li><a href="../../play/basketball/">Basketball</a></li><li><a href="../../play/football/">Football</a></li><li><a href="../../play/football-dartmouth/">Football: Dartmouth</a></li><li><a href="../../play/golf/">Golf</a></li><li><a href="../../play/hockey/">Hockey</a></li><li><a href="../../play/boxing/">Boxing</a></li><li><a href="../../play/bowling/">Bowling</a></li><li><a href="../../play/bullfight/">Bullfight</a></li><li><a href="../../play/slalom/">Slalom</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

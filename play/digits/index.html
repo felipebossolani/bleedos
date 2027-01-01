@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Digits online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="You write thirty digits, only 0, 1 and 2, and the computer tries to guess each one before you type it. It looks for your patterns, and it usually finds them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/digits/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/digits/">
+<meta property="og:title" content="Play Digits online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="You write thirty digits, only 0, 1 and 2, and the computer tries to guess each one before you type it. It looks for your patterns, and it usually finds them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/digits.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Digits","description":"You write thirty digits, only 0, 1 and 2, and the computer tries to guess each one before you type it. It looks for your patterns, and it usually finds them.","url":"https://felipebossolani.github.io/bleedos/play/digits/","image":"https://felipebossolani.github.io/bleedos/img/play/digits.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Digits","item":"https://felipebossolani.github.io/bleedos/play/digits/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Digits online</h1>
+<div class="intro">
+<div>
+<p class="lead">You write thirty digits, only 0, 1 and 2, and the computer tries to guess each one before you type it. It looks for your patterns, and it usually finds them.</p>
+<a class="play" href="../../?play=digits">Play Digits</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/digits.png" width="640" height="400" alt="Screen of Digits on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                DIGITS
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+THIS IS A GAME OF GUESSING.
+FOR INSTRUCTIONS, TYPE '1', ELSE TYPE '0'? 1
+
+PLEASE TAKE A PIECE OF PAPER AND WRITE DOWN
+THE DIGITS '0', '1', OR '2' THIRTY TIMES AT RANDOM.
+ARRANGE THEM IN THREE LINES OF TEN DIGITS EACH.
+I WILL ASK FOR THEN TEN AT A TIME.
+I WILL ALWAYS GUESS THEM FIRST AND THEN LOOK AT YOUR
+NEXT NUMBER TO SEE IF I WAS RIGHT. BY PURE LUCK,
+I OUGHT TO BE RIGHT TEN TIMES. BUT I HOPE TO DO BETTER
+THAN THAT *****
+
+
+
+TEN NUMBERS, PLEASE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>78 lines of DIGITS.BAS</summary><pre>10 PRINT TAB(33);&#34;DIGITS&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+210 PRINT &#34;THIS IS A GAME OF GUESSING.&#34;
+220 PRINT &#34;FOR INSTRUCTIONS, TYPE '1', ELSE TYPE '0'&#34;;
+230 INPUT E
+240 IF E=0 THEN 360
+250 PRINT
+260 PRINT &#34;PLEASE TAKE A PIECE OF PAPER AND WRITE DOWN&#34;
+270 PRINT &#34;THE DIGITS '0', '1', OR '2' THIRTY TIMES AT RANDOM.&#34;
+280 PRINT &#34;ARRANGE THEM IN THREE LINES OF TEN DIGITS EACH.&#34;
+290 PRINT &#34;I WILL ASK FOR THEN TEN AT A TIME.&#34;
+300 PRINT &#34;I WILL ALWAYS GUESS THEM FIRST AND THEN LOOK AT YOUR&#34;
+310 PRINT &#34;NEXT NUMBER TO SEE IF I WAS RIGHT. BY PURE LUCK,&#34;
+320 PRINT &#34;I OUGHT TO BE RIGHT TEN TIMES. BUT I HOPE TO DO BETTER&#34;
+330 PRINT &#34;THAN THAT *****&#34;
+340 PRINT:PRINT
+360 READ A,B,C
+370 DATA 0,1,3
+380 DIM M(26,2),K(2,2),L(8,2)
+400 FOR I=0 TO 26: FOR J=0 TO 2: M(I,J)=1: NEXT J: NEXT I
+410 FOR I=0 TO 2: FOR J=0 TO 2: K(I,J)=9: NEXT J: NEXT I
+420 FOR I=0 TO 8: FOR J=0 TO 2: L(I,J)=3: NEXT J: NEXT I
+450 L(0,0)=2: L(4,1)=2: L(8,2)=2
+480 Z=26: Z1=8: Z2=2
+510 X=0
+520 FOR T=1 TO 3
+530 PRINT
+540 PRINT &#34;TEN NUMBERS, PLEASE&#34;;
+550 INPUT N(1),N(2),N(3),N(4),N(5),N(6),N(7),N(8),N(9),N(10)
+560 FOR I=1 TO 10
+570 W=N(I)-1
+580 IF W=SGN(W) THEN 620
+590 PRINT &#34;ONLY USE THE DIGITS '0', '1', OR '2'.&#34;
+600 PRINT &#34;LET'S TRY AGAIN.&#34;:GOTO 530
+620 NEXT I
+630 PRINT: PRINT &#34;MY GUESS&#34;,&#34;YOUR NO.&#34;,&#34;RESULT&#34;,&#34;NO. RIGHT&#34;:PRINT
+660 FOR U=1 TO 10
+670 N=N(U): S=0
+690 FOR J=0 TO 2
+700 S1=A*K(Z2,J)+B*L(Z1,J)+C*M(Z,J)
+710 IF S&#62;S1 THEN 760
+720 IF S&#60;S1 THEN 740
+730 IF RND(1)&#60;.5 THEN 760
+740 S=S1: G=J
+760 NEXT J
+770 PRINT &#34;  &#34;;G,&#34;   &#34;;N(U),
+780 IF G=N(U) THEN 810
+790 PRINT &#34; WRONG&#34;,X
+800 GOTO 880
+810 X=X+1
+820 PRINT &#34; RIGHT&#34;,X
+830 M(Z,N)=M(Z,N)+1
+840 L(Z1,N)=L(Z1,N)+1
+850 K(Z2,N)=K(Z2,N)+1
+860 Z=Z-INT(Z/9)*9
+870 Z=3*Z+N(U)
+880 Z1=Z-INT(Z/9)*9
+890 Z2=N(U)
+900 NEXT U
+910 NEXT T
+920 PRINT
+930 IF X&#62;10 THEN 980
+940 IF X&#60;10 THEN 1010
+950 PRINT &#34;I GUESSED EXACTLY 1/3 OF YOUR NUMBERS.&#34;
+960 PRINT &#34;IT'S A TIE GAME.&#34;
+970 GOTO 1030
+980 PRINT &#34;I GUESSED MORE THAN 1/3 OF YOUR NUMBERS.&#34;
+990 PRINT &#34;I WIN.&#34;: FOR Q=1 TO 10: PRINT CHR$(7);: NEXT Q
+1000 GOTO 1030
+1010 PRINT &#34;I GUESSED LESS THAN 1/3 OF YOUR NUMBERS.&#34;
+1020 PRINT &#34;YOU BEAT ME.  CONGRATULATIONS *****&#34;
+1030 PRINT
+1040 PRINT &#34;DO YOU WANT TO TRY AGAIN (1 FOR YES, 0 FOR NO)&#34;;
+1060 INPUT X
+1070 IF X=1 THEN 400
+1080 PRINT:PRINT &#34;THANKS FOR THE GAME.&#34;
+1090 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

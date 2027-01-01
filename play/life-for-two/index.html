@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Life for two online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Conway's Game of Life turned into a duel: two players add cells to the same board, and the survivor wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/life-for-two/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/life-for-two/">
+<meta property="og:title" content="Play Life for two online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Conway's Game of Life turned into a duel: two players add cells to the same board, and the survivor wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/life-for-two.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Life for two","description":"Conway's Game of Life turned into a duel: two players add cells to the same board, and the survivor wins.","url":"https://felipebossolani.github.io/bleedos/play/life-for-two/","image":"https://felipebossolani.github.io/bleedos/img/play/life-for-two.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Life for two","item":"https://felipebossolani.github.io/bleedos/play/life-for-two/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Life for two online</h1>
+<div class="intro">
+<div>
+<p class="lead">Conway's Game of Life turned into a duel: two players add cells to the same board, and the survivor wins.</p>
+<a class="play" href="../../?play=life-for-two">Play Life for two</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/life-for-two.png" width="640" height="400" alt="Screen of Life for two on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                LIFE2
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+         U.B. LIFE GAME
+
+PLAYER 1  - 3 LIVE PIECES.
+X,Y
+XXXXXX
+$$$$$$
+&#38;&#38;&#38;&#38;&#38;&#38;
+?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>83 lines of LIFE2.BAS</summary><pre>2 PRINT TAB(33);&#34;LIFE2&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT: PRINT: PRINT
+7 DIM N(6,6),K(18),A(16),X(2),Y(2)
+8 DATA 3,102,103,120,130,121,112,111,12
+9 DATA 21,30,1020,1030,1011,1021,1003,1002,1012
+10 FOR M=1 TO 18: READ K(M): NEXT M
+13 DATA -1,0,1,0,0,-1,0,1,-1,-1,1,-1,-1,1,1,1
+14 FOR O1= 1 TO 16: READ A(O1): NEXT O1
+20 GOTO 500
+50 FOR J=1 TO 5
+51 FOR K=1 TO 5
+55 IF N(J,K)&#62;99 THEN GOSUB 200
+60 NEXT K
+65 NEXT J
+90 K=0: M2=0: M3=0
+99 FOR J=0 TO 6: PRINT
+100 FOR K=0 TO 6
+101 IF J&#60;&#62;0 THEN IF J&#60;&#62;6 THEN 105
+102 IF K=6 THEN PRINT 0;: GOTO 125
+103 PRINT K;: GOTO 120
+105 IF K&#60;&#62;0 THEN IF K&#60;&#62;6 THEN 110
+106 IF J=6 THEN PRINT 0: GOTO 126
+107 PRINT J;: GOTO 120
+110 GOSUB 300
+120 NEXT K
+125 NEXT J
+126 RETURN
+200 B=1: IF N(J,K)&#62;999 THEN B=10
+220 FOR O1= 1 TO 15 STEP 2
+230 N(J+A(O1),K+A(O1+1))=N(J+A(O1),K+A(O1+1))+B
+231 NEXT O1
+239 RETURN
+300 IF N(J,K)&#60;3 THEN 399
+305 FOR O1=1 TO 18
+310 IF N(J,K)=K(O1) THEN 350
+315 NEXT O1
+320 GOTO 399
+350 IF O1&#62;9 THEN 360
+351 N(J,K)=100: M2=M2+1: PRINT &#34; * &#34;;
+355 RETURN
+360 N(J,K)=1000: M3=M3+1: PRINT &#34; # &#34;;
+365 RETURN
+399 N(J,K)=0: PRINT &#34;   &#34;;: RETURN
+500 PRINT TAB(10);&#34;U.B. LIFE GAME&#34;
+505 M2=0: M3=0
+510 FOR J=1 TO 5
+511 FOR K=1 TO 5
+515 N(J,K)=0
+516 NEXT K
+517 NEXT J
+519 FOR B=1 TO 2: P1=3: IF B=2 THEN P1=30
+520 PRINT:PRINT &#34;PLAYER&#34;;B;&#34; - 3 LIVE PIECES.&#34;
+535 FOR K1=1 TO 3: GOSUB 700
+540 N(X(B),Y(B))=P1: NEXT K1
+542 NEXT B
+559 GOSUB 90
+560 PRINT: GOSUB 50
+570 IF M2=0 THEN IF M3=0 THEN 574
+571 IF M3=0 THEN B=1: GOTO 575
+572 IF M2=0 THEN B=2: GOTO 575
+573 GOTO 580
+574 PRINT: PRINT &#34;A DRAW&#34;:GOTO 999
+575 PRINT: PRINT &#34;PLAYER&#34;;B;&#34;IS THE WINNER&#34;:GOTO 999
+580 FOR B=1 TO 2: PRINT: PRINT: PRINT &#34;PLAYER&#34;;B;: GOSUB 700
+581 IF B=99 THEN 560
+582 NEXT B
+586 N(X(1),Y(1))=100: N(X(2),Y(2))=1000
+596 GOTO 560
+700 PRINT &#34;X,Y&#34;:PRINT&#34;XXXXXX&#34;;CHR$(13);&#34;$$$$$$&#34;;CHR$(13);&#34;&#38;&#38;&#38;&#38;&#38;&#38;&#34;;
+701 PRINT CHR$(13);: INPUT Y(B),X(B)
+705 IF X(B)&#60;=5 THEN IF X(B)&#62;0 THEN 708
+706 GOTO 750
+708 IF Y(B)&#60;=5 THEN IF Y(B)&#62;0 THEN 715
+710 GOTO 750
+715 IF N(X(B),Y(B))&#60;&#62;0 THEN 750
+720 IF B=1 THEN RETURN
+725 IF X(1)=X(2) THEN IF Y(1)=Y(2) THEN 740
+730 RETURN
+740 PRINT &#34;SAME COORD.  SET TO 0&#34;
+741 N(X(B)+1,Y(B)+1)=0: B=99: RETURN
+750 PRINT &#34;ILLEGAL COORDS. RETYPE&#34;: GOTO 700
+999 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Gomoko online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Five in a row on a board of the size you choose. The book warns that the computer does not keep track of wins, so you must watch. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/gomoko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/gomoko/">
+<meta property="og:title" content="Play Gomoko online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Five in a row on a board of the size you choose. The book warns that the computer does not keep track of wins, so you must watch. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/gomoko.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Gomoko","description":"Five in a row on a board of the size you choose. The book warns that the computer does not keep track of wins, so you must watch.","url":"https://felipebossolani.github.io/bleedos/play/gomoko/","image":"https://felipebossolani.github.io/bleedos/img/play/gomoko.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Gomoko","item":"https://felipebossolani.github.io/bleedos/play/gomoko/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Gomoko online</h1>
+<div class="intro">
+<div>
+<p class="lead">Five in a row on a board of the size you choose. The book warns that the computer does not keep track of wins, so you must watch.</p>
+<a class="play" href="../../?play=gomoko">Play Gomoko</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/gomoko.png" width="640" height="400" alt="Screen of Gomoko on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                GOMOKO
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+WELCOME TO THE ORIENTAL GAME OF GOMOKO.
+
+THE GAME IS PLAYED ON AN N BY N GRID OF A SIZE
+THAT YOU SPECIFY.  DURING YOUR PLAY, YOU MAY COVER ONE GRID
+INTERSECTION WITH A MARKER. THE OBJECT OF THE GAME IS TO GET
+5 ADJACENT MARKERS IN A ROW -- HORIZONTALLY, VERTICALLY, OR
+DIAGONALLY.  ON THE BOARD DIAGRAM, YOUR MOVES ARE MARKED
+WITH A '1' AND THE COMPUTER MOVES WITH A '2'.
+
+THE COMPUTER DOES NOT KEEP TRACK OF WHO HAS WON.
+TO END THE GAME, TYPE -1,-1 FOR YOUR MOVE.
+
+WHAT IS YOUR BOARD SIZE (MIN 7/ MAX 19)?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>54 lines of GOMOKO.BAS</summary><pre>2 PRINT TAB(33);&#34;GOMOKO&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT:PRINT:PRINT
+8 DIM A(19,19)
+10 PRINT &#34;WELCOME TO THE ORIENTAL GAME OF GOMOKO.&#34;
+20 PRINT: PRINT &#34;THE GAME IS PLAYED ON AN N BY N GRID OF A SIZE&#34;
+30 PRINT &#34;THAT YOU SPECIFY.  DURING YOUR PLAY, YOU MAY COVER ONE GRID&#34;
+40 PRINT &#34;INTERSECTION WITH A MARKER. THE OBJECT OF THE GAME IS TO GET&#34;
+50 PRINT &#34;5 ADJACENT MARKERS IN A ROW -- HORIZONTALLY, VERTICALLY, OR&#34;
+60 PRINT &#34;DIAGONALLY.  ON THE BOARD DIAGRAM, YOUR MOVES ARE MARKED&#34;
+70 PRINT &#34;WITH A '1' AND THE COMPUTER MOVES WITH A '2'.&#34;
+80 PRINT: PRINT &#34;THE COMPUTER DOES NOT KEEP TRACK OF WHO HAS WON.&#34;
+90 PRINT &#34;TO END THE GAME, TYPE -1,-1 FOR YOUR MOVE.&#34;: PRINT
+110 PRINT &#34;WHAT IS YOUR BOARD SIZE (MIN 7/ MAX 19)&#34;;: INPUT N
+115 IF N&#62;6 THEN 117
+116 GOTO 120
+117 IF N&#60;20 THEN 210
+120 PRINT &#34;I SAID, THE MINIMUM IS 7, THE MAXIMUM IS 19.&#34;: GOTO 110
+210 FOR I=1 TO N:FOR J=1 TO N: A(I,J)=0: NEXT J: NEXT I
+300 PRINT: PRINT &#34;WE ALTERNATE MOVES.  YOU GO FIRST...&#34;: PRINT
+310 PRINT &#34;YOUR PLAY (I,J)&#34;;: INPUT I,J
+315 PRINT
+320 IF I=-1 THEN 980
+330 X=I: Y=J: GOSUB 910: IF L=1 THEN 410
+340 PRINT &#34;ILLEGAL MOVE.  TRY AGAIN...&#34;: GOTO 310
+410 IF A(I,J)=0 THEN 440
+420 PRINT &#34;SQUARE OCCUPIED.  TRY AGAIN...&#34;: GOTO 310
+440 A(I,J)=1
+500 REM *** COMPUTER TRIES AN INTELLIGENT MOVE ***
+510 FOR E=-1 TO 1: FOR F=-1 TO 1: IF E+F-E*F=0 THEN 590
+540 X=I+E: Y=J+F: GOSUB 910
+570 IF L=0 THEN 590
+580 IF A(X,Y)=1 THEN 710
+590 NEXT F: NEXT E
+600 REM *** COMPUTER TRIES A RANDOM MOVE ***
+610 X=INT(N*RND(1)+1): Y=INT(N*RND(1)+1): GOSUB 910: IF L=0 THEN 610
+650 IF A(X,Y)&#60;&#62;0 THEN 610
+660 A(X,Y)=2: GOSUB 810: GOTO 310
+710 X=I-E: Y=J-F: GOSUB 910
+750 IF L=0 THEN 610
+760 GOTO 650
+800 REM *** PRINT THE BOARD ***
+810 FOR I=1 TO N: FOR J=1 TO N: PRINT A(I,J);
+840 NEXT J: PRINT: NEXT I: PRINT: RETURN
+910 L=1: IF X&#60;1 THEN 970
+920 IF X&#62;N THEN 970
+930 IF Y&#60;1 THEN 970
+940 IF Y&#62;N THEN 970
+950 RETURN
+970 L=0: RETURN
+980 PRINT: PRINT &#34;THANKS FOR THE GAME!!&#34;
+985 PRINT &#34;PLAY AGAIN (1 FOR YES, 0 FOR NO)&#34;;: INPUT Q
+990 IF Q=1 THEN 110
+999 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

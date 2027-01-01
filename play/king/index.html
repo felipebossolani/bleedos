@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play King online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Rule a small island country: sell land to industry, feed the workers and keep the waters clean enough for the tourists. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/king/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/king/">
+<meta property="og:title" content="Play King online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Rule a small island country: sell land to industry, feed the workers and keep the waters clean enough for the tourists. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/king.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"King","description":"Rule a small island country: sell land to industry, feed the workers and keep the waters clean enough for the tourists.","url":"https://felipebossolani.github.io/bleedos/play/king/","image":"https://felipebossolani.github.io/bleedos/img/play/king.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"King","item":"https://felipebossolani.github.io/bleedos/play/king/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play King online</h1>
+<div class="intro">
+<div>
+<p class="lead">Rule a small island country: sell land to industry, feed the workers and keep the waters clean enough for the tourists.</p>
+<a class="play" href="../../?play=king">Play King</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/king.png" width="640" height="400" alt="Screen of King on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>CONGRATULATIONS! YOU'VE JUST BEEN ELECTED PREMIER OF SETATS
+DETINU, A SMALL COMMUNIST ISLAND 30 BY 70 MILES LONG. YOUR
+JOB IS TO DECIDE UPON THE CONTRY'S BUDGET AND DISTRIBUTE
+MONEY TO YOUR COUNTRYMEN FROM THE COMMUNAL TREASURY.
+THE MONEY SYSTEM IS RALLODS, AND EACH PERSON NEEDS 100
+RALLODS PER YEAR TO SURVIVE. YOUR COUNTRY'S INCOME COMES
+FROM FARM PRODUCE AND TOURISTS VISITING YOUR MAGNIFICENT
+FORESTS, HUNTING, FISHING, ETC. HALF YOUR LAND IS FARM LAND
+WHICH ALSO HAS AN EXCELLENT MINERAL CONTENT AND MAY BE SOLD
+TO FOREIGN INDUSTRY (STRIP MINING) WHO IMPORT AND SUPPORT
+THEIR OWN WORKERS. CROPS COST BETWEEN 10 AND 15 RALLODS PER
+SQUARE MILE TO PLANT.
+YOUR GOAL IS TO COMPLETE YOUR 8 YEAR TERM OF OFFICE.
+GOOD LUCK!
+
+
+YOU NOW HAVE  59469  RALLODS IN THE TREASURY.
+ 501 COUNTRYMEN, AND 2000 SQ. MILES OF LAND.
+THIS YEAR INDUSTRY WILL BUY LAND FOR 102 RALLODS PER SQUARE MILE.
+LAND CURRENTLY COSTS 10 RALLODS PER SQUARE MILE TO PLANT.
+
+HOW MANY SQUARE MILES DO YOU WISH TO SELL TO INDUSTRY?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>268 lines of KING.BAS</summary><pre>1 PRINT TAB(34);&#34;KING&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+4 PRINT &#34;DO YOU WANT INSTRUCTIONS&#34;;
+5 INPUT Z$
+6 N5=8
+10 IF LEFT$(Z$,1)=&#34;N&#34; THEN 47
+11 IF Z$=&#34;AGAIN&#34; THEN 1960
+12 PRINT:PRINT:PRINT
+20 PRINT &#34;CONGRATULATIONS! YOU'VE JUST BEEN ELECTED PREMIER OF SETATS&#34;
+22 PRINT &#34;DETINU, A SMALL COMMUNIST ISLAND 30 BY 70 MILES LONG. YOUR&#34;
+24 PRINT &#34;JOB IS TO DECIDE UPON THE CONTRY'S BUDGET AND DISTRIBUTE&#34;
+26 PRINT &#34;MONEY TO YOUR COUNTRYMEN FROM THE COMMUNAL TREASURY.&#34;
+28 PRINT &#34;THE MONEY SYSTEM IS RALLODS, AND EACH PERSON NEEDS 100&#34;
+30 PRINT &#34;RALLODS PER YEAR TO SURVIVE. YOUR COUNTRY'S INCOME COMES&#34;
+32 PRINT &#34;FROM FARM PRODUCE AND TOURISTS VISITING YOUR MAGNIFICENT&#34;
+34 PRINT &#34;FORESTS, HUNTING, FISHING, ETC. HALF YOUR LAND IS FARM LAND&#34;
+36 PRINT &#34;WHICH ALSO HAS AN EXCELLENT MINERAL CONTENT AND MAY BE SOLD&#34;
+38 PRINT &#34;TO FOREIGN INDUSTRY (STRIP MINING) WHO IMPORT AND SUPPORT&#34;
+40 PRINT &#34;THEIR OWN WORKERS. CROPS COST BETWEEN 10 AND 15 RALLODS PER&#34;
+42 PRINT &#34;SQUARE MILE TO PLANT.&#34;
+44 PRINT &#34;YOUR GOAL IS TO COMPLETE YOUR&#34;;N5;&#34;YEAR TERM OF OFFICE.&#34;
+46 PRINT &#34;GOOD LUCK!&#34;
+47 PRINT
+50 A=INT(60000+(1000*RND(1))-(1000*RND(1)))
+55 B=INT(500+(10*RND(1))-(10*RND(1)))
+65 D=2000
+100 W=INT(10*RND(1)+95)
+102 PRINT
+105 PRINT &#34;YOU NOW HAVE &#34;;A;&#34; RALLODS IN THE TREASURY.&#34;
+110 PRINT INT(B);:PRINT &#34;COUNTRYMEN, &#34;;
+115 V9=INT(((RND(1)/2)*10+10))
+120 IF C=0 THEN 140
+130 PRINT INT(C);&#34;FOREIGN WORKERS, &#34;;
+140 PRINT &#34;AND&#34;;INT(D);&#34;SQ. MILES OF LAND.&#34;
+150 PRINT &#34;THIS YEAR INDUSTRY WILL BUY LAND FOR&#34;;W;
+152 PRINT &#34;RALLODS PER SQUARE MILE.&#34;
+155 PRINT &#34;LAND CURRENTLY COSTS&#34;;V9;&#34;RALLODS PER SQUARE MILE TO PLANT.&#34;
+162 PRINT
+200 PRINT &#34;HOW MANY SQUARE MILES DO YOU WISH TO SELL TO INDUSTRY&#34;;
+210 INPUT H
+215 IF H&#60;0 THEN 200
+220 IF H&#60;=D-1000 THEN 300
+230 PRINT &#34;***  THINK AGAIN. YOU ONLY HAVE&#34;;D-1000;&#34;SQUARE MILES OF FARM LAND.&#34;
+240 IF X&#60;&#62;0 THEN 200
+250 PRINT:PRINT &#34;(FOREIGN INDUSTRY WILL ONLY BUY FARM LAND BECAUSE&#34;
+260 PRINT &#34;FOREST LAND IS UNECONOMICAL TO STRIP MINE DUE TO TREES,&#34;
+270 PRINT &#34;THICKER TOP SOIL, ETC.)&#34;
+280 X=1
+299 GOTO 200
+300 D=INT(D-H)
+310 A=INT(A+(H*W))
+320 PRINT &#34;HOW MANY RALLODS WILL YOU DISTRIBUTE AMONG YOUR COUNTRYMEN&#34;;
+340 INPUT I
+342 IF I&#60;0 THEN 320
+350 IF I&#60;A THEN 400
+360 IF I=A THEN 380
+370 PRINT &#34;   THINK AGAIN. YOU'VE ONLY&#34;;A;&#34; RALLODS IN THE TREASURY&#34;
+375 GOTO 320
+380 J=0
+390 K=0
+395 A=0
+399 GOTO 1000
+400 A=INT(A-I)
+410 PRINT &#34;HOW MANY SQUARE MILES DO YOU WISH TO PLANT&#34;;
+420 INPUT J
+421 IF J&#60;0 THEN 410
+422 IF J&#60;=B*2 THEN 426
+423 PRINT &#34;   SORRY, BUT EACH COUNTRYMAN CAN ONLY PLANT 2 SQ. MILES.&#34;
+424 GOTO 410
+426 IF J&#60;=D-1000 THEN 430
+427 PRINT &#34;   SORRY, BUT YOU'VE ONLY&#34;;D-1000;&#34;SQ. MILES OF FARM LAND.&#34;
+428 GOTO 410
+430 U1=INT(J*V9)
+435 IF U1&#60;A THEN 500
+440 IF U1=A THEN 490
+450 PRINT &#34;   THINK AGAIN. YOU'VE ONLY&#34;;A;&#34; RALLODS LEFT IN THE TREASURY.&#34;
+460 GOTO 410
+490 K=0
+495 A=0
+499 GOTO 1000
+500 A=A-U1
+510 PRINT &#34;HOW MANY RALLODS DO YOU WISH TO SPEND ON POLLUTION CONTROL&#34;;
+520 INPUT K
+522 IF K&#60;0 THEN 510
+530 IF K&#60;=A THEN 1000
+540 PRINT &#34;   THINK AGAIN. YOU ONLY HAVE &#34;;A;&#34; RALLODS REMAINING.&#34;
+550 GOTO 510
+600 IF H&#60;&#62;0 THEN 1002
+602 IF I&#60;&#62;0 THEN 1002
+604 IF J&#60;&#62;0 THEN 1002
+606 IF K&#60;&#62;0 THEN 1002
+609 PRINT
+612 PRINT &#34;GOODBYE.&#34;
+614 PRINT &#34;(IF YOU WISH TO CONTINUE THIS GAME AT A LATER DATE, ANSWER&#34;
+616 PRINT &#34;'AGAIN' WHEN ASKED IF YOU WANT INSTRUCTIONS AT THE START&#34;
+617 PRINT &#34;OF THE GAME).&#34;
+618 STOP
+1000 GOTO 600
+1002 PRINT
+1003 PRINT
+1010 A=INT(A-K)
+1020 A4=A
+1100 IF INT(I/100-B)&#62;=0 THEN 1120
+1105 IF I/100&#60;50 THEN 1700
+1110 PRINT INT(B-(I/100));&#34;COUNTRYMEN DIED OF STARVATION&#34;
+1120 F1=INT(RND(1)*(2000-D))
+1122 IF K&#60;25 THEN 1130
+1125 F1=INT(F1/(K/25))
+1130 IF F1&#60;=0 THEN 1150
+1140 PRINT F1;&#34;COUNTRYMEN DIED OF CARBON-MONOXIDE AND DUST INHALATION&#34;
+1150 IF INT((I/100)-B)&#60;0 THEN 1170
+1160 IF F1&#62;0 THEN 1180
+1165 GOTO 1200
+1170 PRINT &#34;   YOU WERE FORCED TO SPEND&#34;;INT((F1+(B-(I/100)))*9);
+1172 PRINT &#34;RALLODS ON FUNERAL EXPENSES&#34;
+1174 B5=INT(F1+(B-(I/100)))
+1175 A=INT(A-((F1+(B-(I/100)))*9))
+1176 GOTO 1185
+1180 PRINT &#34;   YOU WERE FORCED TO SPEND &#34;;INT(F1*9);&#34;RALLODS ON &#34;;
+1181 PRINT &#34;FUNERAL EXPENSES.&#34;
+1182 B5=F1
+1183 A=INT(A-(F1*9))
+1185 IF A&#62;=0 THEN 1194
+1187 PRINT &#34;   INSUFFICIENT RESERVES TO COVER COST - LAND WAS SOLD&#34;
+1189 D=INT(D+(A/W))
+1190 A=0
+1194 B=INT(B-B5)
+1200 IF H=0 THEN 1250
+1220 C1=INT(H+(RND(1)*10)-(RND(1)*20))
+1224 IF C&#62;0 THEN 1230
+1226 C1=C1+20
+1230 PRINT C1;&#34;WORKERS CAME TO THE COUNTRY AND&#34;;
+1250 P1=INT(((I/100-B)/10)+(K/25)-((2000-D)/50)-(F1/2))
+1255 PRINT ABS(P1);&#34;COUNTRYMEN &#34;;
+1260 IF P1&#60;0 THEN 1275
+1265 PRINT &#34;CAME TO&#34;;
+1270 GOTO 1280
+1275 PRINT &#34;LEFT&#34;;
+1280 PRINT &#34; THE ISLAND.&#34;
+1290 B=INT(B+P1)
+1292 C=INT(C+C1)
+1305 U2=INT(((2000-D)*((RND(1)+1.5)/2)))
+1310 IF C=0 THEN 1324
+1320 PRINT &#34;OF &#34;;INT(J);&#34;SQ. MILES PLANTED,&#34;;
+1324 IF J&#62;U2 THEN 1330
+1326 U2=J
+1330 PRINT &#34; YOU HARVESTED &#34;;INT(J-U2);&#34;SQ. MILES OF CROPS.&#34;
+1340 IF U2=0 THEN 1370
+1344 IF T1&#62;=2 THEN 1370
+1350 PRINT &#34;   (DUE TO &#34;;
+1355 IF T1=0 THEN 1365
+1360 PRINT &#34;INCREASED &#34;;
+1365 PRINT &#34;AIR AND WATER POLLUTION FROM FOREIGN INDUSTRY.)&#34;
+1370 Q=INT((J-U2)*(W/2))
+1380 PRINT &#34;MAKING&#34;;INT(Q);&#34;RALLODS.&#34;
+1390 A=INT(A+Q)
+1400 V1=INT(((B-P1)*22)+(RND(1)*500))
+1405 V2=INT((2000-D)*15)
+1410 PRINT &#34; YOU MADE&#34;;ABS(INT(V1-V2));&#34;RALLODS FROM TOURIST TRADE.&#34;
+1420 IF V2=0 THEN 1450
+1425 IF V1-V2&#62;=V3 THEN 1450
+1430 PRINT &#34;   DECREASE BECAUSE &#34;;
+1435 G1=10*RND(1)
+1440 IF G1&#60;=2 THEN 1460
+1442 IF G1&#60;=4 THEN 1465
+1444 IF G1&#60;=6 THEN 1470
+1446 IF G1&#60;=8 THEN 1475
+1448 IF G1&#60;=10 THEN 1480
+1450 V3=INT(A+V3)
+1451 A=INT(A+V3)
+1452 GOTO 1500
+1460 PRINT &#34;FISH POPULATION HAS DWINDLED DUE TO WATER POLLUTION.&#34;
+1462 GOTO 1450
+1465 PRINT &#34;AIR POLLUTION IS KILLING GAME BIRD POPULATION.&#34;
+1467 GOTO 1450
+1470 PRINT &#34;MINERAL BATHS ARE BEING RUINED BY WATER POLLUTION.&#34;
+1472 GOTO 1450
+1475 PRINT &#34;UNPLEASANT SMOG IS DISCOURAGING SUN BATHERS.&#34;
+1477 GOTO 1450
+1480 PRINT &#34;HOTELS ARE LOOKING SHABBY DUE TO SMOG GRIT.&#34;
+1482 GOTO 1450
+1500 IF B5&#62;200 THEN 1600
+1505 IF B&#60;343 THEN 1700
+1510 IF (A4/100)&#62;5 THEN 1800
+1515 IF C&#62;B THEN 1550
+1520 IF N5-1=X5 THEN 1900
+1545 GOTO 2000
+1550 PRINT
+1552 PRINT
+1560 PRINT &#34;THE NUMBER OF FOREIGN WORKERS HAS EXCEEDED THE NUMBER&#34;
+1562 PRINT &#34;OF COUNTRYMEN. AS A MINORITY, THEY HAVE REVOLTED AND&#34;
+1564 PRINT &#34;TAKEN OVER THE COUNTRY.&#34;
+1570 IF RND(1)&#60;=.5 THEN 1580
+1574 PRINT &#34;YOU HAVE BEEN THROWN OUT OF OFFICE AND ARE NOW&#34;
+1576 PRINT &#34;RESIDING IN PRISON.&#34;
+1578 GOTO 1590
+1580 PRINT &#34;YOU HAVE BEEN ASSASSINATED.&#34;
+1590 PRINT
+1592 PRINT
+1596 STOP
+1600 PRINT
+1602 PRINT
+1610 PRINT B5;&#34;COUNTRYMEN DIED IN ONE YEAR!!!!!&#34;
+1615 PRINT &#34;DUE TO THIS EXTREME MISMANAGEMENT, YOU HAVE NOT ONLY&#34;
+1620 PRINT &#34;BEEN IMPEACHED AND THROWN OUT OF OFFICE, BUT YOU&#34;
+1622 M6=INT(RND(1)*10)
+1625 IF M6&#60;=3 THEN 1670
+1630 IF M6&#60;=6 THEN 1680
+1635 IF M6&#60;=10 THEN 1690
+1670 PRINT &#34;ALSO HAD YOUR LEFT EYE GOUGED OUT!&#34;
+1672 GOTO 1590
+1680 PRINT &#34;HAVE ALSO GAINED A VERY BAD REPUTATION.&#34;
+1682 GOTO 1590
+1690 PRINT &#34;HAVE ALSO BEEN DECLARED NATIONAL FINK.&#34;
+1692 GOTO 1590
+1700 PRINT
+1702 PRINT
+1710 PRINT &#34;OVER ONE THIRD OF THE POPULTATION HAS DIED SINCE YOU&#34;
+1715 PRINT &#34;WERE ELECTED TO OFFICE. THE PEOPLE (REMAINING)&#34;
+1720 PRINT &#34;HATE YOUR GUTS.&#34;
+1730 GOTO 1570
+1800 IF B5-F1&#60;2 THEN 1515
+1807 PRINT
+1815 PRINT &#34;MONEY WAS LEFT OVER IN THE TREASURY WHICH YOU DID&#34;
+1820 PRINT &#34;NOT SPEND. AS A RESULT, SOME OF YOUR COUNTRYMEN DIED&#34;
+1825 PRINT &#34;OF STARVATION. THE PUBLIC IS ENRAGED AND YOU HAVE&#34;
+1830 PRINT &#34;BEEN FORCED TO EITHER RESIGN OR COMMIT SUICIDE.&#34;
+1835 PRINT &#34;THE CHOICE IS YOURS.&#34;
+1840 PRINT &#34;IF YOU CHOOSE THE LATTER, PLEASE TURN OFF YOUR COMPUTER&#34;
+1845 PRINT &#34;BEFORE PROCEEDING.&#34;
+1850 GOTO 1590
+1900 PRINT
+1902 PRINT
+1920 PRINT &#34;CONGRATULATIONS!!!!!!!!!!!!!!!!!!&#34;
+1925 PRINT &#34;YOU HAVE SUCCESFULLY COMPLETED YOUR&#34;;N5;&#34;YEAR TERM&#34;
+1930 PRINT &#34;OF OFFICE. YOU WERE, OF COURSE, EXTREMELY LUCKY, BUT&#34;
+1935 PRINT &#34;NEVERTHELESS, IT'S QUITE AN ACHIEVEMENT. GOODBYE AND GOOD&#34;
+1940 PRINT &#34;LUCK - YOU'LL PROBABLY NEED IT IF YOU'RE THE TYPE THAT&#34;
+1945 PRINT &#34;PLAYS THIS GAME.&#34;
+1950 GOTO 1590
+1960 PRINT &#34;HOW MANY YEARS HAD YOU BEEN IN OFFICE WHEN INTERRUPTED&#34;;
+1961 INPUT X5
+1962 IF X5&#60;0 THEN 1590
+1963 IF X5&#60;8 THEN 1969
+1965 PRINT &#34;   COME ON, YOUR TERM IN OFFICE IS ONLY&#34;;N5;&#34;YEARS.&#34;
+1967 GOTO 1960
+1969 PRINT &#34;HOW MUCH DID YOU HAVE IN THE TREASURY&#34;;
+1970 INPUT A
+1971 IF A&#60;0 THEN 1590
+1975 PRINT &#34;HOW MANY COUNTRYMEN&#34;;
+1976 INPUT B
+1977 IF B&#60;0 THEN 1590
+1980 PRINT &#34;HOW MANY WORKERS&#34;;
+1981 INPUT C
+1982 IF C&#60;0 THEN 1590
+1990 PRINT &#34;HOW MANY SQUARE MILES OF LAND&#34;;
+1991 INPUT D
+1992 IF D&#60;0 THEN 1590
+1993 IF D&#62;2000 THEN 1996
+1994 IF D&#62;1000 THEN 100
+1996 PRINT &#34;   COME ON, YOU STARTED WITH 1000 SQ. MILES OF FARM LAND&#34;
+1997 PRINT &#34;   AND 10,000 SQ. MILES OF FOREST LAND.&#34;
+1998 GOTO 1990
+2000 X5=X5+1
+2020 B5=0
+2040 GOTO 100
+2046 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

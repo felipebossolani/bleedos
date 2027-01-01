@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bug online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Roll a die to draw a bug, part by part, before the computer finishes its own. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bug/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bug/">
+<meta property="og:title" content="Play Bug online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Roll a die to draw a bug, part by part, before the computer finishes its own. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bug.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bug","description":"Roll a die to draw a bug, part by part, before the computer finishes its own.","url":"https://felipebossolani.github.io/bleedos/play/bug/","image":"https://felipebossolani.github.io/bleedos/img/play/bug.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bug","item":"https://felipebossolani.github.io/bleedos/play/bug/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bug online</h1>
+<div class="intro">
+<div>
+<p class="lead">Roll a die to draw a bug, part by part, before the computer finishes its own.</p>
+<a class="play" href="../../?play=bug">Play Bug</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bug.png" width="640" height="400" alt="Screen of Bug on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>I WILL ROLL THE DIE FOR YOU, TELL YOU WHAT I ROLLED FOR YOU
+WHAT THE NUMBER STANDS FOR, AND IF YOU CAN GET THE PART.
+IF YOU CAN GET THE PART I WILL GIVE IT TO YOU.
+THE SAME WILL HAPPEN ON MY TURN.
+IF THERE IS A CHANGE IN EITHER BUG I WILL GIVE YOU THE
+OPTION OF SEEING THE PICTURES OF THE BUGS.
+THE NUMBERS STAND FOR PARTS AS FOLLOWS:
+NUMBER        PART          NUMBER OF PART NEEDED
+1             BODY          1
+2             NECK          1
+3             HEAD          1
+4             FEELERS       2
+5             TAIL          1
+6             LEGS          6
+
+
+YOU ROLLED A 1
+1=BODY
+YOU NOW HAVE A BODY.
+
+I ROLLED A 4
+4=FEELERS
+I DO NOT HAVE A HEAD.
+DO YOU WANT THE PICTURES?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>256 lines of BUG.BAS</summary><pre>10 PRINT TAB(34);&#34;BUG&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+40 REM
+50 A=0: B=0: H=0: L=0: N=0: P=0: Q=0: R=0: S=0: T=0: U=0: V=0: Y=0
+60 PRINT &#34;THE GAME BUG&#34;
+70 PRINT &#34;I HOPE YOU ENJOY THIS GAME.&#34;
+80 PRINT
+90 PRINT &#34;DO YOU WANT INSTRUCTIONS&#34;;
+100 INPUT Z$
+110 IF Z$=&#34;NO&#34; THEN 300
+120 PRINT &#34;THE OBJECT OF BUG IS TO FINISH YOUR BUG BEFORE I FINISH&#34;
+130 PRINT &#34;MINE. EACH NUMBER STANDS FOR A PART OF THE BUG BODY.&#34;
+140 PRINT &#34;I WILL ROLL THE DIE FOR YOU, TELL YOU WHAT I ROLLED FOR YOU&#34;
+150 PRINT &#34;WHAT THE NUMBER STANDS FOR, AND IF YOU CAN GET THE PART.&#34;
+160 PRINT &#34;IF YOU CAN GET THE PART I WILL GIVE IT TO YOU.&#34;
+170 PRINT &#34;THE SAME WILL HAPPEN ON MY TURN.&#34;
+180 PRINT &#34;IF THERE IS A CHANGE IN EITHER BUG I WILL GIVE YOU THE&#34;
+190 PRINT &#34;OPTION OF SEEING THE PICTURES OF THE BUGS.&#34;
+200 PRINT &#34;THE NUMBERS STAND FOR PARTS AS FOLLOWS:&#34;
+210 PRINT &#34;NUMBER&#34;,&#34;PART&#34;,&#34;NUMBER OF PART NEEDED&#34;
+220 PRINT &#34;1&#34;,&#34;BODY&#34;,&#34;1&#34;
+230 PRINT &#34;2&#34;,&#34;NECK&#34;,&#34;1&#34;
+240 PRINT &#34;3&#34;,&#34;HEAD&#34;,&#34;1&#34;
+250 PRINT &#34;4&#34;,&#34;FEELERS&#34;,&#34;2&#34;
+260 PRINT &#34;5&#34;,&#34;TAIL&#34;,&#34;1&#34;
+270 PRINT &#34;6&#34;,&#34;LEGS&#34;,&#34;6&#34;
+280 PRINT
+290 PRINT
+300 IF Y&#62;0 THEN 2480
+310 Z=INT(6*RND(1)+1)
+320 C=1
+330 PRINT &#34;YOU ROLLED A&#34;;Z
+340 ON Z GOTO 350,430,540,650,760,870
+350 PRINT &#34;1=BODY&#34;
+360 IF B=1 THEN 410
+370 PRINT &#34;YOU NOW HAVE A BODY.&#34;
+380 B=1
+390 C=0
+400 GOTO 970
+410 PRINT &#34;YOU DO NOT NEED A BODY.&#34;
+420 GOTO 970
+430 PRINT &#34;2=NECK&#34;
+440 IF N=1 THEN 500
+450 IF B=0 THEN 520
+460 PRINT &#34;YOU NOW HAVE A NECK.&#34;
+470 N=1
+480 C=0
+490 GOTO 970
+500 PRINT &#34;YOU DO NOT NEED A NECK.&#34;
+510 GOTO 970
+520 PRINT &#34;YOU DO NOT HAVE A BODY.&#34;
+530 GOTO 970
+540 PRINT &#34;3=HEAD&#34;
+550 IF N=0 THEN 610
+560 IF H=1 THEN 630
+570 PRINT &#34;YOU NEEDED A HEAD.&#34;
+580 H=1
+590 C=0
+600 GOTO 970
+610 PRINT &#34;YOU DO NOT HAVE A NECK.&#34;
+620 GOTO 970
+630 PRINT &#34;YOU HAVE A HEAD.&#34;
+640 GOTO 970
+650 PRINT &#34;4=FEELERS&#34;
+660 IF H=0 THEN 740
+670 IF A=2 THEN 720
+680 PRINT &#34;I NOW GIVE YOU A FEELER.&#34;
+690 A=A+1
+700 C=0
+710 GOTO 970
+720 PRINT &#34;YOU HAVE TWO FEELERS ALREADY.&#34;
+730 GOTO 970
+740 PRINT &#34;YOU DO NOT HAVE A HEAD.&#34;
+750 GOTO 970
+760 PRINT &#34;5=TAIL&#34;
+770 IF B=0 THEN 830
+780 IF T=1 THEN 850
+790 PRINT &#34;I NOW GIVE YOU A TAIL.&#34;
+800 T=T+1
+810 C=0
+820 GOTO 970
+830 PRINT &#34;YOU DO NOT HAVE A BODY.&#34;
+840 GOTO 970
+850 PRINT &#34;YOU ALREADY HAVE A TAIL.&#34;
+860 GOTO 970
+870 PRINT &#34;6=LEG&#34;
+880 IF L=6 THEN 940
+890 IF B=0 THEN 960
+900 L=L+1
+910 C=0
+920 PRINT &#34;YOU NOW HAVE&#34;;L;&#34;LEGS.&#34;
+930 GOTO 970
+940 PRINT &#34;YOU HAVE 6 FEET ALREADY.&#34;
+950 GOTO 970
+960 PRINT &#34;YOU DO NOT HAVE A BODY.&#34;
+970 X=INT(6*RND(1)+1)
+971 PRINT
+975 FOR DELAY=1 TO 2000:NEXT DELAY
+980 PRINT &#34;I ROLLED A&#34;;X
+990 ON X GOTO 1000,1080,1190,1300,1410,1520
+1000 PRINT &#34;1=BODY&#34;
+1010 IF P=1 THEN 1060
+1020 PRINT &#34;I NOW HAVE A BODY.&#34;
+1030 C=0
+1040 P=1
+1050 GOTO 1630
+1060 PRINT &#34;I DO NOT NEED A BODY.&#34;
+1070 GOTO 1630
+1080 PRINT &#34;2=NECK&#34;
+1090 IF Q=1 THEN 1150
+1100 IF P=0 THEN 1170
+1110 PRINT &#34;I NOW HAVE A NECK.&#34;
+1120 Q=1
+1130 C=0
+1140 GOTO 1630
+1150 PRINT &#34;I DO NOT NEED A NECK.&#34;
+1160 GOTO 1630
+1170 PRINT &#34;I DO NOT HAVE A BODY.&#34;
+1180 GOTO 1630
+1190 PRINT &#34;3=HEAD&#34;
+1200 IF Q=0 THEN 1260
+1210 IF R=1 THEN 1280
+1220 PRINT &#34;I NEEDED A HEAD.&#34;
+1230 R=1
+1240 C=0
+1250 GOTO 1630
+1260 PRINT &#34;I DO NOT HAVE A NECK.&#34;
+1270 GOTO 1630
+1280 PRINT &#34;I DO NOT NEED A HEAD.&#34;
+1290 GOTO 1630
+1300 PRINT &#34;4=FEELERS&#34;
+1310 IF R=0 THEN 1390
+1320 IF S=2 THEN 1370
+1330 PRINT &#34;I GET A FEELER.&#34;
+1340 S=S+1
+1350 C=0
+1360 GOTO 1630
+1370 PRINT &#34;I HAVE 2 FEELERS ALREADY.&#34;
+1380 GOTO 1630
+1390 PRINT &#34;I DO NOT HAVE A HEAD.&#34;
+1400 GOTO 1630
+1410 PRINT &#34;5=TAIL&#34;
+1420 IF P=0 THEN 1480
+1430 IF U=1 THEN 1500
+1440 PRINT &#34;I NOW HAVE A TAIL.&#34;
+1450 U=1
+1460 C=0
+1470 GOTO 1630
+1480 PRINT &#34;I DO NOT HAVE A BODY.&#34;
+1490 GOTO 1630
+1500 PRINT &#34;I DO NOT NEED A TAIL.&#34;
+1510 GOTO 1630
+1520 PRINT &#34;6=LEGS&#34;
+1530 IF V=6 THEN 1590
+1540 IF P=0 THEN 1610
+1550 V=V+1
+1560 C=0
+1570 PRINT &#34;I NOW HAVE&#34;;V;&#34;LEGS.&#34;
+1580 GOTO 1630
+1590 PRINT,&#34;I HAVE 6 FEET.&#34;
+1600 GOTO 1630
+1610 PRINT &#34;I DO NOT HAVE A BODY.&#34;
+1620 GOTO 1630
+1630 IF A=2 AND T=1 AND L=6 THEN 1650
+1640 GOTO 1670
+1650 PRINT &#34;YOUR BUG IS FINISHED.&#34;
+1660 Y=Y+1
+1670 IF S=2 AND P=1 AND V=6 THEN 1690
+1680 GOTO 1710
+1690 PRINT &#34;MY BUG IS FINISHED.&#34;
+1700 Y=Y+2
+1710 IF C=1 THEN 300
+1720 PRINT &#34;DO YOU WANT THE PICTURES&#34;;
+1730 INPUT Z$
+1740 IF Z$=&#34;NO&#34; THEN 300
+1750 PRINT &#34;*****YOUR BUG*****&#34;
+1760 PRINT
+1770 PRINT
+1780 IF A=0 THEN 1860
+1790 FOR Z=1 TO 4
+1800 FOR X=1 TO A
+1810 PRINT TAB(10);
+1820 PRINT &#34;A &#34;;
+1830 NEXT X
+1840 PRINT
+1850 NEXT Z
+1860 IF H=0 THEN 1880
+1870 GOSUB 2470
+1880 IF N=0 THEN 1920
+1890 FOR Z=1 TO 2
+1900 PRINT &#34;          N N&#34;
+1910 NEXT Z
+1920 IF B=0 THEN 2000
+1930 PRINT &#34;     BBBBBBBBBBBB&#34;
+1940 FOR Z=1 TO 2
+1950 PRINT &#34;     B          B&#34;
+1960 NEXT Z
+1970 IF T&#60;&#62;1 THEN 1990
+1980 PRINT &#34;TTTTTB          B&#34;
+1990 PRINT &#34;     BBBBBBBBBBBB&#34;
+2000 IF L=0 THEN 2080
+2010 FOR Z=1 TO 2
+2020 PRINT TAB(5);
+2030 FOR X=1 TO L
+2040 PRINT &#34; L&#34;;
+2050 NEXT X
+2060 PRINT
+2070 NEXT Z
+2080 FOR Z=1 TO 4
+2090 PRINT
+2100 NEXT Z
+2110 PRINT &#34;*****MY BUG*****&#34;
+2120 PRINT
+2130 PRINT
+2140 PRINT
+2150 IF S=0 THEN 2230
+2160 FOR Z=1 TO 4
+2170 PRINT TAB(10);
+2180 FOR X=1 TO S
+2190 PRINT &#34;F &#34;;
+2200 NEXT X
+2210 PRINT
+2220 NEXT Z
+2230 IF R&#60;&#62;1 THEN 2250
+2240 GOSUB 2470
+2250 IF Q=0 THEN 2280
+2260 PRINT &#34;          N N&#34;
+2270 PRINT &#34;          N N&#34;
+2280 IF P=0 THEN 2360
+2290 PRINT &#34;     BBBBBBBBBBBB&#34;
+2300 FOR Z=1 TO 2
+2310 PRINT &#34;     B          B&#34;
+2320 NEXT Z
+2330 IF U&#60;&#62;1 THEN 2350
+2340 PRINT &#34;TTTTTB          B&#34;
+2350 PRINT &#34;     BBBBBBBBBBBB&#34;
+2360 IF V=0 THEN 2450
+2370 FOR Z=1 TO 2
+2380 PRINT TAB(5);
+2390 FOR X=1 TO V
+2400 PRINT &#34; L&#34;;
+2410 NEXT X
+2420 PRINT
+2430 NEXT Z
+2450 IF Y&#60;&#62;0 THEN 2540
+2460 GOTO 300
+2470 PRINT &#34;        HHHHHHH&#34;
+2480 PRINT &#34;        H     H&#34;
+2490 PRINT &#34;        H O O H&#34;
+2500 PRINT &#34;        H     H&#34;
+2510 PRINT &#34;        H  V  H&#34;
+2520 PRINT &#34;        HHHHHHH&#34;
+2530 RETURN
+2540 PRINT &#34;I HOPE YOU ENJOYED THE GAME, PLAY IT AGAIN SOON!!&#34;
+2550 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

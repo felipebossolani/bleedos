@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Checkers online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Checkers against the computer, typing the coordinates of each move. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/checkers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/checkers/">
+<meta property="og:title" content="Play Checkers online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Checkers against the computer, typing the coordinates of each move. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/checkers.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Checkers","description":"Checkers against the computer, typing the coordinates of each move.","url":"https://felipebossolani.github.io/bleedos/play/checkers/","image":"https://felipebossolani.github.io/bleedos/img/play/checkers.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Checkers","item":"https://felipebossolani.github.io/bleedos/play/checkers/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Checkers online</h1>
+<div class="intro">
+<div>
+<p class="lead">Checkers against the computer, typing the coordinates of each move.</p>
+<a class="play" href="../../?play=checkers">Play Checkers</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/checkers.png" width="640" height="400" alt="Screen of Checkers on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>JUMP.  TYPE TWO NEGATIVE NUMBERS IF YOU CANNOT JUMP.
+
+
+FROM 1  5 TO 0  4
+
+
+.   X    .    X    .    X    .    X
+
+X   .    X    .    X    .    X    .
+
+.   .    .    X    .    X    .    X
+
+X   .    .    .    .    .    .    .
+
+.   .    .    .    .    .    .    .
+
+O   .    O    .    O    .    O    .
+
+.   O    .    O    .    O    .    O
+
+O   .    O    .    O    .    O    .
+
+
+FROM?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>82 lines of CHECKERS.BAS</summary><pre>5 PRINT TAB(32);&#34;CHECKERS&#34;
+10 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+15 PRINT:PRINT:PRINT
+20 PRINT &#34;THIS IS THE GAME OF CHECKERS.  THE COMPUTER IS X,&#34;
+25 PRINT &#34;AND YOU ARE O.  THE COMPUTER WILL MOVE FIRST.&#34;
+30 PRINT &#34;SQUARES ARE REFERRED TO BY A COORDINATE SYSTEM.&#34;
+35 PRINT &#34;(0,0) IS THE LOWER LEFT CORNER&#34;
+40 PRINT &#34;(0,7) IS THE UPPER LEFT CORNER&#34;
+45 PRINT &#34;(7,0) IS THE LOWER RIGHT CORNER&#34;
+50 PRINT &#34;(7,7) IS THE UPPER RIGHT CORNER&#34;
+55 PRINT &#34;THE COMPUTER WILL TYPE '+TO' WHEN YOU HAVE ANOTHER&#34;
+60 PRINT &#34;JUMP.  TYPE TWO NEGATIVE NUMBERS IF YOU CANNOT JUMP.&#34;
+65 PRINT:PRINT:PRINT
+80 DIM R(4),S(7,7):G=-1:R(0)=-99
+90 DATA 1,0,1,0,0,0,-1,0,0,1,0,0,0,-1,0,-1,15
+120 FOR X=0 TO 7:FOR Y=0 TO 7:READ J:IF J=15 THEN 180
+160 S(X,Y)=J:GOTO 200
+180 RESTORE:READ S(X,Y)
+200 NEXT Y,X
+230 FOR X=0 TO 7:FOR Y=0 TO 7:IF S(X,Y)&#62;-1 THEN 350
+310 IF S(X,Y)=-1 THEN FOR A=-1 TO 1 STEP 2:B=G:GOSUB 650:NEXT A
+330 IF S(X,Y)=-2 THEN FOR A=-1 TO 1 STEP 2:FOR B=-1 TO 1 STEP 2:GOSUB 650:NEXT B,A
+350 NEXT Y,X:GOTO 1140
+650 U=X+A:V=Y+B:IF U&#60;0 OR U&#62;7 OR V&#60;0 OR V&#62;7 THEN 870
+740 IF S(U,V)=0 THEN GOSUB 910:GOTO 870
+770 IF S(U,V)&#60;0 THEN 870
+790 U=U+A:V=V+B:IF U&#60;0 OR V&#60;0 OR U&#62;7 OR V&#62;7 THEN 870
+850 IF S(U,V)=0 THEN GOSUB 910
+870 RETURN
+910 IF V=0 AND S(X,Y)=-1 THEN Q=Q+2
+920 IF ABS(Y-V)=2 THEN Q=Q+5
+960 IF Y=7 THEN Q=Q-2
+980 IF U=0 OR U=7 THEN Q=Q+1
+1030 FOR C=-1 TO 1 STEP 2:IF U+C&#60;0 OR U+C&#62;7 OR V+G&#60;0 THEN 1080
+1035 IF S(U+C,V+G)&#60;0 THEN Q=Q+1:GOTO 1080
+1040 IF U-C&#60;0 OR U-C&#62;7 OR V-G&#62;7 THEN 1080
+1045 IF S(U+C,V+G)&#62;0 AND(S(U-C,V-G)=0 OR(U-C=X AND V-G=Y))THEN Q=Q-2
+1080 NEXT C:IF Q&#62;R(0)THEN R(0)=Q:R(1)=X:R(2)=Y:R(3)=U:R(4)=V
+1100 Q=0:RETURN
+1140 IF R(0)=-99 THEN 1880
+1230 PRINT CHR$(30)&#34;FROM&#34;R(1);R(2)&#34;TO&#34;R(3);R(4);:R(0)=-99
+1240 IF R(4)=0 THEN S(R(3),R(4))=-2:GOTO 1420
+1250 S(R(3),R(4))=S(R(1),R(2))
+1310 S(R(1),R(2))=0:IF ABS(R(1)-R(3))&#60;&#62;2 THEN 1420
+1330 S((R(1)+R(3))/2,(R(2)+R(4))/2)=0
+1340 X=R(3):Y=R(4):IF S(X,Y)=-1 THEN B=-2:FOR A=-2 TO 2 STEP 4:GOSUB 1370
+1350 IF S(X,Y)=-2 THEN FOR A=-2 TO 2 STEP 4:FOR B=-2 TO 2 STEP 4:GOSUB 1370:NEXT B
+1360 NEXT A:IF R(0)&#60;&#62;-99 THEN PRINT&#34;TO&#34;R(3);R(4);:R(0)=-99:GOTO 1240
+1365 GOTO 1420
+1370 U=X+A:V=Y+B:IF U&#60;0 OR U&#62;7 OR V&#60;0 OR V&#62;7 THEN 1400
+1380 IF S(U,V)=0 AND S(X+A/2,Y+B/2)&#62;0 THEN GOSUB 910
+1400 RETURN
+1420 PRINT:PRINT:PRINT:FOR Y=7 TO 0 STEP-1:FOR X=0 TO 7:I=5*X:PRINT TAB(I);
+1430 IF S(X,Y)=0 THEN PRINT&#34;.&#34;;
+1470 IF S(X,Y)=1 THEN PRINT&#34;O&#34;;
+1490 IF S(X,Y)=-1 THEN PRINT&#34;X&#34;;
+1510 IF S(X,Y)=-2 THEN PRINT&#34;X*&#34;;
+1530 IF S(X,Y)=2 THEN PRINT&#34;O*&#34;;
+1550 NEXT X:PRINT&#34; &#34;:PRINT:NEXT Y:PRINT
+1552 FOR L=0 TO 7
+1554 FOR M=0 TO 7
+1556 IF S(L,M)=1 OR S(L,M)=2 THEN Z=1
+1558 IF S(L,M)=-1 OR S(L,M)=-2 THEN T=1
+1560 NEXT M
+1562 NEXT L
+1564 IF Z&#60;&#62;1 THEN 1885
+1566 IF T&#60;&#62;1 THEN 1880
+1570 Z=0: T=0
+1590 INPUT &#34;FROM&#34;;E,H:X=E:Y=H:IF S(X,Y)&#60;=0 THEN 1590
+1670 INPUT &#34;TO&#34;;A,B:X=A:Y=B
+1680 IF S(X,Y)=0 AND ABS(A-E)&#60;=2 AND ABS(A-E)=ABS(B-H)THEN 1700
+1690 PRINT CHR$(7)CHR$(11);:GOTO 1670
+1700 I=46
+1750 S(A,B)=S(E,H):S(E,H)=0:IF ABS(E-A)&#60;&#62;2 THEN 1810
+1800 S((E+A)/2,(H+B)/2)=0
+1802 INPUT &#34;+TO&#34;;A1,B1:IF A1&#60;0 THEN 1810
+1804 IF S(A1,B1)&#60;&#62;0 OR ABS(A1-A)&#60;&#62;2 OR ABS(B1-B)&#60;&#62;2 THEN 1802
+1806 E=A:H=B:A=A1:B=B1:I=I+15:GOTO 1750
+1810 IF B=7 THEN S(A,B)=2
+1830 GOTO 230
+1880 PRINT: PRINT &#34;YOU WIN.&#34;: END
+1885 PRINT: PRINT &#34;I WIN.&#34;: END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

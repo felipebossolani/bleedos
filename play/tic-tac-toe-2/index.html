@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Tic-tac-toe 2 online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Tic-tac-toe with a drawn board, and you choose X or O. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/tic-tac-toe-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/tic-tac-toe-2/">
+<meta property="og:title" content="Play Tic-tac-toe 2 online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Tic-tac-toe with a drawn board, and you choose X or O. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/tic-tac-toe-2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Tic-tac-toe 2","description":"Tic-tac-toe with a drawn board, and you choose X or O.","url":"https://felipebossolani.github.io/bleedos/play/tic-tac-toe-2/","image":"https://felipebossolani.github.io/bleedos/img/play/tic-tac-toe-2.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Tic-tac-toe 2","item":"https://felipebossolani.github.io/bleedos/play/tic-tac-toe-2/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Tic-tac-toe 2 online</h1>
+<div class="intro">
+<div>
+<p class="lead">Tic-tac-toe with a drawn board, and you choose X or O.</p>
+<a class="play" href="../../?play=tic-tac-toe-2">Play Tic-tac-toe 2</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/tic-tac-toe-2.png" width="640" height="400" alt="Screen of Tic-tac-toe 2 on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>DO YOU WANT 'X' OR 'O'? X
+
+WHERE DO YOU MOVE? 5
+
+   !   !
+---+---+---
+   ! X !
+---+---+---
+   !   !
+
+
+
+THE COMPUTER MOVES TO...
+
+ O !   !
+---+---+---
+   ! X !
+---+---+---
+   !   !
+
+
+
+WHERE DO YOU MOVE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>114 lines of TICTAC2.BAS</summary><pre>2 PRINT TAB(30);&#34;TIC-TAC-TOE&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT:PRINT:PRINT
+8 PRINT &#34;THE BOARD IS NUMBERED:&#34;
+10 PRINT &#34; 1  2  3&#34;
+12 PRINT &#34; 4  5  6&#34;
+14 PRINT &#34; 7  8  9&#34;
+16 PRINT:PRINT:PRINT
+20 DIM S(9)
+50 INPUT&#34;DO YOU WANT 'X' OR 'O'&#34;;C$
+55 IF C$=&#34;X&#34;THEN 475
+60 P$=&#34;O&#34;:Q$=&#34;X&#34;
+100 G=-1:H=1:IF S(5)&#60;&#62;0 THEN 103
+102 S(5)=-1:GOTO 195
+103 IF S(5)&#60;&#62;1 THEN 106
+104 IF S(1)&#60;&#62;0 THEN 110
+105 S(1)=-1:GOTO 195
+106 IF S(2)=1 AND S(1)=0 THEN 181
+107 IF S(4)=1 AND S(1)=0 THEN 181
+108 IF S(6)=1 AND S(9)=0 THEN 189
+109 IF S(8)=1 AND S(9)=0 THEN 189
+110 IF G=1 THEN 112
+111 GOTO 118
+112 J=3*INT((M-1)/3)+1
+113 IF 3*INT((M-1)/3)+1=M THEN K=1
+114 IF 3*INT((M-1)/3)+2=M THEN K=2
+115 IF 3*INT((M-1)/3)+3=M THEN K=3
+116 GOTO 120
+118 FOR J=1 TO 7 STEP 3:FOR K=1 TO 3
+120 IF S(J)&#60;&#62;G THEN 130
+122 IF S(J+2)&#60;&#62;G THEN 135
+126 IF S(J+1)&#60;&#62;0 THEN 150
+128 S(J+1)=-1:GOTO 195
+130 IF S(J)=H THEN 150
+131 IF S(J+2)&#60;&#62;G THEN 150
+132 IF S(J+1)&#60;&#62;G THEN 150
+133 S(J)=-1:GOTO 195
+135 IF S(J+2)&#60;&#62;0 THEN 150
+136 IF S(J+1)&#60;&#62;G THEN 150
+138 S(J+2)=-1:GOTO 195
+150 IF S(K)&#60;&#62;G THEN 160
+152 IF S(K+6)&#60;&#62;G THEN 165
+156 IF S(K+3)&#60;&#62;0 THEN 170
+158 S(K+3)=-1:GOTO 195
+160 IF S(K)=H THEN 170
+161 IF S(K+6)&#60;&#62;G THEN 170
+162 IF S(K+3)&#60;&#62;G THEN 170
+163 S(K)=-1:GOTO 195
+165 IF S(K+6)&#60;&#62;0 THEN 170
+166 IF S(K+3)&#60;&#62;G THEN 170
+168 S(K+6)=-1:GOTO 195
+170 GOTO 450
+171 IF S(3)=G AND S(7)=0 THEN 187
+172 IF S(9)=G AND S(1)=0 THEN 181
+173 IF S(7)=G AND S(3)=0 THEN 183
+174 IF S(9)=0 AND S(1)=G THEN 189
+175 IF G=-1 THEN G=1:H=-1:GOTO 110
+176 IF S(9)=1 AND S(3)=0 THEN 182
+177 FOR I=2 TO 9:IF S(I)&#60;&#62;0 THEN 179
+178 S(I)=-1:GOTO 195
+179 NEXT I
+181 S(1)=-1:GOTO 195
+182 IF S(1)=1 THEN 177
+183 S(3)=-1:GOTO 195
+187 S(7)=-1:GOTO 195
+189 S(9)=-1
+195 PRINT:PRINT&#34;THE COMPUTER MOVES TO...&#34;
+202 GOSUB 1000
+205 GOTO 500
+450 IF G=1 THEN 465
+455 IF J=7 AND K=3 THEN 465
+460 NEXT K,J
+465 IF S(5)=G THEN 171
+467 GOTO 175
+475 P$=&#34;X&#34;:Q$=&#34;O&#34;
+500 PRINT:INPUT&#34;WHERE DO YOU MOVE&#34;;M
+502 IF M=0 THEN PRINT&#34;THANKS FOR THE GAME.&#34;:GOTO 2000
+503 IF M&#62;9 THEN 506
+505 IF S(M)=0 THEN 510
+506 PRINT&#34;THAT SQUARE IS OCCUPIED.&#34;:PRINT:PRINT:GOTO 500
+510 G=1:S(M)=1
+520 GOSUB 1000
+530 GOTO 100
+1000 PRINT:FOR I=1 TO 9:PRINT&#34; &#34;;:IF S(I)&#60;&#62;-1 THEN 1014
+1012 PRINT Q$&#34; &#34;;:GOTO 1020
+1014 IF S(I)&#60;&#62;0 THEN 1018
+1016 PRINT&#34;  &#34;;:GOTO 1020
+1018 PRINT P$&#34; &#34;;
+1020 IF I&#60;&#62;3 AND I&#60;&#62;6 THEN 1050
+1030 PRINT:PRINT&#34;---+---+---&#34;
+1040 GOTO 1080
+1050 IF I=9 THEN 1080
+1060 PRINT&#34;!&#34;;
+1080 NEXT I:PRINT:PRINT:PRINT
+1095 FOR I=1 TO 7 STEP 3
+1100 IF S(I)&#60;&#62;S(I+1)THEN 1115
+1105 IF S(I)&#60;&#62;S(I+2)THEN 1115
+1110 IF S(I)=-1 THEN 1350
+1112 IF S(I)=1 THEN 1200
+1115 NEXT I:FOR I=1 TO 3:IF S(I)&#60;&#62;S(I+3)THEN 1150
+1130 IF S(I)&#60;&#62;S(I+6)THEN 1150
+1135 IF S(I)=-1 THEN 1350
+1137 IF S(I)=1 THEN 1200
+1150 NEXT I:FOR I=1 TO 9:IF S(I)=0 THEN 1155
+1152 NEXT I:GOTO 1400
+1155 IF S(5)&#60;&#62;G THEN 1170
+1160 IF S(1)=G AND S(9)=G THEN 1180
+1165 IF S(3)=G AND S(7)=G THEN 1180
+1170 RETURN
+1180 IF G=-1 THEN 1350
+1200 PRINT&#34;YOU BEAT ME!! GOOD GAME.&#34;:GOTO 2000
+1350 PRINT&#34;I WIN, TURKEY!!!&#34;:GOTO 2000
+1400 PRINT&#34;IT'S A DRAW. THANK YOU.&#34;
+2000 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

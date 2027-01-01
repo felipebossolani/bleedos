@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Animal online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Think of an animal and the computer tries to guess it. When it fails, it asks you for a question and learns the animal. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/animal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/animal/">
+<meta property="og:title" content="Play Animal online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Think of an animal and the computer tries to guess it. When it fails, it asks you for a question and learns the animal. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/animal.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Animal","description":"Think of an animal and the computer tries to guess it. When it fails, it asks you for a question and learns the animal.","url":"https://felipebossolani.github.io/bleedos/play/animal/","image":"https://felipebossolani.github.io/bleedos/img/play/animal.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Animal","item":"https://felipebossolani.github.io/bleedos/play/animal/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Animal online</h1>
+<div class="intro">
+<div>
+<p class="lead">Think of an animal and the computer tries to guess it. When it fails, it asks you for a question and learns the animal.</p>
+<a class="play" href="../../?play=animal">Play Animal</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/animal.png" width="640" height="400" alt="Screen of Animal on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                               ANIMAL
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+PLAY 'GUESS THE ANIMAL'
+
+THINK OF AN ANIMAL AND THE COMPUTER WILL TRY TO GUESS IT.
+
+ARE YOU THINKING OF AN ANIMAL?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>71 lines of ANIMAL.BAS</summary><pre>10 PRINT TAB(32);&#34;ANIMAL&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT: PRINT: PRINT
+40 PRINT &#34;PLAY 'GUESS THE ANIMAL'&#34;
+45 PRINT
+50 PRINT &#34;THINK OF AN ANIMAL AND THE COMPUTER WILL TRY TO GUESS IT.&#34;
+60 PRINT
+70 DIM A$(200)
+80 FOR I=0 TO 3
+90 READ A$(I)
+100 NEXT I
+110 N=VAL(A$(0))
+120 REM          MAIN CONTROL SECTION
+130 INPUT &#34;ARE YOU THINKING OF AN ANIMAL&#34;;A$
+140 IF A$=&#34;LIST&#34; THEN 600
+150 IF LEFT$(A$,1)&#60;&#62;&#34;Y&#34; THEN 120
+160 K=1
+170 GOSUB 390
+180 IF LEN(A$(K))=0 THEN 999
+190 IF LEFT$(A$(K),2)=&#34;\Q&#34; THEN 170
+200 PRINT &#34;IS IT A &#34;;RIGHT$(A$(K),LEN(A$(K))-2);
+210 INPUT A$
+220 A$=LEFT$(A$,1)
+230 IF LEFT$(A$,1)=&#34;Y&#34; THEN PRINT &#34;WHY NOT TRY ANOTHER ANIMAL?&#34;: GOTO 120
+240 INPUT &#34;THE ANIMAL YOU WERE THINKING OF WAS A &#34;;V$
+250 PRINT &#34;PLEASE TYPE IN A QUESTION THAT WOULD DISTINGUISH A&#34;
+260 PRINT V$;&#34; FROM A &#34;;RIGHT$(A$(K),LEN(A$(K))-2)
+270 INPUT X$
+280 PRINT &#34;FOR A &#34;;V$;&#34; THE ANSWER WOULD BE &#34;;
+290 INPUT A$
+300 A$=LEFT$(A$,1): IF A$&#60;&#62;&#34;Y&#34; AND A$&#60;&#62;&#34;N&#34; THEN 280
+310 IF A$=&#34;Y&#34; THEN B$=&#34;N&#34;
+320 IF A$=&#34;N&#34; THEN B$=&#34;Y&#34;
+330 Z1=VAL(A$(0))
+340 A$(0)=STR$(Z1+2)
+350 A$(Z1)=A$(K)
+360 A$(Z1+1)=&#34;\A&#34;+V$
+370 A$(K)=&#34;\Q&#34;+X$+&#34;\&#34;+A$+STR$(Z1+1)+&#34;\&#34;+B$+STR$(Z1)+&#34;\&#34;
+380 GOTO 120
+390 REM     SUBROUTINE TO PRINT QUESTIONS
+400 Q$=A$(K)
+410 FOR Z=3 TO LEN(Q$)
+415 IF MID$(Q$,Z,1)&#60;&#62;&#34;\&#34; THEN PRINT MID$(Q$,Z,1);: NEXT Z
+420 INPUT C$
+430 C$=LEFT$(C$,1)
+440 IF C$&#60;&#62;&#34;Y&#34; AND C$&#60;&#62;&#34;N&#34; THEN 410
+450 T$=&#34;\&#34;+C$
+455 FOR X=3 TO LEN(Q$)-1
+460 IF MID$(Q$,X,2)=T$ THEN 480
+470 NEXT X
+475 STOP
+480 FOR Y=X+1 TO LEN(Q$)
+490 IF MID$(Q$,Y,1)=&#34;\&#34; THEN 510
+500 NEXT Y
+505 STOP
+510 K=VAL(MID$(Q$,X+2,Y-X-2))
+520 RETURN
+530 DATA &#34;4&#34;,&#34;\QDOES IT SWIM\Y2\N3\&#34;,&#34;\AFISH&#34;,&#34;\ABIRD&#34;
+600 PRINT:PRINT &#34;ANIMALS I ALREADY KNOW ARE:&#34;
+605 X=0
+610 FOR I=1 TO 200
+620 IF LEFT$(A$(I),2)&#60;&#62;&#34;\A&#34; THEN 650
+624 PRINT TAB(15*X);
+630 FOR Z=3 TO LEN(A$(I))
+640 IF MID$(A$(I),Z,1)&#60;&#62;&#34;\&#34; THEN PRINT MID$(A$(I),Z,1);: NEXT Z
+645 X=X+1: IF X=4 THEN X=0: PRINT
+650 NEXT I
+660 PRINT
+670 PRINT
+680 GOTO 120
+999 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

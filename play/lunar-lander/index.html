@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Lunar lander online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="The computer of your Apollo capsule has failed, so you land it by hand. Every ten seconds you choose how much fuel to burn, and gravity does the rest. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/lunar-lander/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/lunar-lander/">
+<meta property="og:title" content="Play Lunar lander online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="The computer of your Apollo capsule has failed, so you land it by hand. Every ten seconds you choose how much fuel to burn, and gravity does the rest. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/lunar-lander.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Lunar lander","description":"The computer of your Apollo capsule has failed, so you land it by hand. Every ten seconds you choose how much fuel to burn, and gravity does the rest.","url":"https://felipebossolani.github.io/bleedos/play/lunar-lander/","image":"https://felipebossolani.github.io/bleedos/img/play/lunar-lander.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Lunar lander","item":"https://felipebossolani.github.io/bleedos/play/lunar-lander/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Lunar lander online</h1>
+<div class="intro">
+<div>
+<p class="lead">The computer of your Apollo capsule has failed, so you land it by hand. Every ten seconds you choose how much fuel to burn, and gravity does the rest.</p>
+<a class="play" href="../../?play=lunar-lander">Play Lunar lander</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/lunar-lander.png" width="640" height="400" alt="Screen of Lunar lander on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>THIS IS A COMPUTER SIMULATION OF AN APOLLO LUNAR
+LANDING CAPSULE.
+
+
+THE ON-BOARD COMPUTER HAS FAILED (IT WAS MADE BY
+XEROX) SO YOU HAVE TO LAND THE CAPSULE MANUALLY.
+
+SET BURN RATE OF RETRO ROCKETS TO ANY VALUE BETWEEN
+0 (FREE FALL) AND 200 (MAXIMUM BURN) POUNDS PER SECOND.
+SET NEW BURN RATE EVERY 10 SECONDS.
+
+CAPSULE WEIGHT 32,500 LBS; FUEL WEIGHT 16,000 LBS.
+
+
+
+GOOD LUCK
+
+SEC           MI + FT       MPH           LB FUEL       BURN RATE
+
+ 0             120  0        3600          16500        ? 0
+ 10            109  5015     3636          16500        ? 0
+ 20            99  4223      3672          16500        ? 0
+ 30            89  2903      3708          16500        ?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>48 lines of LUNAR.BAS</summary><pre>10 PRINT TAB(33);&#34;LUNAR&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING MORRISTOWN, NEW JERSEY&#34;
+25 PRINT:PRINT:PRINT
+30 PRINT &#34;THIS IS A COMPUTER SIMULATION OF AN APOLLO LUNAR&#34;
+40 PRINT &#34;LANDING CAPSULE.&#34;: PRINT: PRINT
+50 PRINT &#34;THE ON-BOARD COMPUTER HAS FAILED (IT WAS MADE BY&#34;
+60 PRINT &#34;XEROX) SO YOU HAVE TO LAND THE CAPSULE MANUALLY.&#34;
+70 PRINT: PRINT &#34;SET BURN RATE OF RETRO ROCKETS TO ANY VALUE BETWEEN&#34;
+80 PRINT &#34;0 (FREE FALL) AND 200 (MAXIMUM BURN) POUNDS PER SECOND.&#34;
+90 PRINT &#34;SET NEW BURN RATE EVERY 10 SECONDS.&#34;: PRINT
+100 PRINT &#34;CAPSULE WEIGHT 32,500 LBS; FUEL WEIGHT 16,000 LBS.&#34;
+110 PRINT: PRINT: PRINT: PRINT &#34;GOOD LUCK&#34;
+120 L=0
+130 PRINT: PRINT &#34;SEC&#34;,&#34;MI + FT&#34;,&#34;MPH&#34;,&#34;LB FUEL&#34;,&#34;BURN RATE&#34;:PRINT
+140 A=120:V=1:M=33000:N=16500:G=1E-03:Z=1.8
+150 PRINT L,INT(A);INT(5280*(A-INT(A))),3600*V,M-N,:INPUT K:T=10
+160 IF M-N&#60;1E-03 THEN 240
+170 IF T&#60;1E-03 THEN 150
+180 S=T: IF M&#62;=N+S*K THEN 200
+190 S=(M-N)/K
+200 GOSUB 420: IF I&#60;=0 THEN 340
+210 IF V&#60;=0 THEN 230
+220 IF J&#60;0 THEN 370
+230 GOSUB 330: GOTO 160
+240 PRINT &#34;FUEL OUT AT&#34;;L;&#34;SECONDS&#34;:S=(-V+SQR(V*V+2*A*G))/G
+250 V=V+G*S: L=L+S
+260 W=3600*V: PRINT &#34;ON MOON AT&#34;;L;&#34;SECONDS - IMPACT VELOCITY&#34;;W;&#34;MPH&#34;
+274 IF W&#60;=1.2 THEN PRINT &#34;PERFECT LANDING!&#34;: GOTO 440
+280 IF W&#60;=10 THEN PRINT &#34;GOOD LANDING (COULD BE BETTER)&#34;:GOTO 440
+282 IF W&#62;60 THEN 300
+284 PRINT &#34;CRAFT DAMAGE... YOU'RE STRANDED HERE UNTIL A RESCUE&#34;
+286 PRINT &#34;PARTY ARRIVES. HOPE YOU HAVE ENOUGH OXYGEN!&#34;
+288 GOTO 440
+300 PRINT &#34;SORRY THERE WERE NO SURVIVORS. YOU BLEW IT!&#34;
+310 PRINT &#34;IN FACT, YOU BLASTED A NEW LUNAR CRATER&#34;;W*.227;&#34;FEET DEEP!&#34;
+320 GOTO 440
+330 L=L+S: T=T-S: M=M-S*K: A=I: V=J: RETURN
+340 IF S&#60;5E-03 THEN 260
+350 D=V+SQR(V*V+2*A*(G-Z*K/M)):S=2*A/D
+360 GOSUB 420: GOSUB 330: GOTO 340
+370 W=(1-M*G/(Z*K))/2: S=M*V/(Z*K*(W+SQR(W*W+V/Z)))+.05:GOSUB 420
+380 IF I&#60;=0 THEN 340
+390 GOSUB 330: IF J&#62;0 THEN 160
+400 IF V&#62;0 THEN 370
+410 GOTO 160
+420 Q=S*K/M: J=V+G*S+Z*(-Q-Q*Q/2-Q^3/3-Q^4/4-Q^5/5)
+430 I=A-G*S*S/2-V*S+Z*S*(Q/2+Q^2/6+Q^3/12+Q^4/20+Q^5/30):RETURN
+440 PRINT:PRINT:PRINT:PRINT &#34;TRY AGAIN??&#34;: GOTO 70</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

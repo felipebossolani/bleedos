@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Splat online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Jump from a plane and open the parachute at the last possible moment. Too early is boring, too late is the name of the game. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/splat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/splat/">
+<meta property="og:title" content="Play Splat online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Jump from a plane and open the parachute at the last possible moment. Too early is boring, too late is the name of the game. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/splat.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Splat","description":"Jump from a plane and open the parachute at the last possible moment. Too early is boring, too late is the name of the game.","url":"https://felipebossolani.github.io/bleedos/play/splat/","image":"https://felipebossolani.github.io/bleedos/img/play/splat.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Splat","item":"https://felipebossolani.github.io/bleedos/play/splat/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Splat online</h1>
+<div class="intro">
+<div>
+<p class="lead">Jump from a plane and open the parachute at the last possible moment. Too early is boring, too late is the name of the game.</p>
+<a class="play" href="../../?play=splat">Play Splat</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/splat.png" width="640" height="400" alt="Screen of Splat on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                SPLAT
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+WELCOME TO 'SPLAT' -- THE GAME THAT SIMULATES A PARACHUTE
+JUMP.  TRY TO OPEN YOUR CHUTE AT THE LAST POSSIBLE
+MOMENT WITHOUT GOING SPLAT.
+
+
+SELECT YOUR OWN TERMINAL VELOCITY (YES OR NO)?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>128 lines of SPLAT.BAS</summary><pre>10 PRINT TAB(33);&#34;SPLAT&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+40 PRINT:PRINT:PRINT
+50 DIM A(42)
+95 PRINT &#34;WELCOME TO 'SPLAT' -- THE GAME THAT SIMULATES A PARACHUTE&#34;
+96 PRINT &#34;JUMP.  TRY TO OPEN YOUR CHUTE AT THE LAST POSSIBLE&#34;
+97 PRINT &#34;MOMENT WITHOUT GOING SPLAT.&#34;
+118 PRINT:PRINT:D1=0:V=0:A=0:N=0:M=0:D1=INT(9001*RND(1)+1000)
+119 PRINT &#34;SELECT YOUR OWN TERMINAL VELOCITY (YES OR NO)&#34;;:INPUT A1$
+120 IF A1$=&#34;NO&#34; THEN 128
+121 IF A1$&#60;&#62;&#34;YES&#34; THEN PRINT &#34;YES OR NO&#34;;:INPUT A1$:GOTO 120
+123 PRINT &#34;WHAT TERMINAL VELOCITY (MI/HR)&#34;;:INPUT V1
+125 V1=V1*(5280/3600):V=V1+((V1*RND(1))/20)-((V1*RND(1))/20):GOTO 135
+128 V1=INT(1000*RND(1))
+130 PRINT &#34;OK.  TERMINAL VELOCITY =&#34;V1&#34;MI/HR&#34;
+131 V1=V1*(5280/3600):V=V1+((V1*RND(1))/20)-((V1*RND(1))/20)
+135  PRINT &#34;WANT TO SELECT ACCELERATION DUE TO GRAVITY (YES OR NO)&#34;;
+136 INPUT B1$
+140 IF B1$=&#34;NO&#34; THEN 150
+141 IF B1$&#60;&#62;&#34;YES&#34; THEN PRINT &#34;YES OR NO&#34;;:INPUT B1$:GOTO 140
+143 PRINT &#34;WHAT ACCELERATION (FT/SEC/SEC)&#34;;:INPUT A2
+145 A=A2+((A2*RND(1))/20)-((A2*RND(1))/20):GOTO 205
+150 ON INT(1+(10*RND(1)))GOTO 151,152,153,154,155,156,157,158,159,160
+151 PRINT&#34;FINE. YOU'RE ON MERCURY. ACCELERATION=12.2 FT/SEC/SEC.&#34;:GOTO 161
+152 PRINT&#34;ALL RIGHT. YOU'RE ON VENUS. ACCELERATION=28.3 FT/SEC/SEC.&#34;:GOTO 162
+153 PRINT &#34;THEN YOU'RE ON EARTH. ACCELERATION=32.16 FT/SEC/SEC.&#34;:GOTO 163
+154 PRINT&#34;FINE. YOU'RE ON THE MOON. ACCELERATION=5.15 FT/SEC/SEC.&#34;:GOTO 164
+155 PRINT&#34;ALL RIGHT. YOU'RE ON MARS. ACCELERATION=12.5 FT/SEC/SEC.&#34;:GOTO 165
+156 PRINT&#34;THEN YOU'RE ON JUPITER. ACCELERATION=85.2 FT/SEC/SEC.&#34;:GOTO 166
+157 PRINT&#34;FINE. YOU'RE ON SATURN. ACCELERATION=37.6 FT/SEC/SEC.&#34;:GOTO 167
+158 PRINT&#34;ALL RIGHT. YOU'RE ON URANUS. ACCELERATION=33.8 FT/SEC/SEC.&#34;:GOTO 168
+159 PRINT&#34;THEN YOU'RE ON NEPTUNE. ACCELERATION=39.6 FT/SEC/SEC.&#34;:GOTO 169
+160 PRINT&#34;FINE. YOU'RE ON THE SUN. ACCELERATION=896 FT/SEC/SEC.&#34;:GOTO 170
+161 A2=12.2:GOTO 145
+162 A2=28.3:GOTO 145
+163 A2=32.16:GOTO 145
+164 A2=5.15:GOTO 145
+165 A2=12.5:GOTO 145
+166 A2=85.2:GOTO 145
+167 A2=37.6:GOTO 145
+168 A2=33.8 :GOTO 145
+169 A2=39.6:GOTO 145
+170 A2=896:GOTO 145
+205 PRINT
+206 PRINT &#34;    ALTITUDE         =&#34;D1&#34;FT&#34;
+207 PRINT &#34;    TERM. VELOCITY   =&#34;V1&#34;FT/SEC +/-5%&#34;
+208 PRINT &#34;    ACCELERATION     =&#34;A2&#34;FT/SEC/SEC +/-5%&#34;
+210 PRINT &#34;SET THE TIMER FOR YOUR FREEFALL.&#34;
+211 PRINT &#34;HOW MANY SECONDS&#34;;:INPUT T
+215 PRINT &#34;HERE WE GO.&#34;
+217 PRINT
+218 PRINT &#34;TIME (SEC)&#34;,&#34;DIST TO FALL (FT)&#34;
+219 PRINT &#34;==========&#34;,&#34;=================&#34;
+300 FOR I=0 TO T STEP (T/8)
+310 IF I&#62;V/A THEN 400
+320 D=D1-((A/2)*I^2)
+330 IF D&#60;=0 THEN 1000
+340 PRINT I,D
+350 NEXT I
+360 GOTO 500
+400 PRINT &#34;TERMINAL VELOCITY REACHED AT T PLUS&#34;V/A&#34;SECONDS.&#34;
+405 FOR I=I TO T STEP (T/8)
+410 D=D1-((V^2/(2*A))+(V*(I-(V/A))))
+420 IF D&#60;=0 THEN 1010
+430 PRINT I,D
+440 NEXT I
+500 PRINT &#34;CHUTE OPEN&#34;
+510 K=0:K1=0
+550 FOR J=0 TO 42
+555 IF A(J)=0 THEN 620
+560 K=K+1
+570 IF D&#62;=A(J) THEN 600
+580 K1=K1+1
+600 NEXT J
+610 GOTO 540
+620 A(J)=D
+630 IF J&#62;2 THEN 650
+635 PRINT &#34;AMAZING!!! NOT BAD FOR YOUR &#34;;
+636 IF J=0 THEN PRINT &#34;1ST &#34;;
+637 IF J=1 THEN PRINT &#34;2ND &#34;;
+638 IF J=2 THEN PRINT &#34;3RD &#34;;
+639 PRINT &#34;SUCCESSFUL JUMP!!!&#34;:GOTO 2000
+650 IF K-K1&#60;=.1*K THEN 700
+660 IF K-K1&#60;=.25*K THEN 710
+670 IF K-K1&#60;=.5*K THEN 720
+680 IF K-K1&#60;=.75*K THEN 730
+690 IF K-K1&#60;=.9*K THEN 740
+695 GOTO 750
+700 PRINT &#34;WOW!  THAT'S SOME JUMPING.  OF THE&#34;K&#34;SUCCESSFUL JUMPS&#34;
+701 PRINT &#34;BEFORE YOURS, ONLY&#34;K-K1&#34;OPENED THEIR CHUTES LOWER THAN&#34;
+702 PRINT &#34;YOU DID.&#34;
+703 GOTO 2000
+710 PRINT &#34;PRETTY GOOD! &#34; K&#34;SUCCESSFUL JUMPS PRECEDED YOURS AND ONLY&#34;
+711 PRINT K-K1&#34; OF THEM GOT LOWER THAN YOU DID BEFORE THEIR CHUTES&#34;
+712 PRINT &#34;OPENED.&#34; :GOTO 2000
+720 PRINT &#34;NOT BAD.  THERE HAVE BEEN&#34;K&#34;SUCCESSFUL JUMPS BEFORE YOURS.&#34;
+721 PRINT&#34;YOU WERE BEATEN OUT BY&#34;K-K1&#34;OF THEM.&#34;:GOTO 2000
+730 PRINT &#34;CONSERVATIVE, AREN'T YOU?  YOU RANKED ONLY&#34;K-K1&#34;IN THE&#34;
+731 PRINT K&#34;SUCCESSFUL JUMPS BEFORE YOURS.&#34;:GOTO 2000
+740 PRINT &#34;HUMPH!  DON'T YOU HAVE ANY SPORTING BLOOD?  THERE WERE&#34;
+741 PRINT K&#34;SUCCESSFUL JUMPS BEFORE YOURS AND YOU CAME IN&#34;K1&#34;JUMPS&#34;
+742 PRINT &#34;BETTER THAN THE WORST.  SHAPE UP!!!&#34;:GOTO 2000
+750 PRINT &#34;HEY!  YOU PULLED THE RIP CORD MUCH TOO SOON.  &#34;K&#34;SUCCESSFUL&#34;
+751 PRINT &#34;JUMPS BEFORE YOURS AND YOU CAME IN NUMBER&#34;K-K1&#34;!  GET WITH IT!&#34;
+752 GOTO 2000
+800 PRINT &#34;REQUIESCAT IN PACE.&#34;:GOTO 1950
+801 PRINT &#34;MAY THE ANGEL OF HEAVEN LEAD YOU INTO PARADISE.&#34;:GOTO 1950
+802 PRINT &#34;REST IN PEACE.&#34;:GOTO 1950
+803 PRINT &#34;SON-OF-A-GUN.&#34;:GOTO 1950
+804 PRINT &#34;#$%&#38;&#38;%!$&#34;:GOTO 1950
+805 PRINT &#34;A KICK IN THE PANTS IS A BOOST IF YOU'RE HEADED RIGHT.&#34;:GOTO 1950
+806 PRINT &#34;HMMM. SHOULD HAVE PICKED A SHORTER TIME.&#34;:GOTO 1950
+807 PRINT &#34;MUTTER. MUTTER. MUTTER.&#34;:GOTO 1950
+808 PRINT &#34;PUSHING UP DAISIES.&#34;:GOTO 1950
+809 PRINT &#34;EASY COME, EASY GO.&#34;:GOTO 1950
+1000 PRINT SQR(2*D1/A),&#34;SPLAT&#34;
+1005 ON INT(1+(10*RND(1)))GOTO 800,801,802,803,804,805,806,807,808,809
+1010 PRINT (V/A)+((D1-(V^2/(2*A)))/V),&#34;SPLAT&#34;
+1020 GOTO 1005
+1950 PRINT &#34;I'LL GIVE YOU ANOTHER CHANCE.&#34;:GOTO 2000
+2000 PRINT &#34;DO YOU WANT TO PLAY AGAIN&#34;;:INPUT Z$
+2001 IF Z$=&#34;YES&#34; THEN 118
+2002 IF Z$=&#34;NO&#34; THEN 2005
+2003 PRINT &#34;YES OR NO&#34;:GOTO 2000
+2005 PRINT &#34;PLEASE&#34;;:INPUT Z$:IF Z$=&#34;YES&#34; THEN 118
+2006 IF Z$&#60;&#62;&#34;NO&#34; THEN PRINT &#34;YES OR NO &#34;;:GOTO 2005
+2007 PRINT &#34;SSSSSSSSSS.&#34;:PRINT:GOTO 2046
+2046 END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

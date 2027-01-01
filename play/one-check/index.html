@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play One check online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Forty-eight checkers on the border of the board. Jump diagonally and remove as many as you can. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/one-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/one-check/">
+<meta property="og:title" content="Play One check online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Forty-eight checkers on the border of the board. Jump diagonally and remove as many as you can. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/one-check.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"One check","description":"Forty-eight checkers on the border of the board. Jump diagonally and remove as many as you can.","url":"https://felipebossolani.github.io/bleedos/play/one-check/","image":"https://felipebossolani.github.io/bleedos/img/play/one-check.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"One check","item":"https://felipebossolani.github.io/bleedos/play/one-check/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play One check online</h1>
+<div class="intro">
+<div>
+<p class="lead">Forty-eight checkers on the border of the board. Jump diagonally and remove as many as you can.</p>
+<a class="play" href="../../?play=one-check">Play One check</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/one-check.png" width="640" height="400" alt="Screen of One check on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>    18  19  20  21  22  23  24
+ 25
+    26  27  28  29  30  31  32
+ 33
+    34  35  36  37  38  39  40
+ 41
+    42  43  44  45  46  47  48
+ 49
+    50  51  52  53  54  55  56
+ 57
+    58  59  60  61  62  63  64
+
+AND HERE IS THE OPENING POSITION OF THE CHECKERS.
+
+ 1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  1
+ 1  1  0  0  0  0  1  1
+ 1  1  0  0  0  0  1  1
+ 1  1  0  0  0  0  1  1
+ 1  1  0  0  0  0  1  1
+ 1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  1
+
+JUMP FROM?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>86 lines of ONECHECK.BAS</summary><pre>2 PRINT TAB(30);&#34;ONE CHECK&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT: PRINT: PRINT
+8 DIM A(64)
+10 PRINT &#34;SOLITAIRE CHECKER PUZZLE BY DAVID AHL&#34;
+15 PRINT
+20 PRINT &#34;48 CHECKERS ARE PLACED ON THE 2 OUTSIDE SPACES OF A&#34;
+25 PRINT &#34;STANDARD 64-SQUARE CHECKERBOARD.  THE OBJECT IS TO&#34;
+30 PRINT &#34;REMOVE AS MANY CHECKERS AS POSSIBLE BY DIAGONAL JUMPS&#34;
+35 PRINT &#34;(AS IN STANDARD CHECKERS).  USE THE NUMBERED BOARD TO&#34;
+40 PRINT &#34;INDICATE THE SQUARE YOU WISH TO JUMP FROM AND TO.  ON&#34;
+45 PRINT &#34;THE BOARD PRINTED OUT ON EACH TURN '1' INDICATES A&#34;
+50 PRINT &#34;CHECKER AND '0' AN EMPTY SQUARE.  WHEN YOU HAVE NO&#34;
+55 PRINT &#34;POSSIBLE JUMPS REMAINING, INPUT A '0' IN RESPONSE TO&#34;
+60 PRINT &#34;QUESTION 'JUMP FROM ?'&#34;
+62 PRINT
+63 PRINT &#34;HERE IS THE NUMERICAL BOARD:&#34;
+66 PRINT
+70 FOR J=1 TO 57 STEP 8
+74 PRINT J;TAB(4);J+1;TAB(8);J+2;TAB(12);J+3;TAB(16);J+4;TAB(20);J+5;
+75 PRINT TAB(24);J+6;TAB(28);J+7
+76 NEXT J
+77 PRINT
+78 PRINT &#34;AND HERE IS THE OPENING POSITION OF THE CHECKERS.&#34;
+79 PRINT
+80 FOR J=1 TO 64
+82 A(J)=1
+84 NEXT J
+86 FOR J=19 TO 43 STEP 8
+88 FOR I=J TO J+3
+90 A(I)=0
+92 NEXT I
+94 NEXT J
+96 M=0
+98 GOTO 340
+100 INPUT &#34;JUMP FROM&#34;;F
+105 IF F=0 THEN 500
+110 INPUT &#34;TO&#34;;T
+112 PRINT
+118 REM *** CHECK LEGALITY OF MOVE
+120 F1=INT((F-1)/8)
+130 F2=F-8*F1
+140 T1=INT((T-1)/8)
+150 T2=T-8*T1
+160 IF F1&#62;7 THEN 230
+170 IF T1&#62;7 THEN 230
+180 IF F2&#62;8 THEN 230
+190 IF T2&#62;8 THEN 230
+200 IF ABS(F1-T1)&#60;&#62;2 THEN 230
+210 IF ABS(F2-T2)&#60;&#62;2 THEN 230
+212 IF A((T+F)/2)=0 THEN 230
+215 IF A(F)=0 THEN 230
+220 IF A(T)=1 THEN 230
+225 GOTO 250
+230 PRINT &#34;ILLEGAL MOVE.  TRY AGAIN...&#34;
+240 GOTO 100
+245 REM *** UPDATE BOARD
+250 A(T)=1
+260 A(F)=0
+270 A((T+F)/2)=0
+290 M=M+1
+310 REM *** PRINT BOARD
+340 FOR J=1 TO 57 STEP 8
+350 FOR I=J TO J+7
+360 PRINT A(I);
+370 NEXT I
+380 PRINT
+390 NEXT J
+400 PRINT
+410 GOTO 100
+490 REM *** END GAME SUMMARY
+500 S=0
+510 FOR I=1 TO 64
+520 S=S+A(I)
+530 NEXT I
+540 PRINT:PRINT &#34;YOU MADE&#34;;M;&#34;JUMPS AND HAD&#34;;S;&#34;PIECES&#34;
+550 PRINT &#34;REMAINING ON THE BOARD.&#34;
+560 PRINT
+562 INPUT &#34;TRY AGAIN&#34;;A$
+570 IF A$=&#34;YES&#34; THEN 70
+575 IF A$=&#34;NO&#34; THEN 600
+580 PRINT &#34;PLEASE ANSWER 'YES' OR 'NO'.&#34;
+590 GOTO 562
+600 PRINT
+610 PRINT &#34;O.K.  HOPE YOU HAD FUN!!&#34;
+999 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

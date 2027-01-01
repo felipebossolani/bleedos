@@ -1,6 +1,6 @@
 {
-  "meta.title": "BleeDOS: a 1985 PC in your browser",
-  "meta.description": "Turn on an 80s PC, use the real MS-DOS 2.0 and send a floppy disk with a message.",
+  "meta.title": "BleeDOS: play DOS games on a real MS-DOS PC in your browser",
+  "meta.description": "A 1985 PC that runs the real MS-DOS 2.0 in your browser. Play Zork, ZZT, Kroz, Super Star Trek and more than 120 other programs, free and with nothing to install.",
   "meta.disk_title": "There is a floppy disk for you",
   "meta.disk_description": "Insert it, turn on the 1985 PC and read the message on the real MS-DOS 2.0.",
   "language.label": "Language",
@@ -35,7 +35,7 @@
   "disks.untitled": "A message",
   "disks.insert": "Insert the disk {disk}",
   "library.title": "Programs and games",
-  "library.what": "Open source software for DOS, on {count} disks. Leaf through, take a disk and it goes into drive B. Saved games last until you close the page.",
+  "library.what": "Open source software for DOS, on {count} disks. Leaf through, take a disk and it goes into drive B. What you save stays in this browser.",
   "library.contents": "Contents",
   "library.previous": "Previous page",
   "library.next": "Next page",
@@ -80,7 +80,7 @@
   "library.oddities": "Twenty-two things that are barely games: a program that prints mazes, one that writes poems, one that draws a rabbit, Conway's Life, and one that wants to talk about your problems.",
   "library.masm": "The tools that professionals used. BUILD HELLO assembles HELLO.ASM, links it and leaves a program of 48 bytes that you can run. Microsoft opened these files together with MS-DOS 2.0.",
   "library.failed": "This disk could not be loaded. Try again.",
-  "library.legal": "The programs are as their authors left them, except two BASIC listings adjusted for GW-BASIC, and keep their own licenses. The covers were drawn for this catalog and are not the original ones. Zork, Kroz, ZZT and the other names belong to their owners, who are not affiliated with this project and do not endorse it.",
+  "library.legal": "The programs are as their authors left them, except three BASIC listings adjusted for GW-BASIC, and keep their own licenses. The covers were drawn for this catalog and are not the original ones. Zork, Kroz, ZZT and the other names belong to their owners, who are not affiliated with this project and do not endorse it.",
   "note.write": "Write a disk",
   "note.write_more": "Your message, on a floppy, on a real DOS.",
   "note.received": "There is a disk for you",
@@ -180,5 +180,13 @@
   "about.close": "Close",
   "credits.author": "Created by Felipe Bossolani",
   "credits.x": "Felipe Bossolani on X",
-  "credits.github": "Felipe Bossolani on GitHub"
+  "credits.github": "Felipe Bossolani on GitHub",
+  "library.page": "Page of this disk, to share",
+  "library.restore": "Erase my changes to this disk",
+  "library.restored": "The disk is as new.",
+  "hint.play": "Opening {program}",
+  "credits.programs": "All programs",
+  "help.kept": "What you save on a disk stays in this browser, on this device. There is no other copy.",
+  "help.erase": "Erase all my disks",
+  "help.erase_sure": "Sure? Press again to erase everything"
 }

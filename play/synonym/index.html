@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Synonym online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="A small vocabulary drill: it gives a word and you answer with a synonym. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/synonym/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/synonym/">
+<meta property="og:title" content="Play Synonym online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="A small vocabulary drill: it gives a word and you answer with a synonym. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/synonym.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Synonym","description":"A small vocabulary drill: it gives a word and you answer with a synonym.","url":"https://felipebossolani.github.io/bleedos/play/synonym/","image":"https://felipebossolani.github.io/bleedos/img/play/synonym.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Synonym","item":"https://felipebossolani.github.io/bleedos/play/synonym/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Synonym online</h1>
+<div class="intro">
+<div>
+<p class="lead">A small vocabulary drill: it gives a word and you answer with a synonym.</p>
+<a class="play" href="../../?play=synonym">Play Synonym</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/synonym.png" width="640" height="400" alt="Screen of Synonym on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                SYNONYM
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+A SYNONYM OF A WORD MEANS ANOTHER WORD IN THE ENGLISH
+LANGUAGE WHICH HAS THE SAME OR VERY NEARLY THE SAME MEANING.
+I CHOOSE A WORD -- YOU TYPE A SYNONYM.
+IF YOU CAN'T THINK OF A SYNONYM, TYPE THE WORD 'HELP'
+AND I WILL TELL YOU A SYNONYM.
+
+
+
+     WHAT IS A SYNONYM OF SIMILAR? ALIKE
+GOOD!
+
+
+     WHAT IS A SYNONYM OF RED?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>53 lines of SYNONYM.BAS</summary><pre>2 PRINT TAB(33);&#34;SYNONYM&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT: PRINT: PRINT
+10 DIM R$(5),W$(10),L(30),R(30)
+20 R$(1)=&#34;RIGHT&#34;: R$(2)=&#34;CORRECT&#34;: R$(3)=&#34;FINE&#34;: R$(4)=&#34;GOOD!&#34;
+30 R$(5)=&#34;CHECK&#34;
+70 C=0
+90 PRINT &#34;A SYNONYM OF A WORD MEANS ANOTHER WORD IN THE ENGLISH&#34;
+100 PRINT &#34;LANGUAGE WHICH HAS THE SAME OR VERY NEARLY THE SAME&#34;;
+110 PRINT &#34; MEANING.&#34;
+130 PRINT &#34;I CHOOSE A WORD -- YOU TYPE A SYNONYM.&#34;
+140 PRINT &#34;IF YOU CAN'T THINK OF A SYNONYM, TYPE THE WORD 'HELP'&#34;
+145 PRINT &#34;AND I WILL TELL YOU A SYNONYM.&#34;: PRINT
+150 RESTORE: C=C+1: READ N
+160 IF C&#62;N THEN 420
+170 N1=INT(RND(1)*N+1)
+174 IF R(N1)=1 THEN 170
+176 R(N1)=1
+180 FOR I=1 TO N1
+190 READ N2
+200 FOR J=1 TO N2
+210 READ W$(J)
+220 NEXT J
+230 NEXT I
+232 FOR J=1 TO N2: L(J)=J: NEXT J
+235 L(0)=N2: G=1: PRINT
+237 L(G)=L(L(0)): L(0)=N2-1: PRINT
+240 PRINT &#34;     WHAT IS A SYNONYM OF &#34;;W$(G);: INPUT A$
+250 IF A$=&#34;HELP&#34; THEN 340
+260 FOR K=1 TO N2
+270 IF G=K THEN 290
+280 IF A$=W$(K) THEN 320
+290 NEXT K
+300 PRINT &#34;     TRY AGAIN.&#34;: GOTO 240
+320 PRINT R$(INT(RND(1)*5+1)): GOTO 150
+340 G1=INT(RND(1)*L(0)+1)
+360 PRINT &#34;**** A SYNONYM OF &#34;;W$(G);&#34; IS &#34;;W$(L(G1));&#34;.&#34;: PRINT
+370 L(G1)=L(L(0)): L(0)=L(0)-1: GOTO 240
+420 PRINT: PRINT &#34;SYNONYM DRILL COMPLETED.&#34;: GOTO 999
+500 DATA 10
+510 DATA 5,&#34;FIRST&#34;,&#34;START&#34;,&#34;BEGINNING&#34;,&#34;ONSET&#34;,&#34;INITIAL&#34;
+520 DATA 5,&#34;SIMILAR&#34;,&#34;ALIKE&#34;,&#34;SAME&#34;,&#34;LIKE&#34;,&#34;RESEMBLING&#34;
+530 DATA 5,&#34;MODEL&#34;,&#34;PATTERN&#34;,&#34;PROTOTYPE&#34;,&#34;STANDARD&#34;,&#34;CRITERION&#34;
+540 DATA 5,&#34;SMALL&#34;,&#34;INSIGNIFICANT&#34;,&#34;LITTLE&#34;,&#34;TINY&#34;,&#34;MINUTE&#34;
+550 DATA 6,&#34;STOP&#34;,&#34;HALT&#34;,&#34;STAY&#34;,&#34;ARREST&#34;,&#34;CHECK&#34;,&#34;STANDSTILL&#34;
+560 DATA 6,&#34;HOUSE&#34;,&#34;DWELLING&#34;,&#34;RESIDENCE&#34;,&#34;DOMICILE&#34;,&#34;LODGING&#34;
+565 DATA &#34;HABITATION&#34;
+570 DATA 7,&#34;PIT&#34;,&#34;HOLE&#34;,&#34;HOLLOW&#34;,&#34;WELL&#34;,&#34;GULF&#34;,&#34;CHASM&#34;,&#34;ABYSS&#34;
+580 DATA 7,&#34;PUSH&#34;,&#34;SHOVE&#34;,&#34;THRUST&#34;,&#34;PROD&#34;,&#34;POKE&#34;,&#34;BUTT&#34;,&#34;PRESS&#34;
+590 DATA 6,&#34;RED&#34;,&#34;ROUGE&#34;,&#34;SCARLET&#34;,&#34;CRIMSON&#34;,&#34;FLAME&#34;,&#34;RUBY&#34;
+600 DATA 7,&#34;PAIN&#34;,&#34;SUFFERING&#34;,&#34;HURT&#34;,&#34;MISERY&#34;,&#34;DISTRESS&#34;,&#34;ACHE&#34;
+605 DATA &#34;DISCOMFORT&#34;
+999 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

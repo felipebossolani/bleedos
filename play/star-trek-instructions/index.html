@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Star Trek: instructions online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="The manual of Super Star Trek, as a program of its own: every command of the Enterprise, from warp engines to the library computer. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/star-trek-instructions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/star-trek-instructions/">
+<meta property="og:title" content="Play Star Trek: instructions online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="The manual of Super Star Trek, as a program of its own: every command of the Enterprise, from warp engines to the library computer. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/star-trek-instructions.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Star Trek: instructions","description":"The manual of Super Star Trek, as a program of its own: every command of the Enterprise, from warp engines to the library computer.","url":"https://felipebossolani.github.io/bleedos/play/star-trek-instructions/","image":"https://felipebossolani.github.io/bleedos/img/play/star-trek-instructions.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Star Trek: instructions","item":"https://felipebossolani.github.io/bleedos/play/star-trek-instructions/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Star Trek: instructions online</h1>
+<div class="intro">
+<div>
+<p class="lead">The manual of Super Star Trek, as a program of its own: every command of the Enterprise, from warp engines to the library computer.</p>
+<a class="play" href="../../?play=star-trek-instructions">Play Star Trek: instructions</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/star-trek-instructions.png" width="640" height="400" alt="Screen of Star Trek: instructions on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>     DAMAGED.
+
+\COM\ COMMAND = LIBRARY-COMPUTER
+     THE LIBRARY-COMPUTER CONTAINS SIX OPTIONS:
+     OPTION 0 = CUMULATIVE GALACTIC RECORD
+        THIS OPTION SHOWES COMPUTER MEMORY OF THE RESULTS OF ALL
+        PREVIOUS SHORT AND LONG RANGE SENSOR SCANS
+     OPTION 1 = STATUS REPORT
+        THIS OPTION SHOWS THE NUMBER OF KLINGONS, STARDATES,
+        AND STARBASES REMAINING IN THE GAME.
+     OPTION 2 = PHOTON TORPEDO DATA
+        WHICH GIVES DIRECTIONS AND DISTANCE FROM THE ENTERPRISE
+        TO ALL KLINGONS IN YOUR QUADRANT
+     OPTION 3 = STARBASE NAV DATA
+        THIS OPTION GIVES DIRECTION AND DISTANCE TO ANY
+        STARBASE WITHIN YOUR QUADRANT
+     OPTION 4 = DIRECTION/DISTANCE CALCULATOR
+        THIS OPTION ALLOWS YOU TO ENTER COORDINATES FOR
+        DIRECTION/DISTANCE CALCULATIONS
+     OPTION 5 = GALACTIC /REGION NAME/ MAP
+        THIS OPTION PRINTS THE NAMES OF THE SIXTEEN MAJOR
+        GALACTIC REGIONS REFERRED TO IN THE GAME.
+Ok</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>127 lines of TREKHELP.BAS</summary><pre>10 REM INSTRUCTIONS FOR &#34;SUPER STARTREK&#34;  MAR 5, 1978
+20 FOR I=1 TO 12:PRINT:NEXT I
+21 PRINT TAB(10);&#34;*************************************&#34;
+22 PRINT TAB(10);&#34;*                                   *&#34;
+23 PRINT TAB(10);&#34;*                                   *&#34;
+30 PRINT TAB(10);&#34;*      * * SUPER STAR TREK * *      *&#34;
+31 PRINT TAB(10);&#34;*                                   *&#34;
+32 PRINT TAB(10);&#34;*                                   *&#34;
+35 PRINT TAB(10);&#34;*************************************&#34;
+36 FOR I=1 TO 8:PRINT:NEXT I
+40 INPUT &#34;DO YOU NEED INSTRUCTIONS (Y/N)&#34;;K$:IF K$=&#34;N&#34; THEN 2000
+44 PRINT
+45 REM PRINT &#34;TURN THE TTY ON-LINE AND HIT ANY KEY EXCEPT RETURN&#34;
+46 REM IF INP(1)=13 THEN 46
+50 REM POKE 1229,2:POKE 1237,3:NULL 1
+90 PRINT&#34;      INSTRUCTIONS FOR 'SUPER STAR TREK'&#34;
+100 PRINT
+110 PRINT&#34;1. WHEN YOU SEE \COMMAND ?\ PRINTED, ENTER ONE OF THE LEGAL&#34;
+120 PRINT&#34;     COMMANDS (NAV,SRS,LRS,PHA,TOR,SHE,DAM,COM, OR XXX).&#34;
+130 PRINT&#34;2. IF YOU SHOULD TYPE IN AN ILLEGAL COMMAND, YOU'LL GET A SHORT&#34;
+140 PRINT&#34;     LIST OF THE LEGAL COMMANDS PRINTED OUT.&#34;
+150 PRINT&#34;3. SOME COMMANDS REQUIRE YOU TO ENTER DATA (FOR EXAMPLE, THE&#34;
+160 PRINT&#34;     'NAV' COMMAND COMES BACK WITH 'COURSE (1-9) ?'.)  IF YOU&#34;
+170 PRINT&#34;     TYPE IN ILLEGAL DATA (LIKE NEGATIVE NUMBERS), THAN COMMAND&#34;
+180 PRINT&#34;     WILL BE ABORTED&#34;
+190 PRINT
+270 PRINT&#34;     THE GALAXY IS DIVIDED INTO AN 8 X 8 QUADRANT GRID,&#34;
+280 PRINT&#34;AND EACH QUADRANT IS FURTHER DIVIDED INTO AN 8 X 8 SECTOR GRID.&#34;
+290 PRINT
+300 PRINT&#34;     YOU WILL BE ASSIGNED A STARTING POINT SOMEWHERE IN THE&#34;
+310 PRINT&#34;GALAXY TO BEGIN A TOUR OF DUTY AS COMANDER OF THE STARSHIP&#34;
+320 PRINT&#34;\ENTERPRISE\; YOUR MISSION: TO SEEK AND DESTROY THE FLEET OF&#34;
+330 PRINT&#34;KLINGON WARWHIPS WHICH ARE MENACING THE UNITED FEDERATION OF&#34;
+340 PRINT&#34;PLANETS.&#34;
+360 PRINT
+370 PRINT&#34;     YOU HAVE THE FOLLOWING COMMANDS AVAILABLE TO YOU AS CAPTAIN&#34;
+380 PRINT&#34;OF THE STARSHIP ENTERPRISE:&#34;
+385 PRINT
+390 PRINT&#34;\NAV\ COMMAND = WARP ENGINE CONTROL --&#34;
+400 PRINT&#34;     COURSE IS IN A CIRCULAR NUMERICAL      4  3  2&#34;
+410 PRINT&#34;     VECTOR ARRANGEMENT AS SHOWN             . . .&#34;
+420 PRINT&#34;     INTEGER AND REAL VALUES MAY BE           ...&#34;
+430 PRINT&#34;     USED.  (THUS COURSE 1.5 IS HALF-     5 ---*--- 1&#34;
+440 PRINT&#34;     WAY BETWEEN 1 AND 2                      ...&#34;
+450 PRINT&#34;                                             . . .&#34;
+460 PRINT&#34;     VALUES MAY APPROACH 9.0, WHICH         6  7  8&#34;
+470 PRINT&#34;     ITSELF IS EQUIVALENT TO 1.0&#34;
+480 PRINT&#34;                                            COURSE&#34;
+490 PRINT&#34;     ONE WARP FACTOR IS THE SIZE OF &#34;
+500 PRINT&#34;     ONE QUADTANT.  THEREFORE, TO GET&#34;
+510 PRINT&#34;     FROM QUADRANT 6,5 TO 5,5, YOU WOULD&#34;
+520 PRINT&#34;     USE COURSE 3, WARP FACTOR 1.&#34;
+530 PRINT
+540 PRINT&#34;\SRS\ COMMAND = SHORT RANGE SENSOR SCAN&#34;
+550 PRINT&#34;     SHOWS YOU A SCAN OF YOUR PRESENT QUADRANT.&#34;
+555 PRINT
+560 PRINT&#34;     SYMBOLOGY ON YOUR SENSOR SCREEN IS AS FOLLOWS:&#34;
+570 PRINT&#34;        &#60;*&#62; = YOUR STARSHIP'S POSITION&#34;
+580 PRINT&#34;        +K+ = KLINGON BATTLE CRUISER&#34;
+590 PRINT&#34;        &#62;!&#60; = FEDERATION STARBASE (REFUEL/REPAIR/RE-ARM HERE!)&#34;
+600 PRINT&#34;         *  = STAR&#34;
+605 PRINT
+610 PRINT&#34;     A CONDENSED 'STATUS REPORT' WILL ALSO BE PRESENTED.&#34;
+620 PRINT
+640 PRINT&#34;\LRS\ COMMAND = LONG RANGE SENSOR SCAN&#34;
+650 PRINT&#34;     SHOWS CONDITIONS IN SPACE FOR ONE QUADRANT ON EACH SIDE&#34;
+660 PRINT&#34;     OF THE ENTERPRISE (WHICH IS IN THE MIDDLE OF THE SCAN)&#34;
+670 PRINT&#34;     THE SCAN IS CODED IN THE FORM \###\, WHERE TH UNITS DIGIT&#34;
+680 PRINT&#34;     IS THE NUMBER OF STARS, THE TENS DIGIT IS THE NUMBER OF&#34;
+690 PRINT&#34;     STARBASES, AND THE HUNDRESDS DIGIT IS THE NUMBER OF&#34;
+700 PRINT&#34;     KLINGONS.&#34;
+705 PRINT
+706 PRINT&#34;     EXAMPLE - 207 = 2 KLINGONS, NO STARBASES, &#38; 7 STARS.&#34;
+710 PRINT
+720 PRINT&#34;\PHA\ COMMAND = PHASER CONTROL.&#34;
+730 PRINT&#34;     ALLOWS YOU TO DESTROY THE KLINGON BATTLE CRUISERS BY &#34;
+740 PRINT&#34;     ZAPPING THEM WITH SUITABLY LARGE UNITS OF ENERGY TO&#34;
+750 PRINT&#34;     DEPLETE THEIR SHIELD POWER.  (REMEMBER, KLINGONS HAVE&#34;
+760 PRINT&#34;     PHASERS TOO!)&#34;
+770 PRINT
+780 PRINT&#34;\TOR\ COMMAND = PHOTON TORPEDO CONTROL&#34;
+790 PRINT&#34;     TORPEDO COURSE IS THE SAME AS USED IN WARP ENGINE CONTROL&#34;
+800 PRINT&#34;     IF YOU HIT THE KLINGON VESSEL, HE IS DESTROYED AND&#34;
+810 PRINT&#34;     CANNOT FIRE BACK AT YOU.  IF YOU MISS, YOU ARE SUBJECT TO&#34;
+820 PRINT&#34;     HIS PHASER FIRE.  IN EITHER CASE, YOU ARE ALSO SUBJECT TO &#34;
+825 PRINT&#34;     THE PHASER FIRE OF ALL OTHER KLINGONS IN THE QUADRANT.&#34;
+830 PRINT
+835 PRINT&#34;     THE LIBRARY-COMPUTER (\COM\ COMMAND) HAS AN OPTION TO &#34;
+840 PRINT&#34;     COMPUTE TORPEDO TRAJECTORY FOR YOU (OPTION 2)&#34;
+850 PRINT
+860 PRINT&#34;\SHE\ COMMAND = SHIELD CONTROL&#34;
+870 PRINT&#34;     DEFINES THE NUMBER OF ENERGY UNITS TO BE ASSIGNED TO THE&#34;
+880 PRINT&#34;     SHIELDS.  ENERGY IS TAKEN FROM TOTAL SHIP'S ENERGY.  NOTE&#34;
+890 PRINT&#34;     THAN THE STATUS DISPLAY TOTAL ENERGY INCLUDES SHIELD ENERGY&#34;
+900 PRINT
+910 PRINT&#34;\DAM\ COMMAND = DAMMAGE CONTROL REPORT&#34;
+920 PRINT&#34;     GIVES THE STATE OF REPAIR OF ALL DEVICES.  WHERE A NEGATIVE&#34;
+930 PRINT&#34;     'STATE OF REPAIR' SHOWS THAT THE DEVICE IS TEMPORARILY&#34;
+940 PRINT&#34;     DAMAGED.&#34;
+950 PRINT
+960 PRINT&#34;\COM\ COMMAND = LIBRARY-COMPUTER&#34;
+970 PRINT&#34;     THE LIBRARY-COMPUTER CONTAINS SIX OPTIONS:&#34;
+980 PRINT&#34;     OPTION 0 = CUMULATIVE GALACTIC RECORD&#34;
+990 PRINT&#34;        THIS OPTION SHOWES COMPUTER MEMORY OF THE RESULTS OF ALL&#34;
+1000 PRINT&#34;        PREVIOUS SHORT AND LONG RANGE SENSOR SCANS&#34;
+1010 PRINT&#34;     OPTION 1 = STATUS REPORT&#34;
+1020 PRINT&#34;        THIS OPTION SHOWS THE NUMBER OF KLINGONS, STARDATES,&#34;
+1030 PRINT&#34;        AND STARBASES REMAINING IN THE GAME.&#34;
+1040 PRINT&#34;     OPTION 2 = PHOTON TORPEDO DATA&#34;
+1050 PRINT&#34;        WHICH GIVES DIRECTIONS AND DISTANCE FROM THE ENTERPRISE&#34;
+1060 PRINT&#34;        TO ALL KLINGONS IN YOUR QUADRANT&#34;
+1070 PRINT&#34;     OPTION 3 = STARBASE NAV DATA&#34;
+1080 PRINT&#34;        THIS OPTION GIVES DIRECTION AND DISTANCE TO ANY &#34;
+1090 PRINT&#34;        STARBASE WITHIN YOUR QUADRANT&#34;
+1100 PRINT&#34;     OPTION 4 = DIRECTION/DISTANCE CALCULATOR&#34;
+1110 PRINT&#34;        THIS OPTION ALLOWS YOU TO ENTER COORDINATES FOR&#34;
+1120 PRINT&#34;        DIRECTION/DISTANCE CALCULATIONS&#34;
+1130 PRINT&#34;     OPTION 5 = GALACTIC /REGION NAME/ MAP&#34;
+1140 PRINT&#34;        THIS OPTION PRINTS THE NAMES OF THE SIXTEEN MAJOR &#34;
+1150 PRINT&#34;        GALACTIC REGIONS REFERRED TO IN THE GAME.&#34;
+1990 REM POKE 1229,0:POKE 1237,1:NULL 0
+2000 REM PRINT:PRINT:PRINT
+2010 REM PRINT &#34;TURN CASSETTE PLAYER ON AND HIT ANY KEY EXCEPT RETURN&#34;
+2020 REM IF INP(1)=13 THEN 2020
+2030 REM PRINT
+2040 REM PRINT &#34;TURN CASSETTE PLAYER OFF AND &#34;
+2050 REM PRINT &#34;TYPE 'RUN' WHEN COMPUTER PRINTS 'OK'&#34;</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

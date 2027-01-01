@@ -2,6 +2,7 @@
 // Wide windows show two pages and a leaf turns between them; narrow ones, one.
 import { LABELS, paintDisk } from "./disk-art.js";
 import { t } from "./i18n.js";
+import { PLAYS } from "./plays.js";
 import { SECTIONS, countPrograms, shelfPath } from "./library.js";
 
 const PART_COLORS = ["green", "orange", "yellow", "blue"];
@@ -39,9 +40,9 @@ function link(file, words) {
 export const folderTitle = (items) => `${t("library.title")} (${countPrograms(items)})`;
 
 export class Catalog {
-  /** take(item) puts a disk in the drive. inDrive(item) tells if it is there. */
-  constructor(dialog, items, { take, inDrive, rustle }) {
-    Object.assign(this, { dialog, items, take, inDrive, rustle, at: 0 });
+  /** take(item) puts a disk in the drive. inDrive(item) tells if it is there. restore(item) undoes what was saved on it. */
+  constructor(dialog, items, { take, inDrive, rustle, isKept, restore }) {
+    Object.assign(this, { dialog, items, take, inDrive, rustle, isKept, restore, at: 0 });
     const $ = (selector) => dialog.querySelector(selector);
     this.book = $(".book");
     this.pages = $(".pages");
@@ -65,6 +66,7 @@ export class Catalog {
       if (button?.dataset.turn) this.turn(this.at + Number(button.dataset.turn));
       else if (button?.dataset.page) this.turn(this.items.findIndex((i) => i.id === button.dataset.page) + 1);
       else if (button?.dataset.shelf) this.take(this.items.find((i) => i.id === button.dataset.shelf));
+      else if (button?.dataset.restore) this.restore(this.items.find((i) => i.id === button.dataset.restore)).then(() => this.#show());
       else this.#turnByPage(e);
     });
     dialog.addEventListener("keydown", (e) => {
@@ -234,6 +236,9 @@ export class Catalog {
     const commands = item.commands.flatMap((command) => [" ", make("code", command)]);
     const origins = item.programs.map((program) => make("li",
       `${program.name} · `, link(program.text, program.license), " · ", link(program.source, t("about.source"))));
+    const page = link(`https://felipebossolani.github.io/bleedos/play/${PLAYS.find((play) => play.disk === item.id).slug}/`, t("library.page"));
+    const restore = this.isKept(item) ? make("button.restore", t("library.restore")) : null;
+    if (restore) Object.assign(restore, { type: "button" }).dataset.restore = item.id;
     return [
       make("p.genre", t(item.genre)),
       make("h2", item.label),
@@ -242,7 +247,8 @@ export class Catalog {
       make("p", t(item.text)),
       make("div.show", make("figure.crt", make("div.tube", picture(item, "png", t("library.screen", { program: item.label })))), take),
       make("p.type", t("library.type"), ...commands),
-      make("ul.small", ...origins),
+      make("ul.small", ...origins, make("li", page)),
+      restore,
     ].filter(Boolean);
   }
 }

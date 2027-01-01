@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Mugwump online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Four Mugwumps hide on a grid of ten by ten. Each guess tells how far you are from every one of them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/mugwump/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/mugwump/">
+<meta property="og:title" content="Play Mugwump online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Four Mugwumps hide on a grid of ten by ten. Each guess tells how far you are from every one of them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/mugwump.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Mugwump","description":"Four Mugwumps hide on a grid of ten by ten. Each guess tells how far you are from every one of them.","url":"https://felipebossolani.github.io/bleedos/play/mugwump/","image":"https://felipebossolani.github.io/bleedos/img/play/mugwump.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Mugwump","item":"https://felipebossolani.github.io/bleedos/play/mugwump/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Mugwump online</h1>
+<div class="intro">
+<div>
+<p class="lead">Four Mugwumps hide on a grid of ten by ten. Each guess tells how far you are from every one of them.</p>
+<a class="play" href="../../?play=mugwump">Play Mugwump</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/mugwump.png" width="640" height="400" alt="Screen of Mugwump on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+THE OBJECT OF THIS GAME IS TO FIND FOUR MUGWUMPS
+HIDDEN ON A 10 BY 10 GRID.  HOMEBASE IS POSITION 0,0.
+ANY GUESS YOU MAKE MUST BE TWO NUMBERS WITH EACH
+NUMBER BETWEEN 0 AND 9, INCLUSIVE.  FIRST NUMBER
+IS DISTANCE TO RIGHT OF HOMEBASE AND SECOND NUMBER
+IS DISTANCE ABOVE HOMEBASE.
+
+YOU GET 10 TRIES.  AFTER EACH TRY, I WILL TELL
+YOU HOW FAR YOU ARE FROM EACH MUGWUMP.
+
+
+
+TURN NO. 1 -- WHAT IS YOUR GUESS? 5,5
+YOU ARE 4.4 UNITS FROM MUGWUMP 1
+YOU ARE 5 UNITS FROM MUGWUMP 2
+YOU ARE 3.1 UNITS FROM MUGWUMP 3
+YOU ARE 2.2 UNITS FROM MUGWUMP 4
+
+
+TURN NO. 2 -- WHAT IS YOUR GUESS?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>56 lines of MUGWUMP.BAS</summary><pre>1 PRINT TAB(33);&#34;MUGWUMP&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+4 REM     COURTESY PEOPLE'S COMPUTER COMPANY
+10 DIM P(4,2)
+20 PRINT &#34;THE OBJECT OF THIS GAME IS TO FIND FOUR MUGWUMPS&#34;
+30 PRINT &#34;HIDDEN ON A 10 BY 10 GRID.  HOMEBASE IS POSITION 0,0.&#34;
+40 PRINT &#34;ANY GUESS YOU MAKE MUST BE TWO NUMBERS WITH EACH&#34;
+50 PRINT &#34;NUMBER BETWEEN 0 AND 9, INCLUSIVE.  FIRST NUMBER&#34;
+60 PRINT &#34;IS DISTANCE TO RIGHT OF HOMEBASE AND SECOND NUMBER&#34;
+70 PRINT &#34;IS DISTANCE ABOVE HOMEBASE.&#34;
+80 PRINT
+90 PRINT &#34;YOU GET 10 TRIES.  AFTER EACH TRY, I WILL TELL&#34;
+100 PRINT &#34;YOU HOW FAR YOU ARE FROM EACH MUGWUMP.&#34;
+110 PRINT
+240 GOSUB 1000
+250 T=0
+260 T=T+1
+270 PRINT
+275 PRINT
+290 PRINT &#34;TURN NO.&#34;;T;&#34;-- WHAT IS YOUR GUESS&#34;;
+300 INPUT M,N
+310 FOR I=1 TO 4
+320 IF P(I,1)=-1 THEN 400
+330 IF P(I,1)&#60;&#62;M THEN 380
+340 IF P(I,2)&#60;&#62;N THEN 380
+350 P(I,1)=-1
+360 PRINT &#34;YOU HAVE FOUND MUGWUMP&#34;;I
+370 GOTO 400
+380 D=SQR((P(I,1)-M)^2+(P(I,2)-N)^2)
+390 PRINT &#34;YOU ARE&#34;;(INT(D*10))/10;&#34;UNITS FROM MUGWUMP&#34;;I
+400 NEXT I
+410 FOR J=1 TO 4
+420 IF P(J,1)&#60;&#62;-1 THEN 470
+430 NEXT J
+440 PRINT
+450 PRINT &#34;YOU GOT THEM ALL IN&#34;;T;&#34;TURNS!&#34;
+460 GOTO 580
+470 IF T&#60;10 THEN 260
+480 PRINT
+490 PRINT &#34;SORRY, THAT'S 10 TRIES.  HERE IS WHERE THEY'RE HIDING:&#34;
+540 FOR I=1 TO 4
+550 IF P(I,1)=-1 THEN 570
+560 PRINT &#34;MUGWUMP&#34;;I;&#34;IS AT (&#34;;P(I,1);&#34;,&#34;;P(I,2);&#34;)&#34;
+570 NEXT I
+580 PRINT
+600 PRINT &#34;THAT WAS FUN! LET'S PLAY AGAIN.......&#34;
+610 PRINT &#34;FOUR MORE MUGWUMPS ARE NOW IN HIDING.&#34;
+630 GOTO 240
+1000 FOR J=1 TO 2
+1010 FOR I=1 TO 4
+1020 P(I,J)=INT(10*RND(1))
+1030 NEXT I
+1040 NEXT J
+1050 RETURN
+1099 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

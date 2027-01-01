@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Trap online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Trap a hidden number between two of yours, and close the trap until nothing else fits. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/trap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/trap/">
+<meta property="og:title" content="Play Trap online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Trap a hidden number between two of yours, and close the trap until nothing else fits. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/trap.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Trap","description":"Trap a hidden number between two of yours, and close the trap until nothing else fits.","url":"https://felipebossolani.github.io/bleedos/play/trap/","image":"https://felipebossolani.github.io/bleedos/img/play/trap.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Trap","item":"https://felipebossolani.github.io/bleedos/play/trap/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Trap online</h1>
+<div class="intro">
+<div>
+<p class="lead">Trap a hidden number between two of yours, and close the trap until nothing else fits.</p>
+<a class="play" href="../../?play=trap">Play Trap</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/trap.png" width="640" height="400" alt="Screen of Trap on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                 TRAP
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+INSTRUCTIONS? YES
+I AM THINKING OF A NUMBER BETWEEN 1 AND 100
+TRY TO GUESS MY NUMBER. ON EACH GUESS,
+YOU ARE TO ENTER 2 NUMBERS, TRYING TO TRAP
+MY NUMBER BETWEEN THE TWO NUMBERS. I WILL
+TELL YOU IF YOU HAVE TRAPPED MY NUMBER, IF MY
+NUMBER IS LARGER THAN YOUR TWO NUMBERS, OR IF
+MY NUMBER IS SMALLER THAN YOUR TWO NUMBERS.
+IF YOU WANT TO GUESS ONE SINGLE NUMBER, TYPE
+YOUR GUESS FOR BOTH YOUR TRAP NUMBERS.
+YOU GET 6 GUESSES TO GET MY NUMBER.
+
+GUESS # 1 ?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>49 lines of TRAP.BAS</summary><pre>1 PRINT TAB(34);&#34;TRAP&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+10 G=6
+20 N=100
+30 REM-TRAP
+40 REM-STEVE ULLMAN, 8-1-72
+50 PRINT &#34;INSTRUCTIONS&#34;;
+60 INPUT Z$
+70 IF LEFT$(Z$,1)&#60;&#62;&#34;Y&#34; THEN 180
+80 PRINT &#34;I AM THINKING OF A NUMBER BETWEEN 1 AND&#34;;N
+90 PRINT &#34;TRY TO GUESS MY NUMBER. ON EACH GUESS,&#34;
+100 PRINT &#34;YOU ARE TO ENTER 2 NUMBERS, TRYING TO TRAP&#34;
+110 PRINT &#34;MY NUMBER BETWEEN THE TWO NUMBERS. I WILL&#34;
+120 PRINT &#34;TELL YOU IF YOU HAVE TRAPPED MY NUMBER, IF MY&#34;
+130 PRINT &#34;NUMBER IS LARGER THAN YOUR TWO NUMBERS, OR IF&#34;
+140 PRINT &#34;MY NUMBER IS SMALLER THAN YOUR TWO NUMBERS.&#34;
+150 PRINT &#34;IF YOU WANT TO GUESS ONE SINGLE NUMBER, TYPE&#34;
+160 PRINT &#34;YOUR GUESS FOR BOTH YOUR TRAP NUMBERS.&#34;
+170 PRINT &#34;YOU GET&#34;;G;&#34;GUESSES TO GET MY NUMBER.&#34;
+180 X=INT(N*RND(1))+1
+190 FOR Q=1 TO G
+200 PRINT
+210 PRINT &#34;GUESS #&#34;;Q;
+220 INPUT A,B
+230 IF A=B AND X=A THEN 400
+240 IF A &#60;= B THEN 260
+250 GOSUB 360
+260 IF A &#60;= X AND X &#60;= B THEN 320
+270 IF X&#60;A THEN 300
+280 PRINT &#34;MY NUMBER IS LARGER THAN YOUR TRAP NUMBERS.&#34;
+290 GOTO 330
+300 PRINT &#34;MY NUMBER IS SMALLER THAN YOUR TRAP NUMBERS.&#34;
+310 GOTO 330
+320 PRINT &#34;YOU HAVE TRAPPED MY NUMBER.&#34;
+330 NEXT Q
+340 PRINT &#34;SORRY, THAT'S&#34;;G;&#34;GUESSES. THE NUMBER WAS&#34;;X
+345 PRINT
+350 GOTO 410
+360 R=A
+370 A=B
+380 B=R
+390 RETURN
+400 PRINT &#34;YOU GOT IT!!!&#34;
+410 PRINT
+420 PRINT &#34;TRY AGAIN.&#34;
+430 PRINT
+440 GOTO 180
+450 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

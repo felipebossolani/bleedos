@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bowling online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Bowling for a group of friends: the program rolls, draws the pins and keeps the score. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bowling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bowling/">
+<meta property="og:title" content="Play Bowling online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Bowling for a group of friends: the program rolls, draws the pins and keeps the score. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bowling.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bowling","description":"Bowling for a group of friends: the program rolls, draws the pins and keeps the score.","url":"https://felipebossolani.github.io/bleedos/play/bowling/","image":"https://felipebossolani.github.io/bleedos/img/play/bowling.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bowling","item":"https://felipebossolani.github.io/bleedos/play/bowling/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bowling online</h1>
+<div class="intro">
+<div>
+<p class="lead">Bowling for a group of friends: the program rolls, draws the pins and keeps the score.</p>
+<a class="play" href="../../?play=bowling">Play Bowling</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bowling.png" width="640" height="400" alt="Screen of Bowling on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#sports">Sports</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                 BOWL
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+WELCOME TO THE ALLEY
+BRING YOUR FRIENDS
+OKAY LET'S FIRST GET ACQUAINTED
+
+THE INSTRUCTIONS (Y/N)
+?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>101 lines of BOWLING.BAS</summary><pre>10 PRINT TAB(34);&#34;BOWL&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+270 DIM C(15),A(100,6)
+360 PRINT &#34;WELCOME TO THE ALLEY&#34;
+450 PRINT &#34;BRING YOUR FRIENDS&#34;
+540 PRINT &#34;OKAY LET'S FIRST GET ACQUAINTED&#34;
+630 PRINT &#34;&#34;
+720 PRINT &#34;THE INSTRUCTIONS (Y/N)&#34;
+810 INPUT Z$
+900 IF Z$=&#34;Y&#34; THEN 990
+960 IF Z$=&#34;N&#34; THEN 1530
+990 PRINT &#34;THE GAME OF BOWLING TAKES MIND AND SKILL.DURING THE GAME&#34;
+1080 PRINT &#34;THE COMPUTER WILL KEEP SCORE.YOU MAY COMPETE WITH&#34;
+1170 PRINT &#34;OTHER PLAYERS[UP TO FOUR].YOU WILL BE PLAYING TEN FRAMES&#34;
+1260 PRINT &#34;ON THE PIN DIAGRAM 'O' MEANS THE PIN IS DOWN...'+' MEANS THE&#34;
+1350 PRINT &#34;PIN IS STANDING.AFTER THE GAME THE COMPUTER WILL SHOW YOUR&#34;
+1440 PRINT &#34;SCORES .&#34;
+1530 PRINT &#34;FIRST OF ALL...HOW MANY ARE PLAYING&#34;;
+1620 INPUT R
+1710 PRINT
+1800 PRINT &#34;VERY GOOD...&#34;
+1890 FOR I=1 TO 100: FOR J=1 TO 6: A(I,J)=0: NEXT J: NEXT I
+1980 F=1
+2070 FOR P=1 TO R
+2160 M=0
+2250 B=1
+2340 M=0: Q=0
+2430 FOR I=1 TO 15: C(I)=0: NEXT I
+2520 REM ARK BALL GENERATOR USING MOD '15' SYSTEM
+2610 PRINT &#34;TYPE ROLL TO GET THE BALL GOING.&#34;
+2700 INPUT N$
+2790 K=0: D=0
+2880 FOR I=1 TO 20
+2970 X=INT(RND(1)*100)
+3060 FOR J=1 TO 10
+3150 IF X&#60;15*J THEN 3330
+3240 NEXT J
+3330 C(15*J-X)=1
+3420 NEXT I
+3510 REM ARK PIN DIAGRAM
+3600 PRINT &#34;PLAYER:&#34;P;&#34;FRAME:&#34;;F&#34;BALL:&#34;B
+3690 FOR I=0 TO 3
+3780 PRINT
+3870 FOR J=1 TO 4-I
+3960 K=K+1
+4050 IF C(K)=1 THEN 4320
+4140 PRINT TAB(I);&#34;+ &#34;;
+4230 GOTO 4410
+4320 PRINT TAB(I);&#34;O &#34;;
+4410 NEXT J
+4500 NEXT I
+4590 PRINT &#34;&#34;
+4680 REM ARK ROLL ANALYSIS
+4770 FOR I=1 TO 10
+4860 D=D+C(I)
+4950 NEXT I
+5040 IF D-M &#60;&#62; 0 THEN 5220
+5130 PRINT &#34;GUTTER!!&#34;
+5220 IF B&#60;&#62;1 OR D&#60;&#62;10 THEN 5490
+5310 PRINT &#34;STRIKE!!!!!&#34;
+5400 Q=3
+5490 IF B&#60;&#62;2 OR D&#60;&#62;10 THEN 5760
+5580 PRINT &#34;SPARE!!!!&#34;
+5670 Q=2
+5760 IF B&#60;&#62;2 OR D&#62;=10 THEN 6030
+5850 PRINT &#34;ERROR!!!&#34;
+5940 Q=1
+6030 IF B&#60;&#62;1 OR D&#62;=10 THEN 6210
+6120 PRINT &#34;ROLL YOUR 2ND BALL&#34;
+6210 REM ARK STORAGE OF THE SCORES
+6300 PRINT
+6390 A(F*P,B)=D
+6480 IF B=2 THEN 7020
+6570 B=2
+6660 M=D
+6750 IF Q=3 THEN 6210
+6840 A(F*P,B)=D-M
+6930 IF Q=0 THEN 2520
+7020 A(F*P,3)=Q
+7110 NEXT P
+7200 F=F+1
+7290 IF F&#60;11 THEN 2070
+7295 PRINT &#34;FRAMES&#34;
+7380 FOR I=1 TO 10
+7470 PRINT I;
+7560 NEXT I
+7650 PRINT
+7740 FOR P=1 TO R
+7830 FOR I=1 TO 3
+7920 FOR J=1 TO 10
+8010 PRINT A(J*P,I);
+8100 NEXT J
+8105 PRINT
+8190 NEXT I
+8280 PRINT
+8370 NEXT P
+8460 PRINT &#34;DO YOU WANT ANOTHER GAME&#34;
+8550 INPUT A$
+8640 IF LEFT$(A$,1)=&#34;Y&#34; THEN 2610
+8730 END</pre></details>
+<h2>More on the disk Sports</h2>
+<ul class="names"><li><a href="../../play/basketball/">Basketball</a></li><li><a href="../../play/football/">Football</a></li><li><a href="../../play/football-dartmouth/">Football: Dartmouth</a></li><li><a href="../../play/golf/">Golf</a></li><li><a href="../../play/hockey/">Hockey</a></li><li><a href="../../play/boxing/">Boxing</a></li><li><a href="../../play/bullfight/">Bullfight</a></li><li><a href="../../play/bullseye/">Bullseye</a></li><li><a href="../../play/slalom/">Slalom</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

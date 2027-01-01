@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Hi-lo online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Six tries to guess a jackpot between 1 and 100 dollars. Get it and you play for more. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/hi-lo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/hi-lo/">
+<meta property="og:title" content="Play Hi-lo online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Six tries to guess a jackpot between 1 and 100 dollars. Get it and you play for more. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/hi-lo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Hi-lo","description":"Six tries to guess a jackpot between 1 and 100 dollars. Get it and you play for more.","url":"https://felipebossolani.github.io/bleedos/play/hi-lo/","image":"https://felipebossolani.github.io/bleedos/img/play/hi-lo.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Hi-lo","item":"https://felipebossolani.github.io/bleedos/play/hi-lo/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Hi-lo online</h1>
+<div class="intro">
+<div>
+<p class="lead">Six tries to guess a jackpot between 1 and 100 dollars. Get it and you play for more.</p>
+<a class="play" href="../../?play=hi-lo">Play Hi-lo</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/hi-lo.png" width="640" height="400" alt="Screen of Hi-lo on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                 HI LO
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+THIS IS THE GAME OF HI LO.
+
+YOU WILL HAVE 6 TRIES TO GUESS THE AMOUNT OF MONEY IN THE
+HI LO JACKPOT, WHICH IS BETWEEN 1 AND 100 DOLLARS.  IF YOU
+GUESS THE AMOUNT, YOU WIN ALL THE MONEY IN THE JACKPOT!
+THEN YOU GET ANOTHER CHANCE TO WIN MORE MONEY.  HOWEVER,
+IF YOU DO NOT GUESS THE AMOUNT, THE GAME ENDS.
+
+
+YOUR GUESS? 50
+YOUR GUESS IS TOO HIGH.
+
+YOUR GUESS?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>29 lines of HILO.BAS</summary><pre>10 PRINT TAB(34);&#34;HI LO&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+100 PRINT &#34;THIS IS THE GAME OF HI LO.&#34;:PRINT
+110 PRINT &#34;YOU WILL HAVE 6 TRIES TO GUESS THE AMOUNT OF MONEY IN THE&#34;
+120 PRINT &#34;HI LO JACKPOT, WHICH IS BETWEEN 1 AND 100 DOLLARS.  IF YOU&#34;
+130 PRINT &#34;GUESS THE AMOUNT, YOU WIN ALL THE MONEY IN THE JACKPOT!&#34;
+140 PRINT &#34;THEN YOU GET ANOTHER CHANCE TO WIN MORE MONEY.  HOWEVER,&#34;
+150 PRINT &#34;IF YOU DO NOT GUESS THE AMOUNT, THE GAME ENDS.&#34;:PRINT
+160 R=0
+170 B=0:PRINT
+180 Y=INT(100*RND(1))
+200 PRINT &#34;YOUR GUESS&#34;;
+210 INPUT A
+220 B=B+1
+230 IF A=Y THEN 300
+240 IF A&#62;Y THEN 270
+250 PRINT &#34;YOUR GUESS IS TOO LOW.&#34;:GOTO 280
+270 PRINT &#34;YOUR GUESS IS TOO HIGH.&#34;
+280 PRINT:IF B&#60;6 THEN 200
+290 PRINT &#34;YOU BLEW IT...TOO BAD...THE NUMBER WAS&#34;;Y
+295 R=0:GOTO 350
+300 PRINT &#34;GOT IT!!!!!!!!!!   YOU WIN&#34;;Y;&#34;DOLLARS.&#34;
+310 R=R+Y
+320 PRINT &#34;YOUR TOTAL WINNINGS ARE NOW&#34;;R;&#34;DOLLARS.&#34;
+350 PRINT:PRINT &#34;PLAY AGAIN (YES OR NO)&#34;;
+360 INPUT A$:IF A$=&#34;YES&#34; THEN 170
+380 PRINT:PRINT &#34;SO LONG.  HOPE YOU ENJOYED YOURSELF!!!&#34;
+390 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

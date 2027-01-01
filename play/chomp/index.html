@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Chomp online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Eat a cookie from the corner, piece by piece, and leave the poisoned square to somebody else. From Scientific American, January 1973. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/chomp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/chomp/">
+<meta property="og:title" content="Play Chomp online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Eat a cookie from the corner, piece by piece, and leave the poisoned square to somebody else. From Scientific American, January 1973. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/chomp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Chomp","description":"Eat a cookie from the corner, piece by piece, and leave the poisoned square to somebody else. From Scientific American, January 1973.","url":"https://felipebossolani.github.io/bleedos/play/chomp/","image":"https://felipebossolani.github.io/bleedos/img/play/chomp.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Chomp","item":"https://felipebossolani.github.io/bleedos/play/chomp/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Chomp online</h1>
+<div class="intro">
+<div>
+<p class="lead">Eat a cookie from the corner, piece by piece, and leave the poisoned square to somebody else. From Scientific American, January 1973.</p>
+<a class="play" href="../../?play=chomp">Play Chomp</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/chomp.png" width="640" height="400" alt="Screen of Chomp on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>HERE'S HOW A BOARD LOOKS (THIS ONE IS 5 BY 7):
+
+      1 2 3 4 5 6 7 8 9
+ 1    P * * * * * *
+ 2    * * * * * * *
+ 3    * * * * * * *
+ 4    * * * * * * *
+ 5    * * * * * * *
+
+
+THE BOARD IS A BIG COOKIE - R ROWS HIGH AND C COLUMNS
+WIDE. YOU INPUT R AND C AT THE START. IN THE UPPER LEFT
+CORNER OF THE COOKIE IS A POISON SQUARE (P). THE ONE WHO
+CHOMPS THE POISON SQUARE LOSES. TO TAKE A CHOMP, TYPE THE
+ROW AND COLUMN OF ONE OF THE SQUARES ON THE COOKIE.
+ALL OF THE SQUARES BELOW AND TO THE RIGHT OF THAT SQUARE
+(INCLUDING THAT SQUARE, TOO) DISAPPEAR -- CHOMP!!
+NO FAIR CHOMPING SQUARES THAT HAVE ALREADY BEEN CHOMPED,
+OR THAT ARE OUTSIDE THE ORIGINAL DIMENSIONS OF THE COOKIE.
+
+HERE WE GO...
+
+HOW MANY PLAYERS?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>104 lines of CHOMP.BAS</summary><pre>10 PRINT TAB(33);&#34;CHOMP&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+40 DIM A(10,10)
+100 REM *** THE GAME OF CHOMP *** COPYRIGHT PCC 1973 ***
+110 PRINT
+120 PRINT &#34;THIS IS THE GAME OF CHOMP (SCIENTIFIC AMERICAN, JAN 1973)&#34;
+130 PRINT &#34;DO YOU WANT THE RULES (1=YES, 0=NO!)&#34;;
+140 INPUT R
+150 IF R=0 THEN 340
+160 F=1
+170 R=5
+180 C=7
+190 PRINT &#34;CHOMP IS FOR 1 OR MORE PLAYERS (HUMANS ONLY).&#34;
+200 PRINT
+210 PRINT &#34;HERE'S HOW A BOARD LOOKS (THIS ONE IS 5 BY 7):&#34;
+220 GOSUB 540
+230 PRINT
+240 PRINT &#34;THE BOARD IS A BIG COOKIE - R ROWS HIGH AND C COLUMNS&#34;
+250 PRINT &#34;WIDE. YOU INPUT R AND C AT THE START. IN THE UPPER LEFT&#34;
+260 PRINT &#34;CORNER OF THE COOKIE IS A POISON SQUARE (P). THE ONE WHO&#34;
+270 PRINT &#34;CHOMPS THE POISON SQUARE LOSES. TO TAKE A CHOMP, TYPE THE&#34;
+280 PRINT &#34;ROW AND COLUMN OF ONE OF THE SQUARES ON THE COOKIE.&#34;
+290 PRINT &#34;ALL OF THE SQUARES BELOW AND TO THE RIGHT OF THAT SQUARE&#34;
+300 PRINT &#34;(INCLUDING THAT SQUARE, TOO) DISAPPEAR -- CHOMP!!&#34;
+310 PRINT &#34;NO FAIR CHOMPING SQUARES THAT HAVE ALREADY BEEN CHOMPED,&#34;
+320 PRINT &#34;OR THAT ARE OUTSIDE THE ORIGINAL DIMENSIONS OF THE COOKIE.&#34;
+330 PRINT
+340 PRINT &#34;HERE WE GO...&#34;
+350 REM
+360 F=0
+370 FOR I=1 TO 10
+372 FOR J=1 TO 10
+375 A(I,J)=0
+377 NEXT J
+379 NEXT I
+380 PRINT
+390 PRINT &#34;HOW MANY PLAYERS&#34;;
+400 INPUT P
+410 I1=0
+420 PRINT &#34;HOW MANY ROWS&#34;;
+430 INPUT R
+440 IF R &#60;= 9 THEN 470
+450 PRINT &#34;TOO MANY ROWS (9 IS MAXIMUM). NOW, &#34;;
+460 GOTO 420
+470 PRINT &#34;HOW MANY COLUMNS&#34;;
+480 INPUT C
+490 IF C &#60;= 9 THEN 530
+500 PRINT &#34;TOO MANY COLUMNS (9 IS MAXIMUM). NOW, &#34;;
+510 GOTO 470
+530 PRINT
+540 FOR I=1 TO R
+550 FOR J=1 TO C
+560 A(I,J)=1
+570 NEXT J
+580 NEXT I
+590 A(1,1)=-1
+600 REM PRINT THE BOARD
+610 PRINT
+620 PRINT TAB(7);&#34;1 2 3 4 5 6 7 8 9&#34;
+630 FOR I=1 TO R
+640 PRINT I;TAB(7);
+650 FOR J=1 TO C
+660 IF A(I,J)=-1 THEN 700
+670 IF A(I,J)=0 THEN 720
+680 PRINT &#34;* &#34;;
+690 GOTO 710
+700 PRINT &#34;P &#34;;
+710 NEXT J
+720 PRINT
+730 NEXT I
+740 PRINT
+750 IF F=0 THEN 770
+760 RETURN
+770 REM GET CHOMPS FOR EACH PLAYER IN TURN
+780 LET I1=I1+1
+790 LET P1=I1-INT(I1/P)*P
+800 IF P1 &#60;&#62; 0 THEN 820
+810 P1=P
+820 PRINT &#34;PLAYER&#34;;P1
+830 PRINT &#34;COORDINATES OF CHOMP (ROW,COLUMN)&#34;;
+840 INPUT R1,C1
+850 IF R1&#60;1 THEN 920
+860 IF R1&#62;R THEN 920
+870 IF C1&#60;1 THEN 920
+880 IF C1&#62;C THEN 920
+890 IF A(R1,C1)=0 THEN 920
+900 IF A(R1,C1)=-1 THEN 1010
+910 GOTO 940
+920 PRINT &#34;NO FAIR. YOU'RE TRYING TO CHOMP ON EMPTY SPACE!&#34;
+930 GOTO 820
+940 FOR I=R1 TO R
+950 FOR J=C1 TO C
+960 A(I,J)=0
+970 NEXT J
+980 NEXT I
+990 GOTO 610
+1000 REM END OF GAME DETECTED IN LINE 900
+1010 PRINT &#34;YOU LOSE, PLAYER&#34;;P1
+1020 PRINT
+1030 PRINT &#34;AGAIN (1=YES, 0=NO!)&#34;;
+1040 INPUT R
+1050 IF R=1 THEN 340
+1060 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

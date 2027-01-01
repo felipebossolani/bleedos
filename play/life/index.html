@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Life online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Conway's Game of Life, in BASIC. Draw a pattern with characters, type DONE and watch the generations. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/life/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/life/">
+<meta property="og:title" content="Play Life online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Conway's Game of Life, in BASIC. Draw a pattern with characters, type DONE and watch the generations. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/life.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Life","description":"Conway's Game of Life, in BASIC. Draw a pattern with characters, type DONE and watch the generations.","url":"https://felipebossolani.github.io/bleedos/play/life/","image":"https://felipebossolani.github.io/bleedos/img/play/life.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Life","item":"https://felipebossolani.github.io/bleedos/play/life/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Life online</h1>
+<div class="intro">
+<div>
+<p class="lead">Conway's Game of Life, in BASIC. Draw a pattern with characters, type DONE and watch the generations.</p>
+<a class="play" href="../../?play=life">Play Life</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/life.png" width="640" height="400" alt="Screen of Life on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>GENERATION: 0 POPULATION: 5
+
+
+
+
+
+
+
+
+
+                                 *
+                                 *
+                                 ***
+
+
+
+
+
+
+
+
+
+
+GENERATION: 1</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>66 lines of LIFE.BAS</summary><pre>2 PRINT TAB(34);&#34;LIFE&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+6 PRINT: PRINT: PRINT
+8 PRINT &#34;ENTER YOUR PATTERN:&#34;
+9 X1=1: Y1=1: X2=24: Y2=70
+10 DIM A(24,70),B$(24)
+20 C=1
+30 INPUT B$(C)
+40 IF B$(C)=&#34;DONE&#34; THEN B$(C)=&#34;&#34;: GOTO 80
+50 IF LEFT$(B$(C),1)=&#34;.&#34; THEN B$(C)=&#34; &#34;+RIGHT$(B$(C),LEN(B$(C))-1)
+60 C=C+1
+70 GOTO 30
+80 C=C-1: L=0
+90 FOR X=1 TO C-1
+100 IF LEN(B$(X))&#62;L THEN L=LEN(B$(X))
+110 NEXT X
+120 X1=11-C/2
+130 Y1=33-L/2
+140 FOR X=1 TO C
+150 FOR Y=1 TO LEN(B$(X))
+160 IF MID$(B$(X),Y,1)&#60;&#62;&#34; &#34; THEN A(X1+X,Y1+Y)=1:P=P+1
+170 NEXT Y
+180 NEXT X
+200 PRINT:PRINT:PRINT
+210 PRINT &#34;GENERATION:&#34;;G,&#34;POPULATION:&#34;;P;: IF I9 THEN PRINT &#34;INVALID!&#34;;
+215 X3=24:Y3=70:X4=1: Y4=1: P=0
+220 G=G+1
+225 FOR X=1 TO X1-1: PRINT: NEXT X
+230 FOR X=X1 TO X2
+240 PRINT
+250 FOR Y=Y1 TO Y2
+253 IF A(X,Y)=2 THEN A(X,Y)=0:GOTO 270
+256 IF A(X,Y)=3 THEN A(X,Y)=1:GOTO 261
+260 IF A(X,Y)&#60;&#62;1 THEN 270
+261 PRINT TAB(Y);&#34;*&#34;;
+262 IF X&#60;X3 THEN X3=X
+264 IF X&#62;X4 THEN X4=X
+266 IF Y&#60;Y3 THEN Y3=Y
+268 IF Y&#62;Y4 THEN Y4=Y
+270 NEXT Y
+290 NEXT X
+295 FOR X=X2+1 TO 24: PRINT: NEXT X
+299 X1=X3: X2=X4: Y1=Y3: Y2=Y4
+301 IF X1&#60;3 THEN X1=3:I9=-1
+303 IF X2&#62;22 THEN X2=22:I9=-1
+305 IF Y1&#60;3 THEN Y1=3:I9=-1
+307 IF Y2&#62;68 THEN Y2=68:I9=-1
+309 P=0
+500 FOR X=X1-1 TO X2+1
+510 FOR Y=Y1-1 TO Y2+1
+520 C=0
+530 FOR I=X-1 TO X+1
+540 FOR J=Y-1 TO Y+1
+550 IF A(I,J)=1 OR A(I,J)=2 THEN C=C+1
+560 NEXT J
+570 NEXT I
+580 IF A(X,Y)=0 THEN 610
+590 IF C&#60;3 OR C&#62;4 THEN A(X,Y)=2: GOTO 600
+595 P=P+1
+600 GOTO 620
+610 IF C=3 THEN A(X,Y)=3:P=P+1
+620 NEXT Y
+630 NEXT X
+635 X1=X1-1:Y1=Y1-1:X2=X2+1:Y2=Y2+1
+640 GOTO 210
+650 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

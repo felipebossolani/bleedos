@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Hangman online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Guess the word letter by letter before the drawing is complete. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/hangman/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/hangman/">
+<meta property="og:title" content="Play Hangman online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Guess the word letter by letter before the drawing is complete. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/hangman.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Hangman","description":"Guess the word letter by letter before the drawing is complete.","url":"https://felipebossolani.github.io/bleedos/play/hangman/","image":"https://felipebossolani.github.io/bleedos/img/play/hangman.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Hangman","item":"https://felipebossolani.github.io/bleedos/play/hangman/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Hangman online</h1>
+<div class="intro">
+<div>
+<p class="lead">Guess the word letter by letter before the drawing is complete.</p>
+<a class="play" href="../../?play=hangman">Play Hangman</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/hangman.png" width="640" height="400" alt="Screen of Hangman on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>SORRY, THAT LETTER ISN'T IN THE WORD.
+NEXT WE DRAW AN ARM.
+XXXXXXX
+X     X
+X    ---
+X \ (. .)
+X  \ ---
+X   \ X
+X    \X
+X     X
+X     X
+X
+X
+X
+
+
+HERE ARE THE LETTERS YOU USED:
+E,A,S
+
+---
+
+WHAT IS YOUR GUESS?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>81 lines of HANGMAN.BAS</summary><pre>10 PRINT TAB(32);&#34;HANGMAN&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+25 PRINT:PRINT:PRINT
+30 DIM P$(12,12),L$(20),D$(20),N$(26),U(50)
+40 C=1: N=50
+50 FOR I=1 TO 20: D$(I)=&#34;-&#34;: NEXT I: M=0
+60 FOR I=1 TO 26: N$(I)=&#34;&#34;: NEXT I
+70 FOR I=1 TO 12: FOR J=1 TO 12: P$(I,J)=&#34; &#34;: NEXT J: NEXT I
+80 FOR I=1 TO 12: P$(I,1)=&#34;X&#34;: NEXT I
+90 FOR I=1 TO 7: P$(1,I)=&#34;X&#34;: NEXT: P$(2,7)=&#34;X&#34;
+95 IF C&#60;N THEN 100
+97 PRINT &#34;YOU DID ALL THE WORDS!!&#34;: STOP
+100 Q=INT(N*RND(1))+1
+110 IF U(Q)=1 THEN 100
+115 U(Q)=1: C=C+1: RESTORE: T1=0
+150 FOR I=1 TO Q: READ A$: NEXT I
+160 L=LEN(A$): FOR I=1 TO LEN(A$): L$(I)=MID$(A$,I,1): NEXT I
+170 PRINT &#34;HERE ARE THE LETTERS YOU USED:&#34;
+180 FOR I=1 TO 26: PRINT N$(I);: IF N$(I+1)=&#34;&#34; THEN 200
+190 PRINT &#34;,&#34;;: NEXT I
+200 PRINT: PRINT: FOR I=1 TO L: PRINT D$(I);: NEXT I: PRINT: PRINT
+210 INPUT &#34;WHAT IS YOUR GUESS&#34;;G$: R=0
+220 FOR I=1 TO 26: IF N$(I)=&#34;&#34; THEN 250
+230 IF G$=N$(I) THEN PRINT &#34;YOU GUESSED THAT LETTER BEFORE!&#34;: GOTO 170
+240 NEXT I: PRINT &#34;PROGRAM ERROR.  RUN AGAIN.&#34;: STOP
+250 N$(I)=G$: T1=T1+1
+260 FOR I=1 TO L: IF L$(I)=G$ THEN 280
+270 NEXT I: IF R=0 THEN 290
+275 GOTO 300
+280 D$(I)=G$: R=R+1: GOTO 270
+290 M=M+1: GOTO 400
+300 FOR I=1 TO L: IF D$(I)=&#34;-&#34; THEN 320
+310 NEXT I: GOTO 390
+320 PRINT: FOR I=1 TO L: PRINT D$(I);: NEXT I: PRINT: PRINT
+330 INPUT &#34;WHAT IS YOUR GUESS FOR THE WORD&#34;;B$
+340 IF A$=B$ THEN 360
+350 PRINT &#34;WRONG.  TRY ANOTHER LETTER.&#34;: PRINT: GOTO 170
+360 PRINT &#34;RIGHT!!  IT TOOK YOU&#34;;T1;&#34;GUESSES!&#34;
+370 INPUT &#34;WANT ANOTHER WORD&#34;;W$: IF W$=&#34;YES&#34; THEN 50
+380 PRINT: PRINT &#34;IT'S BEEN FUN!  BYE FOR NOW.&#34;: GOTO 999
+390 PRINT &#34;YOU FOUND THE WORD!&#34;: GOTO 370
+400 PRINT: PRINT: PRINT&#34;SORRY, THAT LETTER ISN'T IN THE WORD.&#34;
+410 ON M GOTO 415,420,425,430,435,440,445,450,455,460
+415 PRINT &#34;FIRST, WE DRAW A HEAD&#34;: GOTO 470
+420 PRINT &#34;NOW WE DRAW A BODY.&#34;: GOTO 470
+425 PRINT &#34;NEXT WE DRAW AN ARM.&#34;: GOTO 470
+430 PRINT &#34;THIS TIME IT'S THE OTHER ARM.&#34;: GOTO 470
+435 PRINT &#34;NOW, LET'S DRAW THE RIGHT LEG.&#34;: GOTO 470
+440 PRINT &#34;THIS TIME WE DRAW THE LEFT LEG.&#34;: GOTO 470
+445 PRINT &#34;NOW WE PUT UP A HAND.&#34;: GOTO 470
+450 PRINT &#34;NEXT THE OTHER HAND.&#34;: GOTO 470
+455 PRINT &#34;NOW WE DRAW ONE FOOT&#34;: GOTO 470
+460 PRINT &#34;HERE'S THE OTHER FOOT -- YOU'RE HUNG!!&#34;
+470 ON M GOTO 480,490,500,510,520,530,540,550,560,570
+480 P$(3,6)=&#34;-&#34;: P$(3,7)=&#34;-&#34;: P$(3,8)=&#34;-&#34;: P$(4,5)=&#34;(&#34;: P$(4,6)=&#34;.&#34;
+481 P$(4,8)=&#34;.&#34;:P$(4,9)=&#34;)&#34;:P$(5,6)=&#34;-&#34;:P$(5,7)=&#34;-&#34;:P$(5,8)=&#34;-&#34;:GOTO 580
+490 FOR I=6 TO 9: P$(I,7)=&#34;X&#34;: NEXT I: GOTO 580
+500 FOR I=4 TO 7: P$(I,I-1)=&#34;\&#34;: NEXT I: GOTO 580
+510 P$(4,11)=&#34;/&#34;: P$(5,10)=&#34;/&#34;: P$(6,9)=&#34;/&#34;: P$(7,8)=&#34;/&#34;: GOTO 580
+520 P$(10,6)=&#34;/&#34;: P$(11,5)=&#34;/&#34;: GOTO 580
+530 P$(10,8)=&#34;\&#34;: P$(11,9)=&#34;\&#34;: GOTO 580
+540 P$(3,11)=&#34;\&#34;: GOTO 580
+550 P$(3,3)=&#34;/&#34;: GOTO 580
+560 P$(12,10)=&#34;\&#34;: P$(12,11)=&#34;-&#34;: GOTO 580
+570 P$(12,3)=&#34;-&#34;: P$(12,4)=&#34;/&#34;
+580 FOR I=1 TO 12: FOR J=1 TO 12: PRINT P$(I,J);: NEXT J
+590 PRINT: NEXT I: PRINT: PRINT: IF M&#60;&#62;10 THEN 170
+600 PRINT &#34;SORRY, YOU LOSE.  THE WORD WAS &#34;;A$
+610 PRINT &#34;YOU MISSED THAT ONE.  DO YOU &#34;;: GOTO 370
+620 INPUT &#34;TYPE YES OR NO&#34;;Y$: IF LEFT$(Y$,1)=&#34;Y&#34; THEN 50
+700 DATA &#34;GUM&#34;,&#34;SIN&#34;,&#34;FOR&#34;,&#34;CRY&#34;,&#34;LUG&#34;,&#34;BYE&#34;,&#34;FLY&#34;
+710 DATA &#34;UGLY&#34;,&#34;EACH&#34;,&#34;FROM&#34;,&#34;WORK&#34;,&#34;TALK&#34;,&#34;WITH&#34;,&#34;SELF&#34;
+720 DATA &#34;PIZZA&#34;,&#34;THING&#34;,&#34;FEIGN&#34;,&#34;FIEND&#34;,&#34;ELBOW&#34;,&#34;FAULT&#34;,&#34;DIRTY&#34;
+730 DATA &#34;BUDGET&#34;,&#34;SPIRIT&#34;,&#34;QUAINT&#34;,&#34;MAIDEN&#34;,&#34;ESCORT&#34;,&#34;PICKAX&#34;
+740 DATA &#34;EXAMPLE&#34;,&#34;TENSION&#34;,&#34;QUININE&#34;,&#34;KIDNEY&#34;,&#34;REPLICA&#34;,&#34;SLEEPER&#34;
+750 DATA &#34;TRIANGLE&#34;,&#34;KANGAROO&#34;,&#34;MAHOGANY&#34;,&#34;SERGEANT&#34;,&#34;SEQUENCE&#34;
+760 DATA &#34;MOUSTACHE&#34;,&#34;DANGEROUS&#34;,&#34;SCIENTIST&#34;,&#34;DIFFERENT&#34;,&#34;QUIESCENT&#34;
+770 DATA &#34;MAGISTRATE&#34;,&#34;ERRONEOUSLY&#34;,&#34;LOUDSPEAKER&#34;,&#34;PHYTOTOXIC&#34;
+780 DATA &#34;MATRIMONIAL&#34;,&#34;PARASYMPATHOMIMETIC&#34;,&#34;THIGMOTROPISM&#34;
+990 PRINT &#34;BYE NOW&#34;
+999 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

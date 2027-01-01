@@ -60,8 +60,8 @@ export class Pc extends EventTarget {
     this.addEventListener(type, (e) => handler(e.data));
   }
 
-  async build(kind, { card, about, help } = {}) {
-    return (await this.ask("build", { kind, card, about, help, date: new Date() })).image;
+  async build(kind, { card, about, help, command } = {}) {
+    return (await this.ask("build", { kind, card, about, help, command, date: new Date() })).image;
   }
 
   /** Downloads the programs of a shelf disk and writes them on it. */
@@ -86,6 +86,11 @@ export class Pc extends EventTarget {
 
   async eject(drive) {
     return (await this.ask("eject", { drive })).image;
+  }
+
+  /** The disk in a drive as it is now. */
+  async copy(drive) {
+    return (await this.ask("copy", { drive })).image;
   }
 
   turbo(value) {

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Kinema online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Three physics questions about a ball thrown upwards, with numbers that change each time. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/kinema/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/kinema/">
+<meta property="og:title" content="Play Kinema online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Three physics questions about a ball thrown upwards, with numbers that change each time. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/kinema.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Kinema","description":"Three physics questions about a ball thrown upwards, with numbers that change each time.","url":"https://felipebossolani.github.io/bleedos/play/kinema/","image":"https://felipebossolani.github.io/bleedos/img/play/kinema.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Kinema","item":"https://felipebossolani.github.io/bleedos/play/kinema/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Kinema online</h1>
+<div class="intro">
+<div>
+<p class="lead">Three physics questions about a ball thrown upwards, with numbers that change each time.</p>
+<a class="play" href="../../?play=kinema">Play Kinema</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/kinema.png" width="640" height="400" alt="Screen of Kinema on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                KINEMA
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+
+
+A BALL IS THROWN UPWARDS AT 9 METERS PER SECOND.
+
+HOW HIGH WILL IT GO (IN METERS)? 4
+CLOSE ENOUGH.
+CORRECT ANSWER IS  4.05
+
+HOW LONG UNTIL IT RETURNS (IN SECONDS)?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>34 lines of KINEMA.BAS</summary><pre>10 PRINT TAB(33);&#34;KINEMA&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT: PRINT: PRINT
+100 PRINT
+105 PRINT
+106 Q=0
+110 V=5+INT(35*RND(1))
+111 PRINT &#34;A BALL IS THROWN UPWARDS AT&#34;;V;&#34;METERS PER SECOND.&#34;
+112 PRINT
+115 A=.05*V^2
+116 PRINT &#34;HOW HIGH WILL IT GO (IN METERS)&#34;;
+117 GOSUB 500
+120 A=V/5
+122 PRINT &#34;HOW LONG UNTIL IT RETURNS (IN SECONDS)&#34;;
+124 GOSUB 500
+130 T=1+INT(2*V*RND(1))/10
+132 A=V-10*T
+134 PRINT &#34;WHAT WILL ITS VELOCITY BE AFTER&#34;;T;&#34;SECONDS&#34;;
+136 GOSUB 500
+140 PRINT
+150 PRINT Q;&#34;RIGHT OUT OF 3.&#34;;
+160 IF Q&#60;2 THEN 100
+170 PRINT &#34;  NOT BAD.&#34;
+180 GOTO 100
+500 INPUT G
+502 IF ABS((G-A)/A)&#60;.15 THEN 510
+504 PRINT &#34;NOT EVEN CLOSE....&#34;
+506 GOTO 512
+510 PRINT &#34;CLOSE ENOUGH.&#34;
+511 Q=Q+1
+512 PRINT &#34;CORRECT ANSWER IS &#34;;A
+520 PRINT
+530 RETURN
+999 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

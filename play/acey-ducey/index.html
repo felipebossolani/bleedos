@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Acey ducey online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="The dealer shows two cards. Bet on whether the next one will fall between them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/acey-ducey/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/acey-ducey/">
+<meta property="og:title" content="Play Acey ducey online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="The dealer shows two cards. Bet on whether the next one will fall between them. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/acey-ducey.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Acey ducey","description":"The dealer shows two cards. Bet on whether the next one will fall between them.","url":"https://felipebossolani.github.io/bleedos/play/acey-ducey/","image":"https://felipebossolani.github.io/bleedos/img/play/acey-ducey.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Acey ducey","item":"https://felipebossolani.github.io/bleedos/play/acey-ducey/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Acey ducey online</h1>
+<div class="intro">
+<div>
+<p class="lead">The dealer shows two cards. Bet on whether the next one will fall between them.</p>
+<a class="play" href="../../?play=acey-ducey">Play Acey ducey</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/acey-ducey.png" width="640" height="400" alt="Screen of Acey ducey on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#casino">Casino</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>ACEY-DUCEY IS PLAYED IN THE FOLLOWING MANNER
+THE DEALER (COMPUTER) DEALS TWO CARDS FACE UP
+YOU HAVE AN OPTION TO BET OR NOT BET DEPENDING
+ON WHETHER OR NOT YOU FEEL THE CARD WILL HAVE
+A VALUE BETWEEN THE FIRST TWO.
+IF YOU DO NOT WANT TO BET, INPUT A 0
+YOU NOW HAVE  100  DOLLARS.
+
+HERE ARE YOUR NEXT TWO CARDS:
+ 3
+JACK
+
+WHAT IS YOUR BET? 10
+ACE
+
+SORRY, YOU LOSE
+YOU NOW HAVE  90  DOLLARS.
+
+HERE ARE YOUR NEXT TWO CARDS:
+QUEEN
+KING
+
+WHAT IS YOUR BET?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>100 lines of ACEYDUCY.BAS</summary><pre>10 PRINT TAB(26);&#34;ACEY DUCEY CARD GAME&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+21 PRINT
+22 PRINT
+30 PRINT&#34;ACEY-DUCEY IS PLAYED IN THE FOLLOWING MANNER &#34;
+40 PRINT&#34;THE DEALER (COMPUTER) DEALS TWO CARDS FACE UP&#34;
+50 PRINT&#34;YOU HAVE AN OPTION TO BET OR NOT BET DEPENDING&#34;
+60 PRINT&#34;ON WHETHER OR NOT YOU FEEL THE CARD WILL HAVE&#34;
+70 PRINT&#34;A VALUE BETWEEN THE FIRST TWO.&#34;
+80 PRINT&#34;IF YOU DO NOT WANT TO BET, INPUT A 0&#34;
+100 N=100
+110 Q=100
+120 PRINT &#34;YOU NOW HAVE &#34;;Q;&#34; DOLLARS.&#34;
+130 PRINT
+140 GOTO 260
+210 Q=Q+M
+220 GOTO 120
+240 Q=Q-M
+250 GOTO 120
+260 PRINT&#34;HERE ARE YOUR NEXT TWO CARDS: &#34;
+270 A=INT(14*RND(1))+2
+280 IF A&#60;2 THEN 270
+290 IF A&#62;14 THEN 270
+300 B=INT(14*RND(1))+2
+310 IF B&#60;2 THEN 300
+320 IF B&#62;14 THEN 300
+330 IF A&#62;=B THEN 270
+350 IF A&#60;11 THEN 400
+360 IF A=11 THEN 420
+370 IF A=12 THEN 440
+380 IF A=13 THEN 460
+390 IF A=14 THEN 480
+400 PRINT A
+410 GOTO 500
+420 PRINT&#34;JACK&#34;
+430 GOTO 500
+440 PRINT&#34;QUEEN&#34;
+450 GOTO 500
+460 PRINT&#34;KING&#34;
+470 GOTO 500
+480 PRINT&#34;ACE&#34;
+500 IF B&#60;11 THEN 550
+510 IF B=11 THEN 570
+520 IF B=12 THEN 590
+530 IF B=13 THEN 610
+540 IF B=14 THEN 630
+550 PRINT B
+560 GOTO 650
+570 PRINT&#34;JACK&#34;
+580 GOTO 650
+590 PRINT&#34;QUEEN&#34;
+600 GOTO 650
+610 PRINT&#34;KING&#34;
+620 GOTO 650
+630 PRINT&#34;ACE&#34;
+640 PRINT
+650 PRINT
+660 INPUT&#34;WHAT IS YOUR BET&#34;;M
+670 IF M&#60;&#62;0 THEN 680
+675 PRINT&#34;CHICKEN!!&#34;
+676 PRINT
+677 GOTO 260
+680 IF M&#60;=Q THEN 730
+690 PRINT&#34;SORRY, MY FRIEND, BUT YOU BET TOO MUCH.&#34;
+700 PRINT&#34;YOU HAVE ONLY &#34;;Q;&#34; DOLLARS TO BET.&#34;
+710 GOTO 650
+730 C=INT(14*RND(1))+2
+740 IF C&#60;2 THEN 730
+750 IF C&#62;14 THEN 730
+760 IF C&#60;11 THEN 810
+770 IF C=11 THEN 830
+780 IF C=12 THEN 850
+790 IF C=13 THEN 870
+800 IF C=14 THEN 890
+810 PRINT C
+820 GOTO 910
+830 PRINT&#34;JACK&#34;
+840 GOTO 910
+850 PRINT&#34;QUEEN&#34;
+860 GOTO 910
+870 PRINT&#34;KING&#34;
+880 GOTO 910
+890 PRINT &#34;ACE&#34;
+900 PRINT
+910 IF C&#62;A THEN 930
+920 GOTO 970
+930 IF C&#62;=B THEN 970
+950 PRINT&#34;YOU WIN!!!&#34;
+960 GOTO 210
+970 PRINT&#34;SORRY, YOU LOSE&#34;
+980 IF M&#60;Q THEN 240
+990 PRINT
+1000 PRINT
+1010 PRINT&#34;SORRY, FRIEND, BUT YOU BLEW YOUR WAD.&#34;
+1015 PRINT:PRINT
+1020 INPUT&#34;TRY AGAIN (YES OR NO)&#34;;A$
+1025 PRINT:PRINT
+1030 IF A$=&#34;YES&#34; THEN 110
+1040 PRINT&#34;O.K., HOPE YOU HAD FUN!&#34;
+1050 END</pre></details>
+<h2>More on the disk Casino</h2>
+<ul class="names"><li><a href="../../play/blackjack/">Blackjack</a></li><li><a href="../../play/poker/">Poker</a></li><li><a href="../../play/roulette/">Roulette</a></li><li><a href="../../play/craps/">Craps</a></li><li><a href="../../play/slots/">Slots</a></li><li><a href="../../play/war/">War</a></li><li><a href="../../play/horse-race/">Horse race</a></li><li><a href="../../play/dice/">Dice</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Slalom online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Ski down a course of up to 25 gates, choosing when to speed up, when to brake and when to cheat. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/slalom/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/slalom/">
+<meta property="og:title" content="Play Slalom online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Ski down a course of up to 25 gates, choosing when to speed up, when to brake and when to cheat. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/slalom.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Slalom","description":"Ski down a course of up to 25 gates, choosing when to speed up, when to brake and when to cheat.","url":"https://felipebossolani.github.io/bleedos/play/slalom/","image":"https://felipebossolani.github.io/bleedos/img/play/slalom.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Slalom","item":"https://felipebossolani.github.io/bleedos/play/slalom/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Slalom online</h1>
+<div class="intro">
+<div>
+<p class="lead">Ski down a course of up to 25 gates, choosing when to speed up, when to brake and when to cheat.</p>
+<a class="play" href="../../?play=slalom">Play Slalom</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/slalom.png" width="640" height="400" alt="Screen of Slalom on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#sports">Sports</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                SLALOM
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+HOW MANY GATES DOES THIS COURSE HAVE (1 TO 25)? 10
+
+TYPE &#34;INS&#34; FOR INSTRUCTIONS
+TYPE &#34;MAX&#34; FOR APPROXIMATE MAXIMUM SPEEDS
+TYPE &#34;RUN&#34; FOR THE BEGINNING OF THE RACE
+COMMAND--?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>165 lines of SLALOM.BAS</summary><pre>10 PRINT TAB(33);&#34;SLALOM&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+310 PRINT &#34;HOW MANY GATES DOES THIS COURSE HAVE (1 TO 25)&#34;;
+320 INPUT V
+330 IF V&#62;25 THEN 360
+340 IF V&#60;1 THEN 390
+350 GOTO 1440
+360 PRINT &#34;25 IS THE LIMIT.&#34;
+370 LET V=25
+380 GOTO 1440
+390 PRINT &#34;TRY AGAIN,&#34;
+400 GOTO 310
+410 PRINT &#34;RATE YOURSELF AS A SKIER, (1=WORST, 3=BEST)&#34;;
+420 INPUT A
+430 IF A&#60;1 THEN 460
+440 IF A&#62;3 THEN 460
+450 GOTO 480
+460 PRINT &#34;THE BOUNDS ARE 1-3&#34;
+470 GOTO 410
+480 PRINT&#34;THE STARTER COUNTS DOWN...5...4...3...2...1...GO!&#34;;
+490 REM
+500 LET T=0
+510 LET S=INT(RND(1)*(18-9)+9)
+520 PRINT
+525 PRINT &#34;YOU'RE OFF!&#34;
+530 FOR O=1 TO V
+540    READ Q
+550    PRINT
+555    PRINT &#34;HERE COMES GATE #&#34;;STR$(O);&#34;:&#34;
+560    PRINT S;&#34;M.P.H.&#34;
+570    LET S1=S
+580    PRINT &#34;OPTION&#34;;
+590    INPUT O1
+600    IF O1=0 THEN 970
+610   IF O1&#62;8 THEN 1420
+620    IF O1&#60;1 THEN 1420
+630    GOSUB 990
+640    IF S&#60;7 THEN 1390
+650    LET T=T+(Q-S+1)
+660    IF S&#62;Q THEN 1630
+670 NEXT O
+680 PRINT:PRINT &#34;YOU TOOK&#34;;(T+RND(1));&#34;SECONDS.&#34;
+690 LET M=T
+700 LET M=M/V
+710 IF M&#60;1.5-(A*.1) THEN 1650
+720 IF M&#60;2.9-(A*.1) THEN 1680
+730 IF M&#60;4.4-(A*.01) THEN 1710
+740 PRINT:PRINT &#34;DO YOU WANT TO RACE AGAIN&#34;;
+750 INPUT B$
+760 REM
+770 IF B$=&#34;NO&#34; THEN 1740
+780 IF B$=&#34;YES&#34; THEN 480
+790 PRINT &#34;PLEASE TYPE 'YES' OR 'NO'&#34;
+800 GOTO 740
+810 STOP
+820 PRINT
+825 PRINT &#34;*** SLALOM: THIS IS THE 1976 WINTER OLYMPIC GIANT SLALOM.  YOU ARE&#34;
+830 PRINT &#34;            THE AMERICAN TEAM'S ONLY HOPE OF A GOLD MEDAL.&#34;
+840 PRINT
+845 PRINT &#34;     0 -- TYPE THIS IF YOU WANT TO SEE HOW LONG YOU'VE TAKEN.&#34;
+850 PRINT &#34;     1 -- TYPE THIS IF YOU WANT TO SPEED UP A LOT.&#34;
+860 PRINT &#34;     2 -- TYPE THIS IF YOU WANT TO SPEED UP A LITTLE.&#34;
+870 PRINT &#34;     3 -- TYPE THIS IF YOU WANT TO SPEED UP A TEENSY.&#34;
+880 PRINT &#34;     4 -- TYPE THIS IF YOU WANT TO KEEP GOING THE SAME SPEED.&#34;
+890 PRINT &#34;     5 -- TYPE THIS IF YOU WANT TO CHECK A TEENSY.&#34;
+900 PRINT &#34;     6 -- TYPE THIS IF YOU WANT TO CHECK A LITTLE.&#34;
+910 PRINT &#34;     7 -- TYPE THIS IF YOU WANT TO CHECK A LOT.&#34;
+920 PRINT &#34;     8 -- TYPE THIS IF YOU WANT TO CHEAT AND TRY TO SKIP A GATE.&#34;
+930 PRINT
+935 PRINT &#34; THE PLACE TO USE THESE OPTIONS IS WHEN THE COMPUTER ASKS:&#34;
+940 PRINT
+945 PRINT &#34;OPTION?&#34;
+950 PRINT
+955 PRINT &#34;                GOOD LUCK!&#34;
+957 PRINT
+960 GOTO 1470
+970 PRINT &#34;YOU'VE TAKEN&#34;;(T+RND(1));&#34;SECONDS.&#34;
+980 GOTO 580
+990 ON O1 GOTO 1130,1010,1170,1080,1190,1100,1150,1210
+1000 STOP
+1010 LET S=S+INT(RND(1)*(5-3)+3)
+1020 PRINT S;&#34;M.P.H.&#34;
+1030 IF S&#62;Q THEN 1290
+1040 IF S&#62;Q-1 THEN 1060
+1050 RETURN
+1060 PRINT &#34;CLOSE ONE!&#34;
+1070 RETURN
+1080 PRINT S;&#34;M.P.H.&#34;
+1090 GOTO 1030
+1100 LET S=S-INT(RND(1)*(5-3)+3)
+1110 PRINT S;&#34;M.P.H.&#34;
+1120 GOTO 1030
+1130 LET S=S+INT(RND(1)*(10-5)+5)
+1140 GOTO 1080
+1150 LET S=S-INT(RND(1)*(10-5)+5)
+1160 GOTO 1110
+1170 LET S=S+INT(RND(1)*(4-1)+1)
+1180 GOTO 1110
+1190 LET S=S-INT(RND(1)*(4-1)+1)
+1200 GOTO 1110
+1210 PRINT &#34;***CHEAT&#34;
+1220 IF RND(1)&#60;.7 THEN 1260
+1230 PRINT &#34;YOU MADE IT!&#34;
+1240 LET T=T+1.5
+1250 RETURN
+1260 PRINT &#34;AN OFFICIAL CAUGHT YOU!&#34;
+1270 PRINT &#34;YOU TOOK&#34;;(T+RND(1));&#34;SECONDS.&#34;
+1280 GOTO 740
+1290 IF RND(1)&#60;((S-Q)*.1)+.2 THEN 1320
+1300 PRINT &#34;YOU WENT OVER THE NAXIMUM SPEED AND MADE IT!&#34;
+1310 RETURN
+1320 PRINT &#34;YOU WENT OVER THE MAXIMUM SPEED AND &#34;;
+1330 IF RND(1)&#60;.5 THEN 1370
+1340 PRINT &#34;WIPED OUT!&#34;
+1350 PRINT &#34;YOU TOOK&#34;;(T+RND(1));&#34;SECONDS&#34;
+1360 GOTO 740
+1370 PRINT &#34;SNAGGED A FLAG!&#34;
+1380 GOTO 1350
+1390 PRINT &#34;LET'S BE REALISTIC, OK?  LET'S GO BACK AND TRY AGAIN...&#34;
+1400 LET S=S1
+1410 GOTO 550
+1420 PRINT &#34;WHAT?&#34;
+1430 GOTO 580
+1440 PRINT
+1445 PRINT &#34;TYPE &#34;;CHR$(34);&#34;INS&#34;;CHR$(34);&#34; FOR INSTRUCTIONS&#34;
+1450 PRINT &#34;TYPE &#34;;CHR$(34);&#34;MAX&#34;;CHR$(34);&#34; FOR APPROXIMATE MAXIMUM SPEEDS&#34;
+1460 PRINT &#34;TYPE &#34;;CHR$(34);&#34;RUN&#34;;CHR$(34);&#34; FOR THE BEGINNING OF THE RACE&#34;
+1470 PRINT &#34;COMMAND--&#34;;
+1480 INPUT A$
+1490 REM
+1500 IF A$=&#34;INS&#34; THEN 820
+1510 IF A$=&#34;MAX&#34; THEN 1550
+1520 IF A$=&#34;RUN&#34; THEN 410
+1530 PRINT CHR$(34);A$;CHR$(34);&#34; IS AN ILLEGAL COMMAND--RETRY&#34;;
+1540 GOTO 1480
+1550 PRINT &#34;GATE MAX&#34;
+1560 PRINT &#34; #  M.P.H.&#34;
+1570 PRINT&#34;----------&#34;
+1580 FOR B=1 TO V
+1590    READ Q
+1600    PRINT B;&#34;  &#34;;Q
+1610 NEXT B
+1620 GOTO 1470
+1630 LET T=T+.5
+1640 GOTO 670
+1650 PRINT &#34;YOU WON A GOLD MEDAL!&#34;
+1660 LET G(1)=G(1)+1
+1670 GOTO 1730
+1680 PRINT &#34;YOU WON A SILVER MEDAL&#34;
+1690 LET S(1)=S(1)+1
+1700 GOTO 1730
+1710 PRINT &#34;YOU WON A BRONZE MEDAL&#34;
+1720 LET B(1)=B(1)+1
+1730 GOTO 740
+1740 PRINT &#34;THANKS FOR THE RACE&#34;
+1750 IF G(1)&#60;1 THEN 1770
+1760 PRINT &#34;GOLD MEDALS:&#34;;G(1)
+1770 IF S(1)&#60;1 THEN 1790
+1780 PRINT &#34;SILVER MEDALS:&#34;;S(1)
+1790 IF B(1)&#60;1 THEN 1830
+1800 PRINT &#34;BRONZE MEDALS:&#34;;B(1)
+1810 DATA 14,18,26,29,18,25,28,32,29,20,29,29,25,21,26,29,20,21,20
+1820 DATA 18,26,25,33,31,22
+1830 END</pre></details>
+<h2>More on the disk Sports</h2>
+<ul class="names"><li><a href="../../play/basketball/">Basketball</a></li><li><a href="../../play/football/">Football</a></li><li><a href="../../play/football-dartmouth/">Football: Dartmouth</a></li><li><a href="../../play/golf/">Golf</a></li><li><a href="../../play/hockey/">Hockey</a></li><li><a href="../../play/boxing/">Boxing</a></li><li><a href="../../play/bowling/">Bowling</a></li><li><a href="../../play/bullfight/">Bullfight</a></li><li><a href="../../play/bullseye/">Bullseye</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

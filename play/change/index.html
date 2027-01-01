@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Change online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Give a price and a payment, and it counts the change in bills and coins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/change/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/change/">
+<meta property="og:title" content="Play Change online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Give a price and a payment, and it counts the change in bills and coins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/change.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Change","description":"Give a price and a payment, and it counts the change in bills and coins.","url":"https://felipebossolani.github.io/bleedos/play/change/","image":"https://felipebossolani.github.io/bleedos/img/play/change.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Change","item":"https://felipebossolani.github.io/bleedos/play/change/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Change online</h1>
+<div class="intro">
+<div>
+<p class="lead">Give a price and a payment, and it counts the change in bills and coins.</p>
+<a class="play" href="../../?play=change">Play Change</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/change.png" width="640" height="400" alt="Screen of Change on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                CHANGE
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+I, YOUR FRIENDLY MICROCOMPUTER, WILL DETERMINE
+THE CORRECT CHANGE FOR ITEMS COSTING UP TO $100.
+
+
+COST OF ITEM? 3.49
+AMOUNT OF PAYMENT? 10
+YOUR CHANGE, $ 6.51
+ 1 FIVE DOLLARS BILL(S)
+ 1 ONE DOLLAR BILL(S)
+ 1 ONE HALF DOLLAR(S)
+ 1 PENNY(S)
+THANK YOU, COME AGAIN.
+
+
+COST OF ITEM?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>51 lines of CHANGE.BAS</summary><pre>2 PRINT TAB(33);&#34;CHANGE&#34;
+4 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+5 PRINT:PRINT:PRINT
+6 PRINT &#34;I, YOUR FRIENDLY MICROCOMPUTER, WILL DETERMINE&#34;
+8 PRINT &#34;THE CORRECT CHANGE FOR ITEMS COSTING UP TO $100.&#34;
+9 PRINT:PRINT
+10 PRINT &#34;COST OF ITEM&#34;;:INPUT A:PRINT &#34;AMOUNT OF PAYMENT&#34;;:INPUT P
+20 C=P-A:M=C:IF C&#60;&#62;0 THEN 90
+25 PRINT &#34;CORRECT AMOUNT, THANK YOU.&#34;
+30 GOTO 400
+90 IF C&#62;0 THEN 120
+95 PRINT &#34;SORRY, YOU HAVE SHORT-CHANGED ME $&#34;;A-P
+100 GOTO 10
+120 PRINT &#34;YOUR CHANGE, $&#34;;C
+130 D=INT(C/10)
+140 IF D=0 THEN 155
+150 PRINT D;&#34;TEN DOLLAR BILL(S)&#34;
+155 C=M-(D*10)
+160 E=INT(C/5)
+170 IF E=0 THEN 185
+180 PRINT E;&#34;FIVE DOLLARS BILL(S)&#34;
+185 C=M-(D*10+E*5)
+190 F=INT(C)
+200 IF F=0 THEN 215
+210 PRINT F;&#34;ONE DOLLAR BILL(S)&#34;
+215 C=M-(D*10+E*5+F)
+220 C=C*100
+225 N=C
+230 G=INT(C/50)
+240 IF G=0 THEN 255
+250 PRINT G;&#34;ONE HALF DOLLAR(S)&#34;
+255 C=N-(G*50)
+260 H=INT(C/25)
+270 IF H=0 THEN 285
+280 PRINT H;&#34;QUARTER(S)&#34;
+285 C=N-(G*50+H*25)
+290 I=INT(C/10)
+300 IF I=0 THEN 315
+310 PRINT I;&#34;DIME(S)&#34;
+315 C=N-(G*50+H*25+I*10)
+320 J=INT(C/5)
+330 IF J=0 THEN 345
+340 PRINT J;&#34;NICKEL(S)&#34;
+345 C=N-(G*50+H*25+I*10+J*5)
+350 K=INT(C+.5)
+360 IF K=0 THEN 380
+370 PRINT K;&#34;PENNY(S)&#34;
+380 PRINT &#34;THANK YOU, COME AGAIN.&#34;
+390 PRINT:PRINT
+400 GOTO 10
+410 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

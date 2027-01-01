@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Tower online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="The Towers of Hanoi with up to seven disks, moved by typing numbers. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/tower/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/tower/">
+<meta property="og:title" content="Play Tower online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="The Towers of Hanoi with up to seven disks, moved by typing numbers. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/tower.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Tower","description":"The Towers of Hanoi with up to seven disks, moved by typing numbers.","url":"https://felipebossolani.github.io/bleedos/play/tower/","image":"https://felipebossolani.github.io/bleedos/img/play/tower.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Tower","item":"https://felipebossolani.github.io/bleedos/play/tower/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Tower online</h1>
+<div class="intro">
+<div>
+<p class="lead">The Towers of Hanoi with up to seven disks, moved by typing numbers.</p>
+<a class="play" href="../../?play=tower">Play Tower</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/tower.png" width="640" height="400" alt="Screen of Tower on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>TOWER, ONE AT A TIME, NEVER PUTTING A LARGER DISK ON A
+SMALLER DISK.
+
+HOW MANY DISKS DO YOU WANT TO MOVE (7 IS MAX)? 4
+
+IN THIS PROGRAM, WE SHALL REFER TO DISKS BY NUMERICAL CODE.
+3 WILL REPRESENT THE SMALLEST DISK, 5 THE NEXT SIZE,
+7 THE NEXT, AND SO ON, UP TO 15.  IF YOU DO THE PUZZLE WITH
+2 DISKS, THEIR CODE NAMES WOULD BE 13 AND 15.  WITH 3 DISKS
+THE CODE NAMES WOULD BE 11, 13 AND 15, ETC.  THE NEEDLES
+ARE NUMBERED FROM LEFT TO RIGHT, 1 TO 3.  WE WILL
+START WITH THE DISKS ON NEEDLE 1, AND ATTEMPT TO MOVE THEM
+TO NEEDLE 3.
+
+GOOD LUCK!
+
+         *                    *                    *
+         *                    *                    *
+         *                    *                    *
+     *********                *                    *
+    ***********               *                    *
+   *************              *                    *
+  ***************             *                    *
+WHICH DISK WOULD YOU LIKE TO MOVE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>125 lines of TOWER.BAS</summary><pre>10 PRINT TAB(33);&#34;TOWERS&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+90 PRINT
+100 REM*** INITIALIZE
+110 DIM T(7,3)
+120 E=0
+130 FOR D=1 TO 7
+140 FOR N=1 TO 3
+150 T(D,N)=0
+160 NEXT N
+170 NEXT D
+180 PRINT &#34;TOWERS OF HANOI PUZZLE.&#34;: PRINT
+200 PRINT &#34;YOU MUST TRANSFER THE DISKS FROM THE LEFT TO THE RIGHT&#34;
+205 PRINT &#34;TOWER, ONE AT A TIME, NEVER PUTTING A LARGER DISK ON A&#34;
+210 PRINT &#34;SMALLER DISK.&#34;: PRINT
+215 INPUT &#34;HOW MANY DISKS DO YOU WANT TO MOVE (7 IS MAX)&#34;;S
+220 PRINT
+230 M=0
+240 FOR Q=1 TO 7
+250 IF Q=S THEN 350
+260 NEXT Q
+270 E=E+1
+280 IF E&#62;2 THEN 310
+290 PRINT &#34;SORRY, BUT I CAN'T DO THAT JOB FOR YOU.&#34;: GOTO 215
+310 PRINT &#34;ALL RIGHT, WISE GUY, IF YOU CAN'T PLAY THE GAME RIGHT, I'LL&#34;
+320 PRINT &#34;JUST TAKE MY PUZZLE AND GO HOME.  SO LONG.&#34;: STOP
+340 REM *** STORE DISKS FROM SMALLEST TO LARGEST
+350 PRINT &#34;IN THIS PROGRAM, WE SHALL REFER TO DISKS BY NUMERICAL CODE.&#34;
+355 PRINT &#34;3 WILL REPRESENT THE SMALLEST DISK, 5 THE NEXT SIZE,&#34;
+360 PRINT &#34;7 THE NEXT, AND SO ON, UP TO 15.  IF YOU DO THE PUZZLE WITH&#34;
+365 PRINT &#34;2 DISKS, THEIR CODE NAMES WOULD BE 13 AND 15.  WITH 3 DISKS&#34;
+370 PRINT &#34;THE CODE NAMES WOULD BE 11, 13 AND 15, ETC.  THE NEEDLES&#34;
+375 PRINT &#34;ARE NUMBERED FROM LEFT TO RIGHT, 1 TO 3.  WE WILL&#34;
+380 PRINT &#34;START WITH THE DISKS ON NEEDLE 1, AND ATTEMPT TO MOVE THEM&#34;
+385 PRINT &#34;TO NEEDLE 3.&#34;
+390 PRINT: PRINT &#34;GOOD LUCK!&#34;: PRINT
+400 Y=7: D=15
+420 FOR X=S TO 1 STEP -1
+430 T(Y,1)=D: D=D-2: Y=Y-1
+460 NEXT X
+470 GOSUB 1230
+480 PRINT &#34;WHICH DISK WOULD YOU LIKE TO MOVE&#34;;:E=0
+500 INPUT D
+510 IF (D-3)*(D-5)*(D-7)*(D-9)*(D-11)*(D-13)*(D-15)=0 THEN 580
+520 PRINT &#34;ILLEGAL ENTRY... YOU MAY ONLY TYPE 3,5,7,9,11,13, OR 15.&#34;
+530 E=E+1: IF E&#62;1 THEN 560
+550 GOTO 500
+560 PRINT &#34;STOP WASTING MY TIME.  GO BOTHER SOMEONE ELSE.&#34;: STOP
+580 REM *** CHECK IF REQUESTED DISK IS BELOW ANOTHER
+590 FOR R=1 TO 7
+600 FOR C=1 TO 3
+610 IF T(R,C)=D THEN 640
+620 NEXT C: NEXT R
+640 FOR Q=R TO 1 STEP -1
+645 IF T(Q,C)=0 THEN 660
+650 IF T(Q,C)&#60;D THEN 680
+660 NEXT Q
+670 GOTO 700
+680 PRINT &#34;THAT DISK IS BELOW ANOTHER ONE.  MAKE ANOTHER CHOICE.&#34;
+690 GOTO 480
+700 E=0
+705 INPUT &#34;PLACE DISK ON WHICH NEEDLE&#34;;N
+730 IF (N-1)*(N-2)*(N-3)=0 THEN 800
+735 E=E+1
+740 IF E&#62;1 THEN 780
+750 PRINT &#34;I'LL ASSUME YOU HIT THE WRONG KEY THIS TIME.  BUT WATCH IT,&#34;
+760 PRINT &#34;I ONLY ALLOW ONE MISTAKE.&#34;: GOTO 705
+780 PRINT &#34;I TRIED TO WARN YOU, BUT YOU WOULDN'T LISTEN.&#34;
+790 PRINT &#34;BYE BYE, BIG SHOT.&#34;:STOP
+800 FOR R=1 TO 7
+810 IF T(R,N)&#60;&#62;0 THEN 840
+820 NEXT R
+830 GOTO 880
+835 REM *** CHECK IF DISK TO BE PLACED ON A LARGER ONE
+840 IF D&#60;T(R,N) THEN 880
+850 PRINT &#34;YOU CAN'T PLACE A LARGER DISK ON TOP OF A SMALLER ONE,&#34;
+860 PRINT &#34;IT MIGHT CRUSH IT!&#34;: PRINT &#34;NOW THEN, &#34;;:GOTO 480
+875 REM *** MOVE RELOCATED DISK
+880 FOR V=1 TO 7: FOR W=1 TO 3
+900 IF T(V,W)=D THEN 930
+910 NEXT W: NEXT V
+925 REM *** LOCATE EMPTY SPACE ON NEEDLE N
+930 FOR U=1 TO 7
+940 IF T(U,N)&#60;&#62;0 THEN 970
+950 NEXT U
+960 U=7: GOTO 980
+965 REM *** MOVE DISK AND SET OLD LOCATION TO 0
+970 U=U-1
+980 T(U,N)=T(V,W): T(V,W)=0
+995 REM *** PRINT OUT CURRENT STATUS
+1000 GOSUB 1230
+1018 REM *** CHECK IF DONE
+1020 M=M+1
+1030 FOR R=1 TO 7: FOR C=1 TO 2
+1050 IF T(R,C)&#60;&#62;0 THEN 1090
+1060 NEXT C: NEXT R
+1080 GOTO 1120
+1090 IF M&#60;=128 THEN 480
+1100 PRINT &#34;SORRY, BUT I HAVE ORDERS TO STOP IF YOU MAKE MORE THAN&#34;
+1110 PRINT &#34;128 MOVES.&#34;: STOP
+1120 IF M&#60;&#62;2^S-1 THEN 1140
+1130 PRINT:PRINT &#34;CONGRATULATIONS!!&#34;:PRINT
+1140 PRINT &#34;YOU HAVE PERFORMED THE TASK IN&#34;;M;&#34;MOVES.&#34;
+1150 PRINT: PRINT &#34;TRY AGAIN (YES OR NO)&#34;;: INPUT A$
+1160 IF A$=&#34;NO&#34; THEN 1390
+1170 IF A$=&#34;YES&#34; THEN 90
+1180 PRINT: PRINT &#34;'YES' OR 'NO' PLEASE&#34;;: INPUT A$: GOTO 1160
+1230 REM *** PRINT SUBROUTINE
+1240 FOR K=1 TO 7
+1250 Z=10
+1260 FOR J=1 TO 3
+1270 IF T(K,J)=0 THEN 1330
+1280 PRINT TAB(Z-INT(T(K,J)/2));
+1290 FOR V=1 TO T(K,J)
+1300 PRINT &#34;*&#34;;
+1310 NEXT V
+1320 GOTO 1340
+1330 PRINT TAB(Z);&#34;*&#34;;
+1340 Z=Z+21
+1350 NEXT J
+1360 PRINT
+1370 NEXT K
+1380 RETURN
+1390 PRINT: PRINT &#34;THANKS FOR THE GAME!&#34;: PRINT: END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

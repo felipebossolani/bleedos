@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Tic-tac-toe 1 online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Tic-tac-toe where the computer always opens in the center. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/tic-tac-toe-1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/tic-tac-toe-1/">
+<meta property="og:title" content="Play Tic-tac-toe 1 online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Tic-tac-toe where the computer always opens in the center. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/tic-tac-toe-1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Tic-tac-toe 1","description":"Tic-tac-toe where the computer always opens in the center.","url":"https://felipebossolani.github.io/bleedos/play/tic-tac-toe-1/","image":"https://felipebossolani.github.io/bleedos/img/play/tic-tac-toe-1.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Tic-tac-toe 1","item":"https://felipebossolani.github.io/bleedos/play/tic-tac-toe-1/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Tic-tac-toe 1 online</h1>
+<div class="intro">
+<div>
+<p class="lead">Tic-tac-toe where the computer always opens in the center.</p>
+<a class="play" href="../../?play=tic-tac-toe-1">Play Tic-tac-toe 1</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/tic-tac-toe-1.png" width="640" height="400" alt="Screen of Tic-tac-toe 1 on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                             TIC TAC TOE
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+THE GAME BOARD IS NUMBERED:
+
+1  2  3
+8  9  4
+7  6  5
+
+
+
+COMPUTER MOVES 9
+YOUR MOVE? 1
+COMPUTER MOVES 2
+YOUR MOVE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>69 lines of TICTAC1.BAS</summary><pre>10 PRINT TAB(30);&#34;TIC TAC TOE&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+50 REM
+100 REM   THIS PROGRAM PLAYS TIC TAC TOE
+110 REM   THE MACHINE GOES FIRST
+120 PRINT &#34;THE GAME BOARD IS NUMBERED:&#34;: PRINT
+130 PRINT &#34;1  2  3&#34;: PRINT &#34;8  9  4&#34;: PRINT &#34;7  6  5&#34;
+140 PRINT
+150 REM
+160 REM
+170 REM
+180 DEF FNM(X)=X-8*INT((X-1)/8)
+190 REM
+200 REM  MAIN PROGRAM
+210 PRINT
+220 PRINT
+230 A=9
+240 M=A
+250 GOSUB 650
+260 P=M
+270 B=FNM(P+1)
+280 M=B
+290 GOSUB 650
+300 Q=M
+310 IF Q=FNM(B+4) THEN 360
+320 C=FNM(B+4)
+330 M=C
+340 GOSUB 700
+350 GOTO 730
+360 C=FNM(B+2)
+370 M=C
+380 GOSUB 650
+390 R=M
+400 IF R=FNM(C+4) THEN 450
+410 D=FNM(C+4)
+420 M=D
+430 GOSUB 700
+440 GOTO 730
+450 IF P/2&#60;&#62;INT(P/2) THEN 500
+460 D=FNM(C+7)
+470 M=D
+480 GOSUB 700
+490 GOTO 730
+500 D=FNM(C+3)
+510 M=D
+520 GOSUB 650
+530 S=M
+540 IF S=FNM(D+4) THEN 590
+550 E=FNM(D+4)
+560 M=E
+570 GOSUB 700
+580 REM
+590 E=FNM(D+6)
+600 M=E
+610 GOSUB 700
+620 PRINT &#34;THE GAME IS A DRAW.&#34;
+630 GOTO 210
+640 REM
+650 GOSUB 700
+660 PRINT &#34;YOUR MOVE&#34;;
+670 INPUT M
+680 RETURN
+700 PRINT &#34;COMPUTER MOVES&#34;;M
+710 RETURN
+720 REM
+730 PRINT &#34;AND WINS ********&#34;
+740 GOTO 210
+750 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/even-wins/">Even wins</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

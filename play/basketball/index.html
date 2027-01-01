@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Basketball online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="You are captain and playmaker of Dartmouth College. Choose each shot and the defense, and the program tells the game as it happens. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/basketball/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/basketball/">
+<meta property="og:title" content="Play Basketball online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="You are captain and playmaker of Dartmouth College. Choose each shot and the defense, and the program tells the game as it happens. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/basketball.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Basketball","description":"You are captain and playmaker of Dartmouth College. Choose each shot and the defense, and the program tells the game as it happens.","url":"https://felipebossolani.github.io/bleedos/play/basketball/","image":"https://felipebossolani.github.io/bleedos/img/play/basketball.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Basketball","item":"https://felipebossolani.github.io/bleedos/play/basketball/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Basketball online</h1>
+<div class="intro">
+<div>
+<p class="lead">You are captain and playmaker of Dartmouth College. Choose each shot and the defense, and the program tells the game as it happens.</p>
+<a class="play" href="../../?play=basketball">Play Basketball</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/basketball.png" width="640" height="400" alt="Screen of Basketball on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#sports">Sports</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>YOUR SHOT? 1
+JUMP SHOT
+SHOOTER IS FOULED.  TWO SHOTS.
+BOTH SHOTS MISSED.
+SCORE:  2 TO 0
+
+LAY UP.
+SHOT IS MISSED.
+YALE CONTROLS THE REBOUND.
+LAY UP.
+SHOT IS MISSED.
+DARTMOUTH CONTROLS THE REBOUND.
+
+YOUR SHOT? 2
+JUMP SHOT
+SHOT IS GOOD.
+SCORE:  4 TO 0
+
+LAY UP.
+SHOT IS MISSED.
+DARTMOUTH CONTROLS THE REBOUND.
+
+YOUR SHOT?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>196 lines of BASKET.BAS</summary><pre>5 PRINT TAB(31);&#34;BASKETBALL&#34;
+7 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+8 PRINT:PRINT:PRINT
+10 PRINT &#34;THIS IS DARTMOUTH COLLEGE BASKETBALL.  YOU WILL BE DARTMOUTH&#34;
+20 PRINT &#34; CAPTAIN AND PLAYMAKER.  CALL SHOTS AS FOLLOWS:  1. LONG&#34;
+30 PRINT &#34; (30 FT.) JUMP SHOT; 2. SHORT (15 FT.) JUMP SHOT; 3. LAY&#34;
+40 PRINT &#34; UP; 4. SET SHOT.&#34;
+60 PRINT &#34;BOTH TEAMS WILL USE THE SAME DEFENSE.  CALL DEFENSE AS&#34;
+70 PRINT &#34;FOLLOWS:  6. PRESS; 6.5 MAN-TO MAN; 7. ZONE; 7.5 NONE.&#34;
+72 PRINT &#34;TO CHANGE DEFENSE, JUST TYPE 0 AS YOUR NEXT SHOT.&#34;
+76 INPUT &#34;YOUR STARTING DEFENSE WILL BE&#34;;D:IF D&#60;6 THEN 2010
+79 PRINT
+80 INPUT &#34;CHOOSE YOUR OPPONENT&#34;;O$
+370 PRINT &#34;CENTER JUMP&#34;
+390 IF RND(1)&#62; 3/5 THEN 420
+400 PRINT O$;&#34; CONTROLS THE TAP.&#34;
+410 GOTO 3000
+420 PRINT &#34;DARTMOUTH CONTROLS THE TAP.&#34;
+425 PRINT
+430 INPUT &#34;YOUR SHOT&#34;;Z
+440 P=0
+445 IF Z&#60;&#62;INT(Z) THEN 455
+446 IF Z&#60;0 OR Z&#62;4 THEN 455
+447 GOTO 460
+455 PRINT &#34;INCORRECT ANSWER.  RETYPE IT. &#34;;:GOTO 430
+460 IF RND(1)&#60;.5 THEN 1000
+480 IF T&#60;100 THEN 1000
+490 PRINT
+491 IF S(1)&#60;&#62;S(0) THEN 510
+492 PRINT:PRINT &#34;   ***** END OF SECOND HALF *****&#34;:PRINT
+493 PRINT &#34;SCORE AT END OF REGULATION TIME:&#34;
+494 PRINT &#34;        DARTMOUTH:&#34;;S(1);&#34;  &#34;;O$;&#34;:&#34;;S(0)
+495 PRINT
+496 PRINT &#34;BEGIN TWO MINUTE OVERTIME PERIOD&#34;
+499 T=93
+500 GOTO 370
+510 PRINT &#34;   ***** END OF GAME *****&#34;
+515 PRINT &#34;FINAL SCORE: DARTMOUTH:&#34;;S(1);&#34;  &#34;;O$;&#34;:&#34;;S(0)
+520 STOP
+600 PRINT
+610 PRINT &#34;   *** TWO MINUTES LEFT IN THE GAME ***&#34;
+620 PRINT
+630 RETURN
+1000 ON Z GOTO 1040,1040
+1030 GOTO 1300
+1040 T=T+1
+1041 IF T=50 THEN 8000
+1042 IF T=92 THEN 1046
+1043 GOTO 1050
+1046 GOSUB 600
+1050 PRINT &#34;JUMP SHOT&#34;
+1060 IF RND(1)&#62;.341*D/8 THEN 1090
+1070 PRINT &#34;SHOT IS GOOD.&#34;
+1075 GOSUB 7000
+1085 GOTO 3000
+1090 IF RND(1)&#62;.682*D/8 THEN 1200
+1100 PRINT &#34;SHOT IS OFF TARGET.&#34;
+1105 IF D/6*RND(1)&#62;.45 THEN 1130
+1110 PRINT &#34;DARTMOUTH CONTROLS THE REBOUND.&#34;
+1120 GOTO 1145
+1130 PRINT &#34;REBOUND TO &#34;;O$
+1140 GOTO 3000
+1145 IF RND(1)&#62;.4 THEN 1158
+1150 GOTO 1300
+1158 IF D=6 THEN 5100
+1160 PRINT &#34;BALL PASSED BACK TO YOU. &#34;;
+1170 GOTO 430
+1180 IF RND(1)&#62;.9 THEN 1190
+1185 PRINT &#34;PLAYER FOULED, TWO SHOTS.&#34;
+1187 GOSUB 4000
+1188 GOTO 3000
+1190 PRINT &#34;BALL STOLEN. &#34;;O$;&#34;'S BALL.&#34;
+1195 GOTO 3000
+1200 IF RND(1)&#62;.782*D/8 THEN 1250
+1210 PRINT &#34;SHOT IS BLOCKED.  BALL CONTROLLED BY &#34;;
+1230 IF RND(1)&#62;.5 THEN 1242
+1235 PRINT &#34;DARTMOUTH.&#34;
+1240 GOTO 430
+1242 PRINT O$;&#34;.&#34;
+1245 GOTO 3000
+1250 IF RND(1)&#62;.843*D/8 THEN 1270
+1255 PRINT &#34;SHOOTER IS FOULED.  TWO SHOTS.&#34;
+1260 GOSUB 4000
+1265 GOTO 3000
+1270 PRINT &#34;CHARGING FOUL.  DARTMOUTH LOSES BALL.&#34;
+1280 GOTO 3000
+1300 T=T+1
+1301 IF T=50 THEN 8000
+1302 IF T=92 THEN 1304
+1303 GOTO 1305
+1304 GOSUB 600
+1305 IF Z=0 THEN 2010
+1310 IF Z&#62;3 THEN 1700
+1320 PRINT &#34;LAY UP.&#34;
+1330 IF 7/D*RND(1)&#62;.4 THEN 1360
+1340 PRINT &#34;SHOT IS GOOD.  TWO POINTS.&#34;
+1345 GOSUB 7000
+1355 GOTO 3000
+1360 IF 7/D*RND(1)&#62;.7 THEN 1500
+1370 PRINT &#34;SHOT IS OFF THE RIM.&#34;
+1380 IF RND(1)&#62;2/3 THEN 1415
+1390 PRINT O$;&#34; CONTROLS THE REBOUND.&#34;
+1400 GOTO 3000
+1415 PRINT &#34;DARTMOUTH CONTROLS THE REBOUND.&#34;
+1420 IF RND(1)&#62;.4 THEN 1440
+1430 GOTO 1300
+1440 PRINT &#34;BALL PASSED BACK TO YOU.&#34;;
+1450 GOTO 430
+1500 IF 7/D*RND(1)&#62;.875 THEN 1600
+1510 PRINT &#34;SHOOTER FOULED.  TWO SHOTS.&#34;
+1520 GOSUB 4000
+1530 GOTO 3000
+1600 IF 7/D*RND(1)&#62;.925 THEN 1630
+1610 PRINT &#34;SHOT BLOCKED. &#34;;O$;&#34;'S BALL.&#34;
+1620 GOTO 3000
+1630 PRINT &#34;CHARGING FOUL.  DARTMOUTH LOSES THE BALL.&#34;
+1640 GOTO 3000
+1700 PRINT &#34;SET SHOT.&#34;
+1710 GOTO 1330
+2010 INPUT &#34;YOUR NEW DEFENSIVE ALLIGNMENT IS&#34;;D
+2030 IF D&#60;6 THEN 2010
+2040 GOTO 425
+3000 P=1
+3005 T=T+1
+3008 IF T=50 THEN 8000
+3012 GOTO 3018
+3015 GOSUB 600
+3018 PRINT
+3020 Z1=10/4*RND(1)+1
+3030 IF Z1&#62;2 THEN 3500
+3040 PRINT &#34;JUMP SHOT.&#34;
+3050 IF 8/D*RND(1)&#62;.35 THEN 3100
+3060 PRINT &#34;SHOT IS GOOD.&#34;
+3080 GOSUB 6000
+3090 GOTO 425
+3100 IF 8/D*RND(1)&#62;.75 THEN 3200
+3105 PRINT &#34;SHOT IS OFF RIM.&#34;
+3110 IF D/6*RND(1)&#62;.5 THEN 3150
+3120 PRINT &#34;DARTMOUTH CONTROLS THE REBOUND.&#34;
+3130 GOTO 425
+3150 PRINT O$;&#34; CONTROLS THE REBOUND.&#34;
+3160 IF D=6 THEN 5000
+3165 IF RND(1)&#62;.5 THEN 3175
+3168 PRINT &#34;PASS BACK TO &#34;;O$;&#34; GUARD.&#34;
+3170 GOTO 3000
+3175 GOTO 3500
+3200 IF 8/D*RND(1)&#62;.9 THEN 3310
+3210 PRINT &#34;PLAYER FOULED.  TWO SHOTS.&#34;
+3220 GOSUB 4000
+3230 GOTO 425
+3310 PRINT &#34;OFFENSIVE FOUL.  DARTMOUTH'S BALL.&#34;
+3320 GOTO 425
+3500 IF Z1&#62;3 THEN 3800
+3510 PRINT &#34;LAY UP.&#34;
+3520 IF 7/D*RND(1)&#62;.413 THEN 3600
+3530 PRINT &#34;SHOT IS GOOD.&#34;
+3540 GOSUB 6000
+3550 GOTO 425
+3600 PRINT &#34;SHOT IS MISSED.&#34;
+3610 GOTO 3110
+3800 PRINT &#34;SET SHOT.&#34;
+3810 GOTO 3520
+4000 REM FOUL SHOOTING
+4010 IF RND(1)&#62;.49 THEN 4050
+4020 PRINT &#34;SHOOTER MAKES BOTH SHOTS.&#34;
+4030 S(1-P)=S(1-P)+2
+4040 GOSUB 6010
+4041 RETURN
+4050 IF RND(1)&#62;.75 THEN 4100
+4060 PRINT &#34;SHOOTER MAKES ONE SHOT AND MISSES ONE.&#34;
+4070 S(1-P)=S(1-P)+1
+4080 GOTO 4040
+4100 PRINT &#34;BOTH SHOTS MISSED.&#34;
+4110 GOTO 4040
+5000 IF RND(1)&#62;.75 THEN 5010
+5005 GOTO 3165
+5010 PRINT &#34;BALL STOLEN.  EASY LAY UP FOR DARTMOUTH.&#34;
+5015 GOSUB 7000
+5030 GOTO 3000
+5100 IF RND(1)&#62;.6 THEN 5120
+5110 GOTO 1160
+5120 PRINT &#34;PASS STOLEN BY &#34;;O$;&#34; EASY LAYUP.&#34;
+5130 GOSUB 6000
+5140 GOTO 425
+6000 S(0)=S(0)+2
+6010 PRINT &#34;SCORE: &#34;;S(1);&#34;TO&#34;;S(0)
+6020 RETURN
+7000 S(1)=S(1)+2
+7010 GOSUB 6010
+7020 RETURN
+8000 PRINT:PRINT &#34;   ***** END OF FIRST HALF *****&#34;:PRINT
+8010 PRINT &#34;SCORE: DARTMOUTH:&#34;;S(1);&#34;  &#34;;O$;&#34;:&#34;;S(0)
+8015 PRINT
+8016 PRINT
+8020 GOTO 370
+9999 END</pre></details>
+<h2>More on the disk Sports</h2>
+<ul class="names"><li><a href="../../play/football/">Football</a></li><li><a href="../../play/football-dartmouth/">Football: Dartmouth</a></li><li><a href="../../play/golf/">Golf</a></li><li><a href="../../play/hockey/">Hockey</a></li><li><a href="../../play/boxing/">Boxing</a></li><li><a href="../../play/bowling/">Bowling</a></li><li><a href="../../play/bullfight/">Bullfight</a></li><li><a href="../../play/bullseye/">Bullseye</a></li><li><a href="../../play/slalom/">Slalom</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

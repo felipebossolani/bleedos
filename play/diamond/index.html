@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Diamond online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Fills the screen with diamonds of the size you choose. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/diamond/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/diamond/">
+<meta property="og:title" content="Play Diamond online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Fills the screen with diamonds of the size you choose. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/diamond.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Diamond","description":"Fills the screen with diamonds of the size you choose.","url":"https://felipebossolani.github.io/bleedos/play/diamond/","image":"https://felipebossolani.github.io/bleedos/img/play/diamond.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Diamond","item":"https://felipebossolani.github.io/bleedos/play/diamond/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Diamond online</h1>
+<div class="intro">
+<div>
+<p class="lead">Fills the screen with diamonds of the size you choose.</p>
+<a class="play" href="../../?play=diamond">Play Diamond</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/diamond.png" width="640" height="400" alt="Screen of Diamond on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>    CC!!!          CC!!!          CC!!!          CC!!!
+   CC!!!!!        CC!!!!!        CC!!!!!        CC!!!!!
+  CC!!!!!!!      CC!!!!!!!      CC!!!!!!!      CC!!!!!!!
+ CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!
+CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!
+CC!!!!!!!!!!!!!
+              CC!!!!!!!!!!!!!CC!!!!!!!!!!!!!CC!!!!!!!!!!!!!
+CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!
+ CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!
+  CC!!!!!!!      CC!!!!!!!      CC!!!!!!!      CC!!!!!!!
+   CC!!!!!        CC!!!!!        CC!!!!!        CC!!!!!
+    CC!!!          CC!!!          CC!!!          CC!!!
+     CC!            CC!            CC!            CC!
+      C              C              C              C
+      C              C              C              C
+     CC!            CC!            CC!            CC!
+    CC!!!          CC!!!          CC!!!          CC!!!
+   CC!!!!!        CC!!!!!        CC!!!!!        CC!!!!!
+  CC!!!!!!!      CC!!!!!!!      CC!!!!!!!      CC!!!!!!!
+ CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!    CC!!!!!!!!!
+CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!  CC!!!!!!!!!!!
+CC!!!!!!!!!!!!!
+              CC!!!!!!!!!!!!!CC!!!!!!!!!!!!!CC!!!!!!!!!!!!!</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>27 lines of DIAMOND.BAS</summary><pre>1 PRINT TAB(33);&#34;DIAMOND&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+4 PRINT &#34;FOR A PRETTY DIAMOND PATTERN,&#34;
+5 INPUT &#34;TYPE IN AN ODD NUMBER BETWEEN 5 AND 21&#34;;R:PRINT
+6 Q=INT(60/R):A$=&#34;CC&#34;
+8 FOR L=1 TO Q
+10 X=1:Y=R:Z=2
+20 FOR N=X TO Y STEP Z
+25 PRINT TAB((R-N)/2);
+28 FOR M=1 TO Q
+29 C=1
+30 FOR A=1 TO N
+32 IF C&#62;LEN(A$) THEN PRINT &#34;!&#34;;:GOTO 50
+34 PRINT MID$(A$,C,1);
+36 C=C+1
+50 NEXT A
+53 IF M=Q THEN 60
+55 PRINT TAB(R*M+(R-N)/2);
+56 NEXT M
+60 PRINT
+70 NEXT N
+83 IF X&#60;&#62;1 THEN 95
+85 X=R-2:Y=1:Z=-2
+90 GOTO 20
+95 NEXT L
+99 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/math-dice/">Math dice</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

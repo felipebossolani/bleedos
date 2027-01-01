@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Even wins online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Take from one to four marbles in turns. Whoever ends with an even number of them wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/even-wins/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/even-wins/">
+<meta property="og:title" content="Play Even wins online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Take from one to four marbles in turns. Whoever ends with an even number of them wins. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/even-wins.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Even wins","description":"Take from one to four marbles in turns. Whoever ends with an even number of them wins.","url":"https://felipebossolani.github.io/bleedos/play/even-wins/","image":"https://felipebossolani.github.io/bleedos/img/play/even-wins.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Even wins","item":"https://felipebossolani.github.io/bleedos/play/even-wins/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Even wins online</h1>
+<div class="intro">
+<div>
+<p class="lead">Take from one to four marbles in turns. Whoever ends with an even number of them wins.</p>
+<a class="play" href="../../?play=even-wins">Play Even wins</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/even-wins.png" width="640" height="400" alt="Screen of Even wins on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#board">Board Games</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                              EVEN WINS
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+     THIS IS A TWO PERSON GAME CALLED 'EVEN WINS.'
+TO PLAY THE GAME, THE PLAYERS NEED 27 MARBLES OR
+OTHER OBJECTS ON A TABLE.
+
+
+     THE 2 PLAYERS ALTERNATE TURNS, WITH EACH PLAYER
+REMOVING FROM 1 TO 4 MARBLES ON EACH MOVE.  THE GAME
+ENDS WHEN THERE ARE NO MARBLES LEFT, AND THE WINNER
+IS THE ONE WITH AN EVEN NUMBER OF MARBLES.
+
+
+     THE ONLY RULES ARE THAT (1) YOU MUST ALTERNATE TURNS,
+(2) YOU MUST TAKE BETWEEN 1 AND 4 MARBLES EACH TURN,
+AND (3) YOU CANNOT SKIP A TURN.
+
+
+
+     TYPE A '1' IF YOU WANT TO GO FIRST, AND TYPE
+A '0' IF YOU WANT ME TO GO FIRST.
+?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>128 lines of EVENWINS.BAS</summary><pre>1 PRINT TAB(31);&#34;EVEN WINS&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT
+4 Y1=0
+10 M1=0
+20 DIM M(20),Y(20)
+30 PRINT &#34;     THIS IS A TWO PERSON GAME CALLED 'EVEN WINS.'&#34;
+40 PRINT &#34;TO PLAY THE GAME, THE PLAYERS NEED 27 MARBLES OR&#34;
+50 PRINT &#34;OTHER OBJECTS ON A TABLE.&#34;
+60 PRINT
+70 PRINT
+80 PRINT &#34;     THE 2 PLAYERS ALTERNATE TURNS, WITH EACH PLAYER&#34;
+90 PRINT &#34;REMOVING FROM 1 TO 4 MARBLES ON EACH MOVE.  THE GAME&#34;
+100 PRINT &#34;ENDS WHEN THERE ARE NO MARBLES LEFT, AND THE WINNER&#34;
+110 PRINT &#34;IS THE ONE WITH AN EVEN NUMBER OF MARBLES.&#34;
+120 PRINT
+130 PRINT
+140 PRINT &#34;     THE ONLY RULES ARE THAT (1) YOU MUST ALTERNATE TURNS,&#34;
+150 PRINT &#34;(2) YOU MUST TAKE BETWEEN 1 AND 4 MARBLES EACH TURN,&#34;
+160 PRINT &#34;AND (3) YOU CANNOT SKIP A TURN.&#34;
+170 PRINT
+180 PRINT
+190 PRINT
+200 PRINT &#34;     TYPE A '1' IF YOU WANT TO GO FIRST, AND TYPE&#34;
+210 PRINT &#34;A '0' IF YOU WANT ME TO GO FIRST.&#34;
+220 INPUT C
+225 PRINT
+230 IF C=0 THEN 250
+240 GOTO 1060
+250 T=27
+260 M=2
+270 PRINT:PRINT &#34;TOTAL=&#34;;T:PRINT
+280 M1=M1+M
+290 T=T-M
+300 PRINT &#34;I PICK UP&#34;;M;&#34;MARBLES.&#34;
+310 IF T=0 THEN 880
+320 PRINT:PRINT &#34;TOTAL=&#34;;T
+330 PRINT
+340 PRINT &#34;     AND WHAT IS YOUR NEXT MOVE, MY TOTAL IS&#34;;M1
+350 INPUT Y
+360 PRINT
+370 IF Y&#60;1 THEN 1160
+380 IF Y&#62;4 THEN 1160
+390 IF Y&#60;=T THEN 430
+400 PRINT &#34;     YOU HAVE TRIED TO TAKE MORE MARBLES THAN THERE ARE&#34;
+410 PRINT &#34;LEFT.  TRY AGAIN.&#34;
+420 GOTO 350
+430 Y1=Y1+Y
+440 T=T-Y
+450 IF T=0 THEN 880
+460 PRINT &#34;TOTAL=&#34;;T
+470 PRINT
+480 PRINT &#34;YOUR TOTAL IS&#34;;Y1
+490 IF T&#60;.5 THEN 880
+500 R=T-6*INT(T/6)
+510 IF INT(Y1/2)=Y1/2 THEN 700
+520 IF T&#60;4.2 THEN 580
+530 IF R&#62;3.4 THEN 620
+540 M=R+1
+550 M1=M1+M
+560 T=T-M
+570 GOTO 300
+580 M=T
+590 T=T-M
+600 GOTO 830
+610 REM     250 IS WHERE I WIN.
+620 IF R&#60;4.7 THEN 660
+630 IF R&#62;3.5 THEN 660
+640 M=1
+650 GOTO 670
+660 M=4
+670 T=T-M
+680 M1=M1+M
+690 GOTO 300
+700 REM     I AM READY TO ENCODE THE STRAT FOR WHEN OPP TOT IS EVEN
+710 IF R&#60;1.5 THEN 1020
+720 IF R&#62;5.3 THEN 1020
+730 M=R-1
+740 M1=M1+M
+750 T=T-M
+760 IF T&#60;.2 THEN 790
+770 REM     IS # ZERO HERE
+780 GOTO 300
+790 REM     IS = ZERO HERE
+800 PRINT &#34;I PICK UP&#34;;M;&#34;MARBLES.&#34;
+810 PRINT
+820 GOTO 880
+830 REM    THIS IS WHERE I WIN
+840 PRINT &#34;I PICK UP&#34;;M;&#34;MARBLES.&#34;
+850 PRINT
+860 PRINT &#34;TOTAL = 0&#34;
+870 M1=M1+M
+880 PRINT &#34;THAT IS ALL OF THE MARBLES.&#34;
+890 PRINT
+900 PRINT &#34; MY TOTAL IS&#34;;M1;&#34;, YOUR TOTAL IS&#34;;Y1
+910 PRINT
+920 IF INT(M1/2)=M1/2 THEN 950
+930 PRINT &#34;     YOU WON.  DO YOU WANT TO PLAY&#34;
+940 GOTO 960
+950 PRINT &#34;     I WON.  DO YOU WANT TO PLAY&#34;
+960 PRINT &#34;AGAIN?  TYPE 1 FOR YES AND 0 FOR NO.&#34;
+970 INPUT A1
+980 IF A1=0 THEN 1030
+990 M1=0
+1000 Y1=0
+1010 GOTO 200
+1020 GOTO 640
+1030 PRINT
+1040 PRINT &#34;OK.  SEE YOU LATER.&#34;
+1050 GOTO 1230
+1060 T=27
+1070 PRINT
+1080 PRINT
+1090 PRINT
+1100 PRINT &#34;TOTAL=&#34;;T
+1110 PRINT
+1120 PRINT
+1130 PRINT &#34;WHAT IS YOUR FIRST MOVE&#34;;
+1140 INPUT Y
+1150 GOTO 360
+1160 PRINT
+1170 PRINT &#34;THE NUMBER OF MARBLES YOU TAKE MUST BE A POSITIVE&#34;
+1180 PRINT &#34;INTEGER BETWEEN 1 AND 4.&#34;
+1190 PRINT
+1200 PRINT &#34;     WHAT IS YOUR NEXT MOVE?&#34;
+1210 PRINT
+1220 GOTO 350
+1230 END</pre></details>
+<h2>More on the disk Board Games</h2>
+<ul class="names"><li><a href="../../play/checkers/">Checkers</a></li><li><a href="../../play/3-d-tic-tac-toe/">3-D tic-tac-toe</a></li><li><a href="../../play/tic-tac-toe-1/">Tic-tac-toe 1</a></li><li><a href="../../play/tic-tac-toe-2/">Tic-tac-toe 2</a></li><li><a href="../../play/gomoko/">Gomoko</a></li><li><a href="../../play/awari/">Awari</a></li><li><a href="../../play/hexapawn/">Hexapawn</a></li><li><a href="../../play/nim/">Nim</a></li><li><a href="../../play/queen/">Queen</a></li><li><a href="../../play/tower/">Tower</a></li><li><a href="../../play/chomp/">Chomp</a></li><li><a href="../../play/cube/">Cube</a></li><li><a href="../../play/reverse/">Reverse</a></li><li><a href="../../play/high-i-q/">High I-Q</a></li><li><a href="../../play/one-check/">One check</a></li><li><a href="../../play/flip-flop/">Flip flop</a></li><li><a href="../../play/batnum/">Batnum</a></li><li><a href="../../play/23-matches/">23 matches</a></li><li><a href="../../play/life-for-two/">Life for two</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bagels online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Find a three-digit number with three clues: PICO, FERMI and BAGELS. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bagels/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bagels/">
+<meta property="og:title" content="Play Bagels online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Find a three-digit number with three clues: PICO, FERMI and BAGELS. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bagels.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bagels","description":"Find a three-digit number with three clues: PICO, FERMI and BAGELS.","url":"https://felipebossolani.github.io/bleedos/play/bagels/","image":"https://felipebossolani.github.io/bleedos/img/play/bagels.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bagels","item":"https://felipebossolani.github.io/bleedos/play/bagels/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bagels online</h1>
+<div class="intro">
+<div>
+<p class="lead">Find a three-digit number with three clues: PICO, FERMI and BAGELS.</p>
+<a class="play" href="../../?play=bagels">Play Bagels</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bagels.png" width="640" height="400" alt="Screen of Bagels on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                BAGELS
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+
+
+WOULD YOU LIKE THE RULES (YES OR NO)? YES
+
+I AM THINKING OF A THREE-DIGIT NUMBER.  TRY TO GUESS
+MY NUMBER AND I WILL GIVE YOU CLUES AS FOLLOWS:
+   PICO   - ONE DIGIT CORRECT BUT IN THE WRONG POSITION
+   FERMI  - ONE DIGIT CORRECT AND IN THE RIGHT POSITION
+   BAGELS - NO DIGITS CORRECT
+
+O.K.  I HAVE A NUMBER IN MIND.
+GUESS # 1     ?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>81 lines of BAGELS.BAS</summary><pre>5 PRINT TAB(33);&#34;BAGELS&#34;
+10 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;:PRINT:PRINT
+15 REM *** BAGLES NUMBER GUESSING GAME
+20 REM *** ORIGINAL SOURCE UNKNOWN BUT SUSPECTED TO BE
+25 REM *** LAWRENCE HALL OF SCIENCE, U.C. BERKELY
+30 DIM A1(3),A(3),B(3)
+40 Y=0:T=255
+50 PRINT:PRINT:PRINT
+70 INPUT &#34;WOULD YOU LIKE THE RULES (YES OR NO)&#34;;A$
+90 IF LEFT$(A$,1)=&#34;N&#34; THEN 150
+100 PRINT:PRINT &#34;I AM THINKING OF A THREE-DIGIT NUMBER.  TRY TO GUESS&#34;
+110 PRINT &#34;MY NUMBER AND I WILL GIVE YOU CLUES AS FOLLOWS:&#34;
+120 PRINT &#34;   PICO   - ONE DIGIT CORRECT BUT IN THE WRONG POSITION&#34;
+130 PRINT &#34;   FERMI  - ONE DIGIT CORRECT AND IN THE RIGHT POSITION&#34;
+140 PRINT &#34;   BAGELS - NO DIGITS CORRECT&#34;
+150 FOR I=1 TO 3
+160 A(I)=INT(10*RND(1))
+165 IF I-1=0 THEN 200
+170 FOR J=1 TO I-1
+180 IF A(I)=A(J) THEN 160
+190 NEXT J
+200 NEXT I
+210 PRINT:PRINT &#34;O.K.  I HAVE A NUMBER IN MIND.&#34;
+220 FOR I=1 TO 20
+230 PRINT &#34;GUESS #&#34;;I,
+240 INPUT A$
+245 IF LEN(A$)&#60;&#62;3 THEN 630
+250 FOR Z=1 TO 3:A1(Z)=ASC(MID$(A$,Z,1)):NEXT Z
+260 FOR J=1 TO 3
+270 IF A1(J)&#60;48 THEN 300
+280 IF A1(J)&#62;57 THEN 300
+285 B(J)=A1(J)-48
+290 NEXT J
+295 GOTO 320
+300 PRINT &#34;WHAT?&#34;
+310 GOTO 230
+320 IF B(1)=B(2) THEN 650
+330 IF B(2)=B(3) THEN 650
+340 IF B(3)=B(1) THEN 650
+350 C=0:D=0
+360 FOR J=1 TO 2
+370 IF A(J)&#60;&#62;B(J+1) THEN 390
+380 C=C+1
+390 IF A(J+1)&#60;&#62;B(J) THEN 410
+400 C=C+1
+410 NEXT J
+420 IF A(1)&#60;&#62;B(3) THEN 440
+430 C=C+1
+440 IF A(3)&#60;&#62;B(1) THEN 460
+450 C=C+1
+460 FOR J=1 TO 3
+470 IF A(J)&#60;&#62;B(J) THEN 490
+480 D=D+1
+490 NEXT J
+500 IF D=3 THEN 680
+505 IF C=0 THEN 545
+520 FOR J=1 TO C
+530 PRINT &#34;PICO &#34;;
+540 NEXT J
+545 IF D=0 THEN 580
+550 FOR J=1 TO D
+560 PRINT &#34;FERMI &#34;;
+570 NEXT J
+580 IF C+D&#60;&#62;0 THEN 600
+590 PRINT &#34;BAGELS&#34;;
+600 PRINT
+605 NEXT I
+610 PRINT &#34;OH WELL.&#34;
+615 PRINT &#34;THAT'S TWENTY GUESSES.  MY NUMBER WAS&#34;;100*A(1)+10*A(2)+A(3)
+620 GOTO 700
+630 PRINT &#34;TRY GUESSING A THREE-DIGIT NUMBER.&#34;:GOTO 230
+650 PRINT &#34;OH, I FORGOT TO TELL YOU THAT THE NUMBER I HAVE IN MIND&#34;
+660 PRINT &#34;HAS NO TWO DIGITS THE SAME.&#34;:GOTO 230
+680 PRINT &#34;YOU GOT IT!!!&#34;:PRINT
+690 Y=Y+1
+700 INPUT &#34;PLAY AGAIN (YES OR NO)&#34;;A$
+720 IF LEFT$(A$,1)=&#34;Y&#34; THEN 150
+730 IF Y=0 THEN 750
+740 PRINT:PRINT &#34;A&#34;;Y;&#34;POINT BAGELS BUFF!!&#34;
+750 PRINT &#34;HOPE YOU HAD FUN.  BYE.&#34;
+999 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/word/">Word</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

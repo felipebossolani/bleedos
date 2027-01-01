@@ -1,6 +1,6 @@
 {
-  "meta.title": "BleeDOS: un PC de 1985 en el navegador",
-  "meta.description": "Enciende un PC de los 80, usa el MS-DOS 2.0 de verdad y envía un disquete con un mensaje.",
+  "meta.title": "BleeDOS: juegos de DOS en un PC con MS-DOS real, en tu navegador",
+  "meta.description": "Un PC de 1985 con el MS-DOS 2.0 de verdad en tu navegador. Juega a Zork, ZZT, Kroz, Super Star Trek y más de 120 programas más, gratis y sin instalar nada.",
   "meta.disk_title": "Hay un disquete para ti",
   "meta.disk_description": "Insértalo, enciende el PC de 1985 y lee el mensaje en el MS-DOS 2.0 de verdad.",
   "language.label": "Idioma",
@@ -35,7 +35,7 @@
   "disks.untitled": "Un mensaje",
   "disks.insert": "Insertar el disquete {disk}",
   "library.title": "Programas y juegos",
-  "library.what": "Programas de código abierto para DOS, en {count} disquetes. Hojea, toma un disquete y entra en la unidad B. Las partidas guardadas duran hasta que cierres la página.",
+  "library.what": "Programas de código abierto para DOS, en {count} disquetes. Hojea, toma un disquete y entra en la unidad B. Lo que guardes se queda en este navegador.",
   "library.contents": "Índice",
   "library.previous": "Página anterior",
   "library.next": "Página siguiente",
@@ -80,7 +80,7 @@
   "library.oddities": "Veintidós cosas que apenas son juegos: un programa que imprime laberintos, uno que escribe poemas, uno que dibuja un conejo, el Life de Conway y uno que quiere hablar de tus problemas. En inglés.",
   "library.masm": "Las herramientas que usaban los profesionales. BUILD HELLO ensambla HELLO.ASM, lo enlaza y deja un programa de 48 bytes listo para usar. Microsoft abrió estos archivos junto con MS-DOS 2.0.",
   "library.failed": "No se pudo cargar este disquete. Inténtalo de nuevo.",
-  "library.legal": "Los programas están como los dejaron sus autores, salvo dos listados en BASIC ajustados para GW-BASIC, y conservan sus propias licencias. Las portadas se dibujaron para este catálogo y no son las originales. Zork, Kroz, ZZT y los demás nombres pertenecen a sus dueños, que no están afiliados a este proyecto ni lo respaldan.",
+  "library.legal": "Los programas están como los dejaron sus autores, salvo tres listados en BASIC ajustados para GW-BASIC, y conservan sus propias licencias. Las portadas se dibujaron para este catálogo y no son las originales. Zork, Kroz, ZZT y los demás nombres pertenecen a sus dueños, que no están afiliados a este proyecto ni lo respaldan.",
   "note.write": "Graba un disquete",
   "note.write_more": "Tu mensaje en un disquete, en un DOS de verdad.",
   "note.received": "Hay un disquete para ti",
@@ -180,5 +180,13 @@
   "about.close": "Cerrar",
   "credits.author": "Creado por Felipe Bossolani",
   "credits.x": "Felipe Bossolani en X",
-  "credits.github": "Felipe Bossolani en GitHub"
+  "credits.github": "Felipe Bossolani en GitHub",
+  "library.page": "Página de este disquete, para compartir",
+  "library.restore": "Borrar mis cambios en este disquete",
+  "library.restored": "El disquete está como nuevo.",
+  "hint.play": "Abriendo {program}",
+  "credits.programs": "Todos los programas",
+  "help.kept": "Lo que guardas en un disquete se queda en este navegador, en este aparato. No hay otra copia.",
+  "help.erase": "Borrar todos mis disquetes",
+  "help.erase_sure": "¿Seguro? Pulsa otra vez para borrarlo todo"
 }

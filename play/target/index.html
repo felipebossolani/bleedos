@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Target online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="You are the weapons officer of the Enterprise. Work out the angles and the distance of a target in three dimensions and fire. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/target/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/target/">
+<meta property="og:title" content="Play Target online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="You are the weapons officer of the Enterprise. Work out the angles and the distance of a target in three dimensions and fire. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/target.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Target","description":"You are the weapons officer of the Enterprise. Work out the angles and the distance of a target in three dimensions and fire.","url":"https://felipebossolani.github.io/bleedos/play/target/","image":"https://felipebossolani.github.io/bleedos/img/play/target.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Target","item":"https://felipebossolani.github.io/bleedos/play/target/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Target online</h1>
+<div class="intro">
+<div>
+<p class="lead">You are the weapons officer of the Enterprise. Work out the angles and the distance of a target in three dimensions and fire.</p>
+<a class="play" href="../../?play=target">Play Target</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/target.png" width="640" height="400" alt="Screen of Target on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                TARGET
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+YOU ARE THE WEAPONS OFFICER ON THE STARSHIP ENTERPRISE
+AND THIS IS A TEST TO SEE HOW ACCURATE A SHOT YOU
+ARE IN A THREE-DIMENSIONAL RANGE.  YOU WILL BE TOLD
+THE RADIAN OFFSET FOR THE X AND Z AXES, THE LOCATION
+OF THE TARGET IN THREE DIMENSIONAL RECTANGULAR COORDINATES,
+THE APPROXIMATE NUMBER OF DEGREES FROM THE X AND Z
+AXES, AND THE APPROXIMATE DISTANCE TO THE TARGET.
+YOU WILL THEN PROCEEED TO SHOOT AT THE TARGET UNTIL IT IS
+DESTROYED!
+
+GOOD LUCK!!
+
+
+RADIANS FROM X AXIS = .7624646    FROM Z AXIS = 4.09576
+TARGET SIGHTED: APPROXIMATE COORDINATES:  X=-51259.57   Y=-48960.75   Z=
+-50245.65
+     ESTIMATED DISTANCE: 86880
+
+INPUT ANGLE DEVIATION FROM X, DEVIATION FROM Z, DISTANCE?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>51 lines of TARGET.BAS</summary><pre>10 PRINT TAB(33);&#34;TARGET&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT: PRINT: PRINT
+100 R=1: R1=57.296: P=3.14159
+110 PRINT &#34;YOU ARE THE WEAPONS OFFICER ON THE STARSHIP ENTERPRISE&#34;
+120 PRINT &#34;AND THIS IS A TEST TO SEE HOW ACCURATE A SHOT YOU&#34;
+130 PRINT &#34;ARE IN A THREE-DIMENSIONAL RANGE.  YOU WILL BE TOLD&#34;
+140 PRINT &#34;THE RADIAN OFFSET FOR THE X AND Z AXES, THE LOCATION&#34;
+150 PRINT &#34;OF THE TARGET IN THREE DIMENSIONAL RECTANGULAR COORDINATES,&#34;
+160 PRINT &#34;THE APPROXIMATE NUMBER OF DEGREES FROM THE X AND Z&#34;
+170 PRINT &#34;AXES, AND THE APPROXIMATE DISTANCE TO THE TARGET.&#34;
+180 PRINT &#34;YOU WILL THEN PROCEEED TO SHOOT AT THE TARGET UNTIL IT IS&#34;
+190 PRINT &#34;DESTROYED!&#34;: PRINT: PRINT &#34;GOOD LUCK!!&#34;:PRINT: PRINT
+220 A=RND(1)*2*P: B=RND(1)*2*P: Q=INT(A*R1): W=INT(B*R1)
+260 PRINT &#34;RADIANS FROM X AXIS =&#34;;A;&#34;   FROM Z AXIS =&#34;;B
+280 P1=100000*RND(1)+RND(1): X=SIN(B)*COS(A)*P1: Y=SIN(B)*SIN(A)*P1
+290 Z=COS(B)*P1
+340 PRINT &#34;TARGET SIGHTED: APPROXIMATE COORDINATES:  X=&#34;;X;&#34;  Y=&#34;;Y;&#34;  Z=&#34;;Z
+345 R=R+1: IF R&#62;5 THEN 390
+350 ON R GOTO 355,360,365,370,375
+355 P3=INT(P1*.05)*20: GOTO 390
+360 P3=INT(P1*.1)*10: GOTO 390
+365 P3=INT(P1*.5)*2: GOTO 390
+370 P3=INT(P1): GOTO 390
+375 P3=P1
+390 PRINT &#34;     ESTIMATED DISTANCE:&#34;;P3
+400 PRINT:PRINT &#34;INPUT ANGLE DEVIATION FROM X, DEVIATION FROM Z, DISTANCE&#34;;
+405 INPUT A1,B1,P2
+410 PRINT: IF P2&#60;20 THEN PRINT &#34;YOU BLEW YOURSELF UP!!&#34;: GOTO 580
+420 A1=A1/R1: B1=B1/R1: PRINT &#34;RADIANS FROM X AXIS =&#34;;A1;&#34;  &#34;;
+425 PRINT &#34;FROM Z AXIS =&#34;;B1
+480 X1=P2*SIN(B1)*COS(A1): Y1=P2*SIN(B1)*SIN(A1): Z1=P2*COS(B1)
+510 D=((X1-X)^2+(Y1-Y)^2+(Z1-Z)^2)^(1/2)
+520 IF D&#62;20 THEN 670
+530 PRINT: PRINT &#34; * * * HIT * * *   TARGET IS NON-FUNCTIONAL&#34;: PRINT
+550 PRINT &#34;DISTANCE OF EXPLOSION FROM TARGET WAS&#34;;D;&#34;KILOMETERS.&#34;
+570 PRINT: PRINT &#34;MISSION ACCOMPLISHED IN &#34;;R;&#34; SHOTS.&#34;
+580 R=0: FOR I=1 TO 5: PRINT: NEXT I: PRINT &#34;NEXT TARGET...&#34;: PRINT
+590 GOTO 220
+670 X2=X1-X: Y2=Y1-Y: Z2=Z1-Z: IF X2&#60;0 THEN 730
+710 PRINT &#34;SHOT IN FRONT OF TARGET&#34;;X2;&#34;KILOMETERS.&#34;: GOTO 740
+730 PRINT &#34;SHOT BEHIND TARGET&#34;;-X2;&#34;KILOMETERS.&#34;
+740 IF Y2&#60;0 THEN 770
+750 PRINT &#34;SHOT TO LEFT OF TARGET&#34;;Y2;&#34;KILOMETERS.&#34;: GOTO 780
+770 PRINT &#34;SHOT TO RIGHT OF TARGET&#34;;-Y2;&#34;KILOMETERS.&#34;
+780 IF Z2&#60;0 THEN 810
+790 PRINT &#34;SHOT ABOVE TARGET&#34;;Z2;&#34;KILOMETERS.&#34;: GOTO 820
+810 PRINT &#34;SHOT BELOW TARGET&#34;;-Z2;&#34;KILOMETERS.&#34;
+820 PRINT &#34;APPROX POSITION OF EXPLOSION:  X=&#34;;X1;&#34;   Y=&#34;;Y1;&#34;   Z=&#34;;Z1
+830 PRINT &#34;     DISTANCE FROM TARGET =&#34;;D: PRINT: PRINT: PRINT: GOTO 345
+999 END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

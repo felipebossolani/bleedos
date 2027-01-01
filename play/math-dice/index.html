@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Math dice online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Adds two dice with a child, and draws them too. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/math-dice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/math-dice/">
+<meta property="og:title" content="Play Math dice online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Adds two dice with a child, and draws them too. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/math-dice.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Math dice","description":"Adds two dice with a child, and draws them too.","url":"https://felipebossolani.github.io/bleedos/play/math-dice/","image":"https://felipebossolani.github.io/bleedos/img/play/math-dice.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Math dice","item":"https://felipebossolani.github.io/bleedos/play/math-dice/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Math dice online</h1>
+<div class="intro">
+<div>
+<p class="lead">Adds two dice with a child, and draws them too.</p>
+<a class="play" href="../../?play=math-dice">Play Math dice</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/math-dice.png" width="640" height="400" alt="Screen of Math dice on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#oddities">Oddities</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>I     I
+I * * I
+ -----
+
+      =? 5
+RIGHT!
+
+THE DICE ROLL AGAIN...
+
+ -----
+I * * I
+I * * I
+I * * I
+ -----
+
+   +
+
+ -----
+I * * I
+I  *  I
+I * * I
+ -----
+
+      =?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>60 lines of MATHDICE.BAS</summary><pre>10 PRINT TAB(31);&#34;MATH DICE&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+40 PRINT &#34;THIS PROGRAM GENERATES SUCCESSIVE PICTURES OF TWO DICE.&#34;
+50 PRINT &#34;WHEN TWO DICE AND AN EQUAL SIGN FOLLOWED BY A QUESTION&#34;
+60 PRINT &#34;MARK HAVE BEEN PRINTED, TYPE YOUR ANSWER AND THE RETURN KEY.&#34;
+70 PRINT &#34;TO CONCLUDE THE LESSON, TYPE CONTROL-C AS YOUR ANSWER.&#34;
+80 PRINT
+90 PRINT
+100 N=N+1
+110 D=INT(6*RND(1)+1)
+120 PRINT&#34; ----- &#34;
+130 IF D=1 THEN 200
+140 IF D=2 THEN 180
+150 IF D=3 THEN 180
+160 PRINT &#34;I * * I&#34;
+170 GOTO 210
+180 PRINT &#34;I *   I&#34;
+190 GOTO 210
+200 PRINT &#34;I     I&#34;
+210 IF D=2 THEN 260
+220 IF D=4 THEN 260
+230 IF D=6 THEN 270
+240 PRINT &#34;I  *  I&#34;
+250 GOTO 280
+260 PRINT &#34;I     I&#34;
+265 GOTO 280
+270 PRINT &#34;I * * I&#34;
+280 IF D=1 THEN 350
+290 IF D=2 THEN 330
+300 IF D=3 THEN 330
+310 PRINT &#34;I * * I&#34;
+320 GOTO 360
+330 PRINT &#34;I   * I&#34;
+340 GOTO 360
+350 PRINT &#34;I     I&#34;
+360 PRINT &#34; ----- &#34;
+370 PRINT
+375 IF N=2 THEN 500
+380 PRINT &#34;   +&#34;
+381 PRINT
+400 A=D
+410 GOTO 100
+500 T=D+A
+510 PRINT &#34;      =&#34;;
+520 INPUT T1
+530 IF T1=T THEN 590
+540 PRINT &#34;NO, COUNT THE SPOTS AND GIVE ANOTHER ANSWER.&#34;
+541 PRINT &#34;      =&#34;;
+550 INPUT T2
+560 IF T2=T THEN 590
+570 PRINT &#34;NO, THE ANSWER IS&#34;;T
+580 GOTO 600
+590 PRINT &#34;RIGHT!&#34;
+600 PRINT
+601 PRINT &#34;THE DICE ROLL AGAIN...&#34;
+610 PRINT
+615 N=0
+620 GOTO 100
+999 END</pre></details>
+<h2>More on the disk Oddities</h2>
+<ul class="names"><li><a href="../../play/amazing-mazes/">Amazing: mazes</a></li><li><a href="../../play/life/">Life</a></li><li><a href="../../play/love/">Love</a></li><li><a href="../../play/poetry/">Poetry</a></li><li><a href="../../play/banner/">Banner</a></li><li><a href="../../play/bunny/">Bunny</a></li><li><a href="../../play/buzzword/">Buzzword</a></li><li><a href="../../play/calendar/">Calendar</a></li><li><a href="../../play/weekday/">Weekday</a></li><li><a href="../../play/3-d-plot/">3-D plot</a></li><li><a href="../../play/bounce/">Bounce</a></li><li><a href="../../play/change/">Change</a></li><li><a href="../../play/chemist/">Chemist</a></li><li><a href="../../play/diamond/">Diamond</a></li><li><a href="../../play/hello/">Hello</a></li><li><a href="../../play/kinema/">Kinema</a></li><li><a href="../../play/literature-quiz/">Literature quiz</a></li><li><a href="../../play/name/">Name</a></li><li><a href="../../play/rock-scissors-paper/">Rock, scissors, paper</a></li><li><a href="../../play/synonym/">Synonym</a></li><li><a href="../../play/train/">Train</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

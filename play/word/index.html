@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Word online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Guess a five-letter word, with clues about the letters you got right. Decades before it was a daily habit. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/word/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/word/">
+<meta property="og:title" content="Play Word online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Guess a five-letter word, with clues about the letters you got right. Decades before it was a daily habit. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/word.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Word","description":"Guess a five-letter word, with clues about the letters you got right. Decades before it was a daily habit.","url":"https://felipebossolani.github.io/bleedos/play/word/","image":"https://felipebossolani.github.io/bleedos/img/play/word.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Word","item":"https://felipebossolani.github.io/bleedos/play/word/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Word online</h1>
+<div class="intro">
+<div>
+<p class="lead">Guess a five-letter word, with clues about the letters you got right. Decades before it was a daily habit.</p>
+<a class="play" href="../../?play=word">Play Word</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/word.png" width="640" height="400" alt="Screen of Word on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#empires">Empires</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                WORD
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+I AM THINKING OF A WORD -- YOU GUESS IT.  I WILL GIVE YOU
+CLUES TO HELP YOU GET IT.  GOOD LUCK!!
+
+
+
+
+YOU ARE STARTING A NEW GAME...
+GUESS A FIVE LETTER WORD? HEART
+THERE WERE 1 MATCHES AND THE COMMON LETTERS WERE...E
+FROM THE EXACT LETTER MATCHES, YOU KNOW................-----
+
+IF YOU GIVE UP, TYPE '?' FOR YOUR NEXT GUESS.
+
+GUESS A FIVE LETTER WORD?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>65 lines of WORD.BAS</summary><pre>2 PRINT TAB(33);&#34;WORD&#34;
+3 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+4 PRINT: PRINT: PRINT
+5 DIM S(7),A(7),L(7),D(7),P(7)
+10 PRINT &#34;I AM THINKING OF A WORD -- YOU GUESS IT.  I WILL GIVE YOU&#34;
+15 PRINT &#34;CLUES TO HELP YOU GET IT.  GOOD LUCK!!&#34;: PRINT: PRINT
+20 REM
+30 PRINT: PRINT: PRINT &#34;YOU ARE STARTING A NEW GAME...&#34;
+35 RESTORE
+40 READ N
+50 C=INT(RND(1)*N+1)
+60 FOR I=1 TO C
+70 READ S$
+80 NEXT I
+90 G=0
+95 S(0)=LEN(S$)
+100 FOR I=1 TO LEN(S$): S(I)=ASC(MID$(S$,I,1)): NEXT I
+110 FOR I=1 TO 5
+120 A(I)=45
+130 NEXT I
+140 FOR J=1 TO 5
+144 P(J)=0
+146 NEXT J
+150 PRINT &#34;GUESS A FIVE LETTER WORD&#34;;
+160 INPUT L$
+170 G=G+1
+172 IF S$=L$ THEN 500
+173 FOR I=1 TO 7: P(I)=0: NEXT I
+175 L(0)=LEN(L$)
+180 FOR I=1 TO LEN(L$): L(I)=ASC(MID$(L$,I,1)): NEXT I
+190 IF L(1)=63 THEN 300
+200 IF L(0)&#60;&#62;5 THEN 400
+205 M=0: Q=1
+210 FOR I=1 TO 5
+220 FOR J=1 TO 5
+230 IF S(I)&#60;&#62;L(J) THEN 260
+231 P(Q)=L(J)
+232 Q=Q+1
+233 IF I&#60;&#62;J THEN 250
+240 A(J)=L(J)
+250 M=M+1
+260 NEXT J
+265 NEXT I
+270 A(0)=5
+272 P(0)=M
+275 A$=&#34;&#34;: FOR I=1 TO A(0): A$=A$+CHR$(A(I)): NEXT I
+277 P$=&#34;&#34;: FOR I=1 TO P(0): P$=P$+CHR$(P(I)): NEXT I
+280 PRINT &#34;THERE WERE&#34;;M;&#34;MATCHES AND THE COMMON LETTERS WERE...&#34;;P$
+285 PRINT &#34;FROM THE EXACT LETTER MATCHES, YOU KNOW................&#34;;A$
+286 IF A$=S$ THEN 500
+287 IF M&#62;1 THEN 289
+288 PRINT: PRINT &#34;IF YOU GIVE UP, TYPE '?' FOR YOUR NEXT GUESS.&#34;
+289 PRINT
+290 GOTO 150
+300 S$=&#34;&#34;: FOR I=1 TO 7: S$=S$+CHR$(S(I)): NEXT I
+310 PRINT &#34;THE SECRET WORD IS &#34;;S$: PRINT
+320 GOTO 30
+400 PRINT &#34;YOU MUST GUESS A 5 LETTER WORD.  START AGAIN.&#34;
+410 PRINT: G=G-1: GOTO 150
+500 PRINT &#34;YOU HAVE GUESSED THE WORD.  IT TOOK&#34;;G;&#34;GUESSES!&#34;: PRINT
+510 INPUT &#34;WANT TO PLAY AGAIN&#34;;Q$
+520 IF Q$=&#34;YES&#34; THEN 30
+530 DATA 12,&#34;DINKY&#34;,&#34;SMOKE&#34;,&#34;WATER&#34;,&#34;GRASS&#34;,&#34;TRAIN&#34;,&#34;MIGHT&#34;,&#34;FIRST&#34;
+540 DATA &#34;CANDY&#34;,&#34;CHAMP&#34;,&#34;WOULD&#34;,&#34;CLUMP&#34;,&#34;DOPEY&#34;
+999 END</pre></details>
+<h2>More on the disk Empires</h2>
+<ul class="names"><li><a href="../../play/hammurabi/">Hammurabi</a></li><li><a href="../../play/king/">King</a></li><li><a href="../../play/fur-trader/">Fur trader</a></li><li><a href="../../play/stock-market/">Stock market</a></li><li><a href="../../play/pizza/">Pizza</a></li><li><a href="../../play/animal/">Animal</a></li><li><a href="../../play/bug/">Bug</a></li><li><a href="../../play/mastermind/">Mastermind</a></li><li><a href="../../play/hangman/">Hangman</a></li><li><a href="../../play/bagels/">Bagels</a></li><li><a href="../../play/mugwump/">Mugwump</a></li><li><a href="../../play/hurkle/">Hurkle</a></li><li><a href="../../play/guess/">Guess</a></li><li><a href="../../play/hi-lo/">Hi-lo</a></li><li><a href="../../play/letter/">Letter</a></li><li><a href="../../play/number/">Number</a></li><li><a href="../../play/stars/">Stars</a></li><li><a href="../../play/trap/">Trap</a></li><li><a href="../../play/digits/">Digits</a></li><li><a href="../../play/chief/">Chief</a></li><li><a href="../../play/nicomachus/">Nicomachus</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

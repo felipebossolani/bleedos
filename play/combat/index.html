@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Combat online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="You and the computer have 72,000 soldiers each. Split them between army, navy and air force, and attack. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/combat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/combat/">
+<meta property="og:title" content="Play Combat online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="You and the computer have 72,000 soldiers each. Split them between army, navy and air force, and attack. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/combat.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Combat","description":"You and the computer have 72,000 soldiers each. Split them between army, navy and air force, and attack.","url":"https://felipebossolani.github.io/bleedos/play/combat/","image":"https://felipebossolani.github.io/bleedos/img/play/combat.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Combat","item":"https://felipebossolani.github.io/bleedos/play/combat/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Combat online</h1>
+<div class="intro">
+<div>
+<p class="lead">You and the computer have 72,000 soldiers each. Split them between army, navy and air force, and attack.</p>
+<a class="play" href="../../?play=combat">Play Combat</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/combat.png" width="640" height="400" alt="Screen of Combat on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                COMBAT
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+I AM AT WAR WITH YOU.
+WE HAVE 72000 SOLDIERS APIECE.
+
+DISTRIBUTE YOUR FORCES.
+              ME              YOU
+ARMY           30000        ? 30000
+NAVY           20000        ? 20000
+A. F.          22000        ? 22000
+YOU ATTACK FIRST. TYPE (1) FOR ARMY; (2) FOR NAVY;
+AND (3) FOR AIR FORCE.
+?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>124 lines of COMBAT.BAS</summary><pre>1 PRINT TAB(33);&#34;COMBAT&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT: PRINT: PRINT
+4 PRINT &#34;I AM AT WAR WITH YOU.&#34;: PRINT &#34;WE HAVE 72000 SOLDIERS APIECE.&#34;
+5 PRINT:PRINT &#34;DISTRIBUTE YOUR FORCES.&#34;
+6 PRINT ,&#34;ME&#34;,&#34;  YOU&#34;
+7 PRINT &#34;ARMY&#34;,30000,
+8 INPUT A
+9 PRINT &#34;NAVY&#34;,20000,
+10 INPUT B
+11 PRINT &#34;A. F.&#34;,22000,
+12 INPUT C
+13 IF A+B+C&#62;72000 THEN 5
+14 D=30000
+15 E=20000
+16 F=22000
+17 PRINT &#34;YOU ATTACK FIRST. TYPE (1) FOR ARMY; (2) FOR NAVY;&#34;
+18 PRINT &#34;AND (3) FOR AIR FORCE.&#34;
+19 INPUT Y
+20 PRINT &#34;HOW MANY MEN&#34;
+21 INPUT X
+22 IF X&#60;0 THEN 20
+23 ON Y GOTO 100,200,300
+100 IF X&#62;A THEN 20
+105 IF X&#60;A/3 THEN 120
+110 IF X&#60;2*A/3 THEN 150
+115 GOTO 270
+120 PRINT &#34;YOU LOST&#34;;X;&#34;MEN FROM YOUR ARMY.&#34;
+125 A=INT(A-X)
+130 GOTO 500
+150 PRINT &#34;YOU LOST&#34;;INT(X/3);&#34;MEN, BUT I LOST &#34;;INT(2*D/3)
+155 A=INT(A-X/3)
+160 D=0
+165 GOTO 500
+200 IF X&#62;B THEN 20
+210 IF X&#60;E/3 THEN 230
+215 IF X&#60;2*E/3 THEN 250
+220 GOTO 270
+230 PRINT &#34;YOUR ATTACK WAS STOPPED!&#34;
+232 B=INT(B-X)
+235 GOTO 500
+250 PRINT &#34;YOU DESTROYED&#34;;INT(2*E/3);&#34;OF MY ARMY.&#34;
+255 E=INT(E/3)
+260 GOTO 500
+270 PRINT &#34;YOU SUNK ONE OF MY PATROL BOATS, BUT I WIPED OUT TWO&#34;
+275 PRINT &#34;OF YOUR AIR FORCE BASES AND 3 ARMY BASES.&#34;
+280 A=INT(A/3)
+285 C=INT(C/3)
+290 E=INT(2*E/3)
+293 GOTO 500
+300 IF X&#62;C THEN 20
+310 IF X&#60;C/3 THEN 350
+320 IF X&#60;2*C/3 THEN 370
+330 GOTO 380
+350 PRINT &#34;YOUR ATTACK WAS WIPED OUT.&#34;
+355 C=INT(C-X)
+360 GOTO 500
+370 PRINT &#34;WE HAD A DOGFIGHT. YOU WON - AND FINISHED YOUR MISSION.&#34;
+375 D=INT(2*D/3)
+377 E=INT(E/3)
+378 F=INT(F/3)
+379 GOTO 500
+380 PRINT &#34;YOU WIPED OUT ONE OF MY ARMY PATROLS, BUT I DESTROYED&#34;
+381 PRINT &#34;TWO NAVY BASES AND BOMBED THREE ARMY BASES.&#34;
+385 A=INT(A/4)
+387 B=INT(B/3)
+390 D=INT(2*D/3)
+500 PRINT
+501 PRINT,&#34;YOU&#34;,&#34;ME&#34;
+510 PRINT &#34;ARMY&#34;,A,D
+520 PRINT &#34;NAVY&#34;,B,E
+530 PRINT &#34;A. F.&#34;,C,F
+1000 PRINT &#34;WHAT IS YOUR NEXT MOVE?&#34;
+1010 PRINT &#34;ARMY=1  NAVY=2  AIR FORCE=3&#34;
+1020 INPUT G
+1030 PRINT &#34;HOW MANY MEN&#34;
+1040 INPUT T
+1045 IF T&#60;0 THEN 1030
+1050 ON G GOTO 1600,1700,1800
+1600 IF T&#62;A THEN 1030
+1610 IF T&#60;D/2 THEN 1630
+1615 PRINT &#34;YOU DESTROYED MY ARMY!&#34;
+1616 D=0
+1617 GOTO 2000
+1630 PRINT &#34;I WIPED OUT YOUR ATTACK!&#34;
+1635 A=A-T
+1640 GOTO 2000
+1700 IF T&#62;B THEN 1030
+1710 IF T&#60;E/2 THEN 1750
+1720 GOTO 1770
+1750 PRINT &#34;I SUNK TWO OF YOUR BATTLESHIPS, AND MY AIR FORCE&#34;
+1751 PRINT &#34;WIPED OUT YOUR UNGAURDED CAPITOL.&#34;
+1755 A=A/4
+1760 B=B/2
+1765 GOTO 2000
+1770 PRINT &#34;YOUR NAVY SHOT DOWN THREE OF MY XIII PLANES,&#34;
+1771 PRINT &#34;AND SUNK THREE BATTLESHIPS.&#34;
+1775 F=2*F/3
+1780 E=(E/2)
+1790 GOTO 2000
+1800 IF T&#62;C THEN 1030
+1810 IF T&#62;F/2 THEN 1830
+1820 GOTO 1850
+1830 PRINT &#34;MY NAVY AND AIR FORCE IN A COMBINED ATTACK LEFT&#34;
+1831 PRINT &#34;YOUR COUNTRY IN SHAMBLES.&#34;
+1835 A=A/3
+1837 B=B/3
+1840 C=C/3
+1845 GOTO 2000
+1850 PRINT &#34;ONE OF YOUR PLANES CRASHED INTO MY HOUSE. I AM DEAD.&#34;
+1851 PRINT &#34;MY COUNTRY FELL APART.&#34;
+1860 GOTO 2010
+2000 PRINT
+2001 PRINT &#34;FROM THE RESULTS OF BOTH OF YOUR ATTACKS,&#34;
+2002 IF A+B+C&#62;3/2*(D+E+F) THEN 2010
+2005 IF A+B+C&#60;2/3*(D+E+F) THEN 2015
+2006 PRINT &#34;THE TREATY OF PARIS CONCLUDED THAT WE TAKE OUR&#34;
+2007 PRINT &#34;RESPECTIVE COUNTRIES AND LIVE IN PEACE.&#34;
+2008 GOTO 2020
+2010 PRINT &#34;YOU WON, OH! SHUCKS!!!!&#34;
+2012 GOTO 2020
+2015 PRINT &#34;YOU LOST-I CONQUERED YOUR COUNTRY.  IT SERVES YOU&#34;
+2016 PRINT &#34;RIGHT FOR PLAYING THIS STUPID GAME!!!&#34;
+2020 END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Bombs away online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Fly a World War II bomber for one of four sides, choose the mission and see if you come home. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/bombs-away/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/bombs-away/">
+<meta property="og:title" content="Play Bombs away online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Fly a World War II bomber for one of four sides, choose the mission and see if you come home. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/bombs-away.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Bombs away","description":"Fly a World War II bomber for one of four sides, choose the mission and see if you come home.","url":"https://felipebossolani.github.io/bleedos/play/bombs-away/","image":"https://felipebossolani.github.io/bleedos/img/play/bombs-away.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Bombs away","item":"https://felipebossolani.github.io/bleedos/play/bombs-away/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Bombs away online</h1>
+<div class="intro">
+<div>
+<p class="lead">Fly a World War II bomber for one of four sides, choose the mission and see if you come home.</p>
+<a class="play" href="../../?play=bombs-away">Play Bombs away</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/bombs-away.png" width="640" height="400" alt="Screen of Bombs away on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>YOU ARE A PILOT IN A WORLD WAR II BOMBER.
+WHAT SIDE -- ITALY(1), ALLIES(2), JAPAN(3), GERMANY(4)? 2
+AIRCRAFT -- LIBERATOR(1), B-29(2), B-17(3), LANCASTER(4)? 1
+
+YOU'VE GOT 2 TONS OF BOMBS FLYING FOR PLOESTI.
+
+HOW MANY MISSIONS HAVE YOU FLOWN? 50
+
+
+DIRECT HIT!!!!  65 KILLED.
+MISSION SUCCESSFUL.
+
+
+
+ANOTHER MISSION (Y OR N)?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>65 lines of BOMBS.BAS</summary><pre>8 PRINT &#34;YOU ARE A PILOT IN A WORLD WAR II BOMBER.&#34;
+10 INPUT &#34;WHAT SIDE -- ITALY(1), ALLIES(2), JAPAN(3), GERMANY(4)&#34;;A
+20 IF A&#62;0 AND A&#60;5 THEN 25
+22 PRINT &#34;TRY AGAIN...&#34; : GOTO 10
+25 ON A GOTO 30, 110, 200, 220
+30 INPUT &#34;YOUR TARGET -- ALBANIA(1), GREECE(2), NORTH AFRICA(3)&#34;;B
+40 IF B&#62;0 AND B&#60;4 THEN 45
+42 PRINT &#34;TRY AGAIN...&#34; : GOTO 30
+45 PRINT : ON B GOTO 50, 80,90
+50 PRINT &#34;SHOULD BE EASY -- YOU'RE FLYING A NAZI-MADE PLANE.&#34;
+60 GOTO 280
+80 PRINT &#34;BE CAREFUL!!!&#34; : GOTO 280
+90 PRINT &#34;YOU'RE GOING FOR THE OIL, EH?&#34; : GOTO 280
+110 INPUT &#34;AIRCRAFT -- LIBERATOR(1), B-29(2), B-17(3), LANCASTER(4)&#34;;G
+120 IF G&#62;0 AND G&#60;5 THEN 125
+122 PRINT &#34;TRY AGAIN...&#34; : GOTO 110
+125 PRINT : ON G GOTO 130, 150, 170, 190
+130 PRINT &#34;YOU'VE GOT 2 TONS OF BOMBS FLYING FOR PLOESTI.&#34; : GOTO 280
+150 PRINT &#34;YOU'RE DUMPING THE A-BOMB ON HIROSHIMA.&#34; : GOTO 280
+170 PRINT &#34;YOU'RE CHASING THE BISMARK IN THE NORTH SEA.&#34; : GOTO 280
+190 PRINT &#34;YOU'RE BUSTING A GERMAN HEAVY WATER PLANT IN THE RUHR.&#34;
+195 GOTO 280
+200 PRINT &#34;YOU'RE FLYING A KAMIKAZE MISSION OVER THE USS LEXINGTON.&#34;
+205 INPUT &#34;YOUR FIRST KAMIKAZE MISSION(Y OR N)&#34;;F$
+207 IF F$=&#34;N&#34; THEN S=0 : GOTO 358
+210 PRINT : IF RND(1)&#62;.65 THEN 325
+215 GOTO 380
+220 PRINT &#34;A NAZI, EH?  OH WELL.  ARE YOU GOING FOR RUSSIA(1),&#34;
+230 INPUT &#34;ENGLAND(2), OR FRANCE(3)&#34;;M : IF M&#62;0 AND M&#60;4 THEN 235
+232 PRINT &#34;TRY AGAIN...&#34; : GOTO 220
+235 PRINT : ON M GOTO 250, 260, 270
+250 PRINT &#34;YOU'RE NEARING STALINGRAD.&#34; : GOTO 280
+260 PRINT &#34;NEARING LONDON.  BE CAREFUL, THEY'VE GOT RADAR.&#34; : GOTO 280
+270 PRINT &#34;NEARING VERSAILLES.  DUCK SOUP.  THEY'RE NEARLY DEFENSELESS.&#34;
+280 PRINT
+285 INPUT &#34;HOW MANY MISSIONS HAVE YOU FLOWN&#34;;D
+290 IF D&#60;160 THEN 300
+292 PRINT &#34;MISSIONS, NOT MILES...&#34;
+295 PRINT &#34;150 MISSIONS IS HIGH EVEN FOR OLD-TIMERS.&#34;
+297 PRINT &#34;NOW THEN, &#34;; : GOTO 285
+300 PRINT:IF D&#60;100 THEN 310
+305 PRINT &#34;THAT'S PUSHING THE ODDS!&#34; : GOTO 320
+310 IF D&#60;25 THEN PRINT &#34;FRESH OUT OF TRAINING, EH?&#34;
+320 PRINT : IF D&#60;160*RND(1) THEN 330
+325 PRINT &#34;DIRECT HIT!!!! &#34;INT(100*RND(1))&#34;KILLED.&#34;
+327 PRINT &#34;MISSION SUCCESSFUL.&#34; : GOTO 390
+330 PRINT &#34;MISSED TARGET BY&#34;INT(2+30*RND(1))&#34;MILES!&#34;
+335 PRINT &#34;NOW YOU'RE REALLY IN FOR IT !!&#34; : PRINT
+340 INPUT &#34;DOES THE ENEMY HAVE GUNS(1), MISSILES(2), OR BOTH(3)&#34;;R
+345 IF R&#62;0 AND R&#60;4 THEN 350
+347 PRINT &#34;TRY AGAIN...&#34; : GOTO 340
+350 PRINT : T=0 : IF R=2 THEN 360
+355 INPUT &#34;WHAT'S THE PERCENT HIT RATE OF ENEMY GUNNERS (10 TO 50)&#34;;S
+357 IF S&#60;10 THEN PRINT &#34;YOU LIE, BUT YOU'LL PAY...&#34;: GOTO 380
+358 PRINT
+360 PRINT : IF R&#62;1 THEN T=35
+365 IF S+T&#62;100*RND(1) THEN 380
+370 PRINT &#34;YOU MADE IT THROUGH TREMENDOUS FLAK!!&#34; : GOTO 390
+380 PRINT &#34;* * * * BOOM * * * *&#34;
+384 PRINT &#34;YOU HAVE BEEN SHOT DOWN.....&#34;
+386 PRINT &#34;DEARLY BELOVED, WE ARE GATHERED HERE TODAY TO PAY OUR&#34;
+387 PRINT &#34;LAST TRIBUTE...&#34;
+390 PRINT:PRINT:PRINT:INPUT &#34;ANOTHER MISSION (Y OR N)&#34;;U$
+395 IF U$=&#34;Y&#34; THEN 8
+400 PRINT &#34;CHICKEN !!!&#34; : PRINT : END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/gunner/">Gunner</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

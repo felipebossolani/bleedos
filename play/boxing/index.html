@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Boxing online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Three rounds of Olympic boxing. You name both fighters and choose the best punch and the weak spot of yours. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/boxing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/boxing/">
+<meta property="og:title" content="Play Boxing online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Three rounds of Olympic boxing. You name both fighters and choose the best punch and the weak spot of yours. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/boxing.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Boxing","description":"Three rounds of Olympic boxing. You name both fighters and choose the best punch and the weak spot of yours.","url":"https://felipebossolani.github.io/bleedos/play/boxing/","image":"https://felipebossolani.github.io/bleedos/img/play/boxing.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Boxing","item":"https://felipebossolani.github.io/bleedos/play/boxing/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Boxing online</h1>
+<div class="intro">
+<div>
+<p class="lead">Three rounds of Olympic boxing. You name both fighters and choose the best punch and the weak spot of yours.</p>
+<a class="play" href="../../?play=boxing">Play Boxing</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/boxing.png" width="640" height="400" alt="Screen of Boxing on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#sports">Sports</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                                BOXING
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+BOXING OLYMPIC STYLE (3 ROUNDS -- 2 OUT OF 3 WINS)
+
+WHAT IS YOUR OPPONENT'S NAME?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>142 lines of BOXING.BAS</summary><pre>1 PRINT TAB(33);&#34;BOXING&#34;
+2 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+3 PRINT:PRINT:PRINT
+4 PRINT &#34;BOXING OLYMPIC STYLE (3 ROUNDS -- 2 OUT OF 3 WINS)&#34;
+5 J=0
+6 L=0
+8 PRINT
+10 PRINT &#34;WHAT IS YOUR OPPONENT'S NAME&#34;;
+20 INPUT J$
+30 PRINT &#34;INPUT YOUR MAN'S NAME&#34;;
+40 INPUT L$
+50 PRINT &#34;DIFFERENT PUNCHES ARE: (1) FULL SWING; (2) HOOK; (3) UPPERCUT; (4) JAB.&#34;
+60 PRINT &#34;WHAT IS YOUR MANS BEST&#34;;
+64 INPUT B
+70 PRINT &#34;WHAT IS HIS VULNERABILITY&#34;;
+80 INPUT D
+90 B1=INT(4*RND(1)+1)
+100 D1=INT(4*RND(1)+1)
+110 IF B1=D1 THEN 90
+120 PRINT J$;&#34;'S ADVANTAGE IS&#34;;B1;&#34;AND VULNERABILITY IS SECRET.&#34;:PRINT
+130 FOR R=1 TO 3
+140 IF J&#62;= 2 THEN 1040
+150 IF L&#62;=2 THEN 1060
+160 X=0
+170 Y=0
+180 PRINT &#34;ROUND&#34;;R;&#34;BEGINS...&#34;
+185 FOR R1= 1 TO 7
+190 I=INT(10*RND(1)+1)
+200 IF I&#62;5 THEN 600
+210 PRINT L$;&#34;'S PUNCH&#34;;
+220 INPUT P
+221 IF P=B THEN 225
+222 GOTO 230
+225 X=X+2
+230 IF P=1 THEN 340
+240 IF P=2 THEN 450
+250 IF P=3 THEN 520
+270 PRINT L$;&#34; JABS AT &#34;;J$&#34;'S HEAD &#34;;
+271 IF D1=4 THEN 290
+275 C=INT(8*RND(1)+1)
+280 IF C&#60;4 THEN 310
+290 X=X+3
+300 GOTO 950
+310 PRINT &#34;IT'S BLOCKED.&#34;
+330 GOTO 950
+340 PRINT L$ &#34; SWINGS AND &#34;;
+341 IF D1=4 THEN 410
+345 X3=INT(30*RND(1)+1)
+350 IF X3&#60;10 THEN 410
+360 PRINT &#34;HE MISSES &#34;;
+370 PRINT
+375 IF X=1 THEN 950
+380 PRINT
+390 PRINT
+400 GOTO 300
+410 PRINT &#34;HE CONNECTS!&#34;
+420 IF X&#62;35 THEN 980
+425 X=X+15
+440 GOTO 300
+450 PRINT L$;&#34; GIVES THE HOOK... &#34;;
+455 IF D1=2 THEN 480
+460 H1=INT(2*RND(1)+1)
+470 IF H1=1 THEN 500
+475 PRINT &#34;CONNECTS...&#34;
+480 X=X+7
+490 GOTO 300
+500 PRINT &#34;BUT IT'S BLOCKED!!!!!!!!!!!!!&#34;
+510 GOTO 300
+520 PRINT L$ &#34; TRIES AN UPPERCUT &#34;;
+530 IF D1=3 THEN 570
+540 D5=INT(100*RND(1)+1)
+550 IF D5&#60;51 THEN 570
+560 PRINT &#34;AND IT'S BLOCKED (LUCKY BLOCK!)&#34;
+565 GOTO 300
+570 PRINT &#34;AND HE CONNECTS!&#34;
+580 X=X+4
+590 GOTO 300
+600 J7=INT(4*RND(1)+1)
+601 IF J7 =B1 THEN 605
+602 GOTO 610
+605 Y=Y+2
+610 IF J7=1 THEN 720
+620 IF J7=2 THEN 810
+630 IF J7 =3 THEN 860
+640 PRINT J$;&#34; JABS AND &#34;;
+645 IF D=4 THEN 700
+650 Z4=INT(7*RND(1)+1)
+655 IF Z4&#62;4 THEN 690
+660 PRINT &#34;IT'S BLOCKED!&#34;
+670 GOTO 300
+690 PRINT &#34; BLOOD SPILLS !!!&#34;
+700 Y=Y+5
+710 GOTO 300
+720 PRINT J$&#34; TAKES A FULL SWING AND&#34;;
+730 IF D=1 THEN 770
+740 R6=INT(60*RND(1)+1)
+745 IF R6 &#60;30 THEN 770
+750 PRINT &#34; IT'S BLOCKED!&#34;
+760 GOTO 300
+770 PRINT &#34; POW!!!!! HE HITS HIM RIGHT IN THE FACE!&#34;
+780 IF Y&#62;35 THEN 1010
+790 Y=Y+15
+800 GOTO 300
+810 PRINT J$;&#34; GETS &#34;;L$;&#34; IN THE JAW (OUCH!)&#34;
+820 Y=Y+7
+830 PRINT &#34;....AND AGAIN!&#34;
+835 Y=Y+5
+840 IF Y&#62;35 THEN 1010
+850 PRINT
+860 PRINT L$;&#34; IS ATTACKED BY AN UPPERCUT (OH,OH)...&#34;
+865 IF D=3 THEN 890
+870 Q4=INT(200*RND(1)+1)
+880 IF Q4&#62;75 THEN 920
+890 PRINT &#34;AND &#34;;J$;&#34; CONNECTS...&#34;
+900 Y=Y+8
+910 GOTO 300
+920 PRINT &#34; BLOCKS AND HITS &#34;;J$;&#34; WITH A HOOK.&#34;
+930 X=X+5
+940 GOTO 300
+950 NEXT R1
+951 IF X&#62;Y THEN 955
+952 PRINT:PRINT J$&#34; WINS ROUND&#34; R
+953 J=J+1
+954 GOTO 960
+955 PRINT:PRINT L$&#34; WINS ROUND&#34;R
+956 L=L+1
+960 NEXT R
+961 IF J&#62;= 2 THEN 1040
+962 IF L&#62;=2 THEN 1060
+980 PRINT J$ &#34; IS KNOCKED COLD AND &#34; L$&#34; IS THE WINNER AND CHAMP!&#34;;
+1000 GOTO 1080
+1010 PRINT L$ &#34; IS KNOCKED COLD AND &#34; J$&#34; IS THE WINNER AND CHAMP!&#34;;
+1030 GOTO 1000
+1040 PRINT J$ &#34; WINS (NICE GOING,&#34; J$;&#34;).&#34;
+1050 GOTO 1000
+1060 PRINT L$ &#34; AMAZINGLY WINS!!&#34;
+1070 GOTO 1000
+1080 PRINT
+1085 PRINT
+1090 PRINT &#34;AND NOW GOODBYE FROM THE OLYMPIC ARENA.&#34;
+1100 PRINT
+1110 END</pre></details>
+<h2>More on the disk Sports</h2>
+<ul class="names"><li><a href="../../play/basketball/">Basketball</a></li><li><a href="../../play/football/">Football</a></li><li><a href="../../play/football-dartmouth/">Football: Dartmouth</a></li><li><a href="../../play/golf/">Golf</a></li><li><a href="../../play/hockey/">Hockey</a></li><li><a href="../../play/bowling/">Bowling</a></li><li><a href="../../play/bullfight/">Bullfight</a></li><li><a href="../../play/bullseye/">Bullseye</a></li><li><a href="../../play/slalom/">Slalom</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>

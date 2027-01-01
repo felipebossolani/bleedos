@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Gunner online: the 1978 BASIC game | BleeDOS</title>
+<meta name="description" content="Give the elevation of a gun and hit a target you cannot see. Each shot tells how far you were. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta name="author" content="Felipe Bossolani">
+<meta name="theme-color" content="#241b14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://felipebossolani.github.io/bleedos/play/gunner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BleeDOS">
+<meta property="og:url" content="https://felipebossolani.github.io/bleedos/play/gunner/">
+<meta property="og:title" content="Play Gunner online: the 1978 BASIC game | BleeDOS">
+<meta property="og:description" content="Give the elevation of a gun and hit a target you cannot see. Each shot tells how far you were. Play it free in your browser, on a real MS-DOS 2.0.">
+<meta property="og:image" content="https://felipebossolani.github.io/bleedos/img/play/gunner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@felipebossolani">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Gunner","description":"Give the elevation of a gun and hit a target you cannot see. Each shot tells how far you were.","url":"https://felipebossolani.github.io/bleedos/play/gunner/","image":"https://felipebossolani.github.io/bleedos/img/play/gunner.png","isBasedOn":{"@type":"Book","name":"BASIC Computer Games","editor":{"@type":"Person","name":"David H. Ahl"},"datePublished":"1978"},"datePublished":"1978","applicationCategory":"GameApplication","operatingSystem":"Any, in a web browser","gamePlatform":["MS-DOS","Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BleeDOS","item":"https://felipebossolani.github.io/bleedos/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://felipebossolani.github.io/bleedos/programs/"},{"@type":"ListItem","position":3,"name":"Gunner","item":"https://felipebossolani.github.io/bleedos/play/gunner/"}]}</script>
+</head>
+<body>
+<nav class="top"><a class="home" href="../../">BleeDOS</a><a href="../../programs/" lang="en">All programs</a><a href="../../pt-br/" lang="pt-BR">Em português</a><a href="../../es/" lang="es">En español</a></nav>
+<main>
+<h1>Play Gunner online</h1>
+<div class="intro">
+<div>
+<p class="lead">Give the elevation of a gun and hit a target you cannot see. Each shot tells how far you were.</p>
+<a class="play" href="../../?play=gunner">Play Gunner</a>
+<p>The PC turns on by itself and opens the game from drive B. Type your answers in CAPITAL LETTERS, as in 1978, and press Enter. Ctrl+C stops the game, RUN starts it again and SYSTEM goes back to DOS.</p>
+<p>It runs on an emulated 1985 PC with the original MS-DOS 2.0, free and with nothing to install. What you save stays in your browser.</p>
+</div>
+<img class="screen" src="../../img/play/gunner.png" width="640" height="400" alt="Screen of Gunner on MS-DOS, in green on black">
+</div>
+<h2>About this version</h2>
+<dl>
+<dt>Book</dt><dd>BASIC Computer Games, edited by David H. Ahl</dd>
+<dt>Year</dt><dd>1978</dd>
+<dt>Disk</dt><dd><a href="../../programs/#space">Space &#38; War</a></dd>
+<dt>BASIC Computer Games</dt><dd>Unlicense: <a href="../../library/basicgames/LICENSE">license</a>, <a href="https://github.com/coding-horror/basic-computer-games">source code</a></dd>
+<dt>GW-BASIC</dt><dd>MIT: <a href="../../library/gwbasic/LICENSE">license</a>, <a href="https://gitlab.com/tkchia/GW-BASIC">source code</a></dd>
+</dl>
+<h2>What the screen shows</h2>
+<pre>                             GUNNER
+              CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY
+
+
+
+YOU ARE THE OFFICER-IN-CHARGE, GIVING ORDERS TO A GUN
+CREW, TELLING THEM THE DEGREES OF ELEVATION YOU ESTIMATE
+WILL PLACE A PROJECTILE ON TARGET.  A HIT WITHIN 100 YARDS
+OF THE TARGET WILL DESTROY IT.
+
+MAXIMUM RANGE OF YOUR GUN IS 24854  YARDS.
+
+DISTANCE TO THE TARGET IS  15446  YARDS.
+
+
+ELEVATION? 40
+OVER TARGET BY  9030 YARDS.
+
+ELEVATION?</pre>
+<h2>The BASIC listing</h2>
+<p>People typed these programs in from the book, line by line. This is the version on the disk, for GW-BASIC.</p>
+<details><summary>52 lines of GUNNER.BAS</summary><pre>10 PRINT TAB(30);&#34;GUNNER&#34;
+20 PRINT TAB(15);&#34;CREATIVE COMPUTING  MORRISTOWN, NEW JERSEY&#34;
+30 PRINT:PRINT:PRINT
+130 PRINT &#34;YOU ARE THE OFFICER-IN-CHARGE, GIVING ORDERS TO A GUN&#34;
+140 PRINT &#34;CREW, TELLING THEM THE DEGREES OF ELEVATION YOU ESTIMATE&#34;
+150 PRINT &#34;WILL PLACE A PROJECTILE ON TARGET.  A HIT WITHIN 100 YARDS&#34;
+160 PRINT &#34;OF THE TARGET WILL DESTROY IT.&#34; : PRINT
+170 R=INT(40000*RND(1)+20000)
+180 PRINT &#34;MAXIMUM RANGE OF YOUR GUN IS&#34;;R;&#34; YARDS.&#34;
+185 Z=0
+190 PRINT
+195 S1=0
+200 T=INT(R*(.1+.8*RND(1)))
+210 S=0
+220 GOTO 370
+230 PRINT &#34;MINIMUM ELEVATION IS ONE DEGREE.&#34;
+240 GOTO 390
+250 PRINT &#34;MAXIMUM ELEVATION IS 89 DEGREES.&#34;
+260 GOTO 390
+270 PRINT &#34;OVER TARGET BY &#34;;ABS(E);&#34;YARDS.&#34;
+280 GOTO 390
+290 PRINT &#34;SHORT OF TARGET BY &#34;ABS(E);&#34;YARDS.&#34;
+300 GOTO 390
+320 PRINT &#34;*** TARGET DESTROYED ***  &#34;;S;&#34;ROUNDS OF AMMUNITION EXPENDED.&#34;
+325 S1=S1+S
+330 IF Z=4 THEN 490
+340 Z=Z+1
+345 PRINT
+350 PRINT &#34;THE FORWARD OBSERVER HAS SIGHTED MORE ENEMY ACTIVITY...&#34;
+360 GOTO 200
+370 PRINT &#34;DISTANCE TO THE TARGET IS &#34;T;&#34; YARDS.&#34;
+380 PRINT
+390 PRINT
+400 INPUT &#34;ELEVATION&#34;;B
+420 IF B&#62;89 THEN 250
+430 IF B&#60;1 THEN 230
+440 S=S+1
+442 IF S&#60;6 THEN 450
+444 PRINT:PRINT &#34;BOOM !!!!   YOU HAVE JUST BEEN DESTROYED &#34;;
+446 PRINT &#34;BY THE ENEMY.&#34; : PRINT : PRINT : PRINT : GOTO 495
+450 B2=2*B/57.3 : I=R*SIN(B2) : X=T-I : E=INT(X)
+460 IF ABS(E)&#60;100 THEN 320
+470 IF E&#62;100 THEN 290
+480 GOTO 270
+490 PRINT : PRINT : PRINT &#34;TOTAL ROUNDS EXPENDED WERE:&#34;;S1
+492 IF S1&#62;18 THEN 495
+493 PRINT &#34;NICE SHOOTING !!&#34; : GOTO 500
+495 PRINT &#34;BETTER GO BACK TO FORT SILL FOR REFRESHER TRAINING!&#34;
+500 PRINT : INPUT &#34;TRY AGAIN (Y OR N)&#34;;Z$
+510 IF Z$=&#34;Y&#34; THEN 170
+520 PRINT:PRINT &#34;OK.  RETURN TO BASE CAMP.&#34;
+999 END</pre></details>
+<h2>More on the disk Space &#38; War</h2>
+<ul class="names"><li><a href="../../play/super-star-trek/">Super Star Trek</a></li><li><a href="../../play/star-trek-instructions/">Star Trek: instructions</a></li><li><a href="../../play/lunar-lander/">Lunar lander</a></li><li><a href="../../play/lunar-lander-rocket/">Lunar lander: rocket</a></li><li><a href="../../play/lunar-lander-module/">Lunar lander: module</a></li><li><a href="../../play/orbit/">Orbit</a></li><li><a href="../../play/splat/">Splat</a></li><li><a href="../../play/target/">Target</a></li><li><a href="../../play/bombardment/">Bombardment</a></li><li><a href="../../play/bombs-away/">Bombs away</a></li><li><a href="../../play/civil-war/">Civil war</a></li><li><a href="../../play/combat/">Combat</a></li><li><a href="../../play/depth-charge/">Depth charge</a></li><li><a href="../../play/salvo/">Salvo</a></li><li><a href="../../play/battle/">Battle</a></li></ul>
+<p class="small"><br>The names belong to their owners, who are not affiliated with this project and do not endorse it.</p>
+</main>
+</body>
+</html>
